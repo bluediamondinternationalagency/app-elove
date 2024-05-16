@@ -1,0 +1,592 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:iconsax/iconsax.dart';
+import 'package:intl_phone_number_input/intl_phone_number_input.dart';
+import 'package:r4m/utils/widget_extensions.dart';
+import '../data/cache/palette.dart';
+import 'apptexts.dart';
+
+class AppTextField extends StatefulWidget {
+  final double? radius;
+  final double? borderWidth;
+  final String? Function(String?)? validator;
+  final Iterable<String>? autofillHints;
+  final Function()? onEditingComplete;
+  final Function()? onTap;
+  final Function(String)? onFieldSubmitted;
+  final Function(String)? onChanged;
+  final AutovalidateMode? autovalidateMode;
+  final int? maxLines;
+  final int? maxLength;
+  final bool readOnly;
+  final bool? enabled;
+  final bool isPassword;
+  final bool underline;
+  final TextInputAction? textInputAction;
+  final TextEditingController? controller;
+  final List<TextInputFormatter>? inputFormatters;
+  final String? hintText;
+  final String? labelText;
+  final Widget? errorWidget;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
+  final Widget? label;
+  final Color? fillColor;
+  final EdgeInsetsGeometry? contentPadding;
+  final TextInputType? keyboardType;
+
+  const AppTextField({
+    super.key,
+    this.radius,
+    this.borderWidth,
+    this.validator,
+    this.autofillHints,
+    this.onEditingComplete,
+    this.onTap,
+    this.onFieldSubmitted,
+    this.onChanged,
+    this.autovalidateMode,
+    this.maxLines,
+    this.maxLength,
+    this.readOnly = false,
+    this.enabled,
+    this.isPassword = false,
+    this.underline = false,
+    this.textInputAction,
+    this.controller,
+    this.inputFormatters,
+    this.hintText,
+    this.labelText,
+    this.errorWidget,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.label,
+    this.contentPadding,
+    this.keyboardType,
+    this.fillColor
+  });
+
+  @override
+  State<AppTextField> createState() => _AppTextFieldState();
+}
+
+class _AppTextFieldState extends State<AppTextField> {
+  final FocusNode _focusNode = FocusNode();
+  String? _validationError;
+  bool isVisible = false;
+  Color borderColor = textFieldBorderColor;
+
+  @override
+  void initState() {
+    _focusNode.addListener(_onFocusChange);
+    isVisible = false;
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _focusNode.removeListener(_onFocusChange);
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _onFocusChange() {
+    setState(() {
+      if (_focusNode.hasFocus) {
+        borderColor = _validationError == null ? successColor : primaryColor;
+      } else {
+        borderColor = textFieldBorderColor;
+      }
+    });
+  }
+
+  String? _validate(String? value) {
+    if (widget.validator != null) {
+      _validationError = widget.validator!(value);
+    }
+    return _validationError;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          decoration: !widget.underline? BoxDecoration(
+            border: Border.all(width: widget.borderWidth ?? 1.sp, color: borderColor),
+            borderRadius: BorderRadius.circular(widget.radius ?? 12.sp),
+          ): BoxDecoration(
+            border: Border(
+              bottom: BorderSide(width: widget.borderWidth ?? 1.sp, color: borderColor),
+            ),
+          ),
+          child: TextFormField(
+            focusNode: _focusNode,
+            textAlign: TextAlign.start,
+            validator: _validate, // Use private validation method
+            autofillHints: widget.autofillHints,
+            onEditingComplete: widget.onEditingComplete,
+            autovalidateMode: widget.autovalidateMode,
+            onFieldSubmitted: widget.onFieldSubmitted,
+            maxLines: widget.maxLines,
+            maxLength: widget.maxLength,
+            onChanged: (value) {
+              setState(() {
+                _validationError = _validate(value);
+              });
+              _onFocusChange();
+              widget.onChanged?.call(value);
+            },
+            onTap: widget.onTap,
+            readOnly: widget.readOnly,
+            enabled: widget.enabled ?? true,
+            obscureText: widget.isPassword ? !_focusNode.hasFocus : false,
+            textInputAction: widget.textInputAction ?? TextInputAction.next,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+            controller: widget.controller,
+            inputFormatters: widget.inputFormatters,
+            decoration: InputDecoration(
+                filled: true, // Add this line to enable filled decoration
+                counter: 0.0.sbH,
+                hintText: widget.hintText,
+                enabled: widget.enabled??true,
+                fillColor:widget.enabled == false? Theme.of(context).disabledColor : ( widget.fillColor ?? Colors.transparent),
+                prefixIcon: widget.prefixIcon,
+                suffixIcon: widget.suffixIcon ?? (widget.isPassword
+                    ? IconButton(
+                    onPressed: () {
+                      setState(() {
+                        isVisible = !isVisible;
+                      });
+                    },
+                    icon: widget.suffixIcon ??
+                        Icon(isVisible
+                            ? Iconsax.eye_slash
+                            : Iconsax.eye, size: 20,
+                          color: Theme.of(context).unselectedWidgetColor,
+                        ))
+                    : widget.suffixIcon),
+
+                label: widget.label,
+                labelText: widget.labelText,
+                labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: textFieldBorderColor),
+                hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 15.sp, fontFamily: 'Aileron'),
+                helperStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+                isDense: true,
+                contentPadding: widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.sp, vertical: 5.sp),
+                focusedBorder: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                focusedErrorBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                errorStyle: TextStyle(fontSize: 0.sp)
+            ),
+            keyboardType: widget.keyboardType,
+          ),
+        ),
+        _validationError == null? 0.0.sbH: 5.sp.sbH,
+        _validationError == null? 0.0.sbH:
+        Row(
+          children: [
+            AppText(_validationError??"", size: 13.sp, color: primaryColor,)
+          ],
+        )
+      ],
+    );
+  }
+}
+
+
+
+class CustomPhoneNumberInput extends StatefulWidget {
+  final Function? onSubmit;
+  final double? textSize;
+  final double? borderWidth;
+  final double? radius;
+  final Color? hintColor;
+  final EdgeInsetsGeometry? contentPadding;
+  final String? Function(String?)? validator;
+  final Function(PhoneNumber)? onSaved;
+  final Function(PhoneNumber)? onInputChanged;
+  String? isoCode;
+  final String? hint;
+  final String? labelText;
+  final bool enabled;
+  final TextEditingController? controller;
+
+  CustomPhoneNumberInput(
+      {super.key,
+        this.onSubmit,
+        this.onSaved,
+        this.isoCode,
+        this.onInputChanged,
+        this.controller,
+        this.hint = "Phone Number",
+        this.textSize,
+        this.hintColor,
+        this.validator,
+        this.enabled = true,
+        this.borderWidth,
+        this.radius,
+        this.contentPadding,
+        this.labelText
+      });
+
+  @override
+  State<CustomPhoneNumberInput> createState() => _CustomPhoneNumberInputState();
+}
+
+class _CustomPhoneNumberInputState extends State<CustomPhoneNumberInput> {
+
+  final FocusNode _focusNode = FocusNode();
+  String? _validationError;
+  bool isVisible = false;
+  Color borderColor = textFieldBorderColor;
+
+  @override
+  void initState() {
+    _focusNode.addListener(_onFocusChange);
+    isVisible = false;
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _focusNode.removeListener(_onFocusChange);
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _onFocusChange() {
+    setState(() {
+      if (_focusNode.hasFocus) {
+        borderColor = _validationError == null ? successColor : primaryColor;
+      } else {
+        borderColor = textFieldBorderColor;
+      }
+    });
+  }
+
+  String? _validate(String? value) {
+    if (widget.validator != null) {
+      _validationError = widget.validator!(value);
+    }
+    return _validationError;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Column(
+          children: [
+            Container(
+              padding: widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.sp, vertical: 5.sp),
+              decoration: BoxDecoration(
+                border: Border.all(width: widget.borderWidth ?? 1.sp, color: borderColor),
+                borderRadius: BorderRadius.circular(widget.radius ?? 12.sp),
+              ),
+              child: InternationalPhoneNumberInput(
+                focusNode: _focusNode,
+                textStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+                onInputChanged: (PhoneNumber number) {
+                  setState(() {
+                    _validationError = _validate(number.phoneNumber);
+                  });
+                  _onFocusChange();
+                  widget.onInputChanged!(number);
+                },
+                spaceBetweenSelectorAndTextField: 0.0,
+                keyboardType: const TextInputType.numberWithOptions(
+                  signed: true,
+                  decimal: true,
+                ),
+                initialValue: PhoneNumber(
+                  isoCode: 'NG', // Set the default country using its ISO code (e.g., 'US' for United States)
+                ),
+                isEnabled: widget.enabled,
+                inputBorder: OutlineInputBorder(borderSide:
+                BorderSide(color:primaryColor, width: 3),
+                    borderRadius: BorderRadius.circular(8)),
+                inputDecoration: InputDecoration(
+                    isDense: true,
+                    // contentPadding: widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.sp, vertical: 5.sp),
+                    labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: textFieldBorderColor),
+                    hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 15.sp, fontFamily: 'Aileron'),
+                    helperStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+                    // border: InputBorder.none,
+                    hintText: widget.hint!,
+                    filled: true,
+                    labelText: widget.labelText,
+                    errorStyle: TextStyle(fontSize: 0.sp),
+                    fillColor:widget.enabled? Colors.transparent: Colors.grey.withOpacity(0.3),
+                    focusedBorder: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    contentPadding: 0.0.padA,
+                    errorBorder: InputBorder.none,
+                    focusedErrorBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none
+                ),
+                textFieldController: widget.controller,
+                // initialValue: PhoneNumber(isoCode: isoCode!),
+                selectorConfig: const SelectorConfig(
+                  selectorType: PhoneInputSelectorType.DIALOG,
+                ),
+                ignoreBlank: true,
+                selectorTextStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+                autoValidateMode: AutovalidateMode.disabled,
+                onSaved: (PhoneNumber number) => {widget.onSaved!(number)},
+                onSubmit: () => widget.onSubmit!(),
+                validator: widget.validator,
+              ),
+            ),
+            _validationError == null? 0.0.sbH: 5.sp.sbH,
+            _validationError == null? 0.0.sbH:
+            Row(
+              children: [
+                AppText(_validationError??"", size: 13.sp, color: primaryColor,)
+              ],
+            )
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class NewDropDownSelect extends StatelessWidget {
+  final String? hintText;
+  final String? hint;
+  final double? height;
+  final double? textSize;
+  final Color? hintColor;
+  final Widget? prefix;
+  final String? value;
+  final List<String>? items;
+  final String? Function(String?)? validator;
+  final List<TextInputFormatter>? inputFormatters;
+  final Function(String? value)? onChanged;
+  const NewDropDownSelect({Key? key,
+    this.hintText,
+    this.hint,
+    this.value,
+    this.items,
+    this.onChanged, this.validator, this.inputFormatters, this.height, this.textSize, this.hintColor, this.prefix})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    Size size = MediaQuery.of(context).size;
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        hintText != null
+            ? Column(
+          children: [
+            AppText(
+              hintText ?? "",
+              size: textSize ?? 13.5.sp,
+              color :hintColor ?? Theme.of(context).textTheme.bodyMedium?.color,
+              // isBold: true,
+              align: TextAlign.start,
+              weight: FontWeight.w500,
+            ),
+            5.0.sbH,
+          ],
+        )
+            : 0.0.sbH,
+        Container(
+          alignment: Alignment.centerLeft,
+          child: DropdownButtonFormField(
+            borderRadius: BorderRadius.circular(12),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+            icon: const Icon(Icons.keyboard_arrow_down),
+            value: value,
+            items: items
+                ?.map((e) => DropdownMenuItem(
+              value: e,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      e,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+                    ),
+                  ),
+                ],
+              ),
+            ))
+                .toList(),
+            onChanged: onChanged,
+            isExpanded: true,
+            dropdownColor: Theme.of(context).backgroundColor,
+            validator: validator,
+            decoration: InputDecoration(
+              errorMaxLines: 3,
+              border: InputBorder.none,
+              isDense: true,
+              hintText: hint,
+              prefix: prefix,
+              hintStyle: TextStyle(color: Theme.of(context).disabledColor),
+              filled: true,
+              fillColor: Colors.transparent,
+              contentPadding:EdgeInsets.symmetric(horizontal: 16.sp, vertical: 12.sp),
+              focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color:primaryColor, width: 2),
+                  borderRadius: BorderRadius.circular(8)),
+              enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(width: 0.8, color: Theme.of(context).cardColor == Colors.black? Colors.white.withOpacity(0.9) : const Color(0xFF2A2A2A).withOpacity(0.6)),
+                  borderRadius: BorderRadius.circular(8)),
+              errorBorder:OutlineInputBorder(
+                  borderSide: BorderSide(width: 2, color: errorColor),
+                  borderRadius: BorderRadius.circular(8)),
+              errorStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
+              focusedErrorBorder:OutlineInputBorder(
+                  borderSide: BorderSide(width: 2, color :primaryColor,),
+                  borderRadius: BorderRadius.circular(8)),
+              disabledBorder: OutlineInputBorder(
+                  borderSide:
+                  const BorderSide(color: Colors.transparent, width: 0.8),
+                  borderRadius: BorderRadius.circular(8)),
+            ),
+          ),
+        )
+      ],
+    );
+  }
+}
+
+class TextArea extends StatelessWidget {
+  final List<TextInputFormatter>? inputFormatters;
+  final AutovalidateMode? autovalidateMode;
+  final TextAlign? textAlign;
+  final TextInputType? keyBoardType;
+  final String? Function(String? val)? validationCallback;
+  final void Function()? onEdittingComplete;
+  final String? formError;
+  final String label;
+  final String? hintText;
+  final FocusNode? focusnode;
+  final TextEditingController? controller;
+  final String? message;
+  final Widget? suffixIcon;
+  final Widget? prefixIcon;
+  final bool? obscureText;
+  final Function()? clearForm;
+  final Function()? onTap;
+  final Function(String)? onChanged;
+  final int? maxLength;
+  final bool? enabled;
+  final InputBorder? border;
+  final InputBorder? enabledBorder;
+  final InputBorder? focusedBorder;
+  final bool? show;
+  final Color? fillColor;
+  final Color? hintColor;
+  final bool? showCursor;
+  final bool readOnly;
+  final Widget? labelRightItem;
+  final TextStyle? labelStyle;
+  final int? minLines;
+  final int? maxLines;
+
+  const TextArea({super.key,
+    this.autovalidateMode,
+    this.inputFormatters,
+    this.textAlign,
+    this.keyBoardType,
+    this.onEdittingComplete,
+    this.validationCallback,
+    this.message,
+    this.hintText,
+    this.label="",
+    this.formError,
+    this.focusnode,
+    this.controller,
+    this.clearForm,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.obscureText,
+    this.onChanged,
+    this.onTap,
+    this.maxLength,
+    this.minLines,
+    this.maxLines,
+    this.enabled = true,
+    this.border,
+    this.enabledBorder,
+    this.focusedBorder,
+    this.fillColor,
+    this.hintColor,
+    this.showCursor,
+    this.readOnly = false,
+    this.labelRightItem,
+    this.labelStyle, this.show,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        label.isEmpty || label==""?0.0.sbH:AppText(
+          label,
+          size: 14,
+          align: TextAlign.start,
+        ),
+        label.isEmpty || label==""?0.0.sbH:8.0.sbH,
+        TextField(
+          showCursor: showCursor,
+          readOnly: readOnly,
+          maxLength: 1000,
+          enabled: enabled,
+          onTap: onTap,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+          minLines: minLines,
+          maxLines: 5,
+          focusNode: focusnode,
+          controller: controller,
+          textInputAction: TextInputAction.next,
+          decoration: InputDecoration(
+            fillColor: show==null?Theme.of(context).dividerColor.withOpacity(0.07):Colors.transparent,
+            counterText: '',
+            hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13, color: hintColor),
+            isDense: true,
+            hintText: hintText,
+            errorText: formError,
+            focusedBorder: OutlineInputBorder(
+                borderSide:
+                BorderSide(color: primaryColor, width: 0.8),
+                borderRadius: BorderRadius.circular(8)),
+            enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(width: 0.8, color: Theme.of(context).disabledColor.withOpacity(0.5)),
+                borderRadius: BorderRadius.circular(8)),
+            errorBorder: OutlineInputBorder(
+                borderSide: const BorderSide(color:  Colors.deepOrange, width: 0.8),
+                borderRadius: BorderRadius.circular(8)),
+            errorStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+            focusedErrorBorder: const OutlineInputBorder(
+              borderSide: BorderSide(color: Colors.red),
+            ),
+            suffixIcon: suffixIcon,
+            prefixIcon: prefixIcon,
+            filled: true,
+          ),
+          textAlign: textAlign ?? TextAlign.start,
+          inputFormatters: inputFormatters,
+          keyboardType: keyBoardType,
+          onChanged: onChanged,
+          onEditingComplete: onEdittingComplete,
+          obscureText: obscureText ?? false,
+        ),
+      ],
+    );
+  }
+}

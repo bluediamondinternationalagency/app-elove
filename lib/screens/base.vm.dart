@@ -1,0 +1,246 @@
+import 'package:cupertino_modal_sheet/cupertino_modal_sheet.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
+import 'package:r4m/utils/string-extensions.dart';
+import 'package:r4m/utils/widget_extensions.dart';
+
+import '../data/cache/database-keys.dart';
+import '../data/cache/view_state.dart';
+import '../data/repository/repository.service.dart';
+import '../data/services/local/cache.service.dart';
+import '../data/services/local/locale.service.dart';
+import '../data/services/local/navigation.service.dart';
+import '../data/services/local/storage.service.dart';
+import '../data/services/local/user.service.dart';
+import '../locator.dart';
+
+class BaseViewModel extends ChangeNotifier {
+  ViewState _viewState = ViewState.Loading;
+  NavigationService navigationService = locator<NavigationService>();
+  LocaleService localeService = locator<LocaleService>();
+  // NotificationService notificationService = locator<NotificationService>();
+  // AuthenticationApiService auth = locator<AuthenticationApiService>();
+  UserService userService = locator<UserService>();
+  AppCache appCache = locator<AppCache>();
+  StorageService storageService = locator<StorageService>();
+  Repository repository = locator<Repository>();
+  // LocalAuthentication localAuth = LocalAuthentication();
+
+  ViewState get viewState => _viewState;
+
+  final formKey = GlobalKey<FormState>();
+  final GlobalKey repaintKey = GlobalKey();
+
+  changeLanguage(){
+    localeService.saveLocale(localeService.language=="en"? "ha-NG": "en");
+    notifyListeners();
+  }
+
+  showBottomSheetChoice(Widget child, {VoidCallback? whenComplete})async{
+    await showCupertinoModalSheet(
+        context: navigationService.navigatorKey.currentState!.context,
+        builder: (_){
+          return DraggableScrollableSheet(
+              initialChildSize: 0.5,
+              snap: true,
+              maxChildSize: 1,
+              snapSizes: const [0.5, 0.6, 0.8, 1],
+              builder:(_, scroll){
+                return Container(
+                  decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(30),
+                        topRight: Radius.circular(30),
+                      )
+                  ),
+                  child: SingleChildScrollView(
+                    controller: scroll,
+                    child: Padding(
+                      padding: 16.sp.padA,
+                      child: Column(
+                        children: [
+                          // const BottomSheetAppBar(),
+                          child
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }
+          );
+        }
+    ).whenComplete(()=> whenComplete==null? null: whenComplete());
+  }
+
+  showLogout()async{
+    // popDialog(
+    //     context: navigationService.navigatorKey.currentState!.context,
+    //     onTap: userService.logout,
+    //     title: "${LocaleData.logOut.convertString()} ${(userService.user.user?.firstName??"").toTitleCase()} ${(userService.user.user?.lastName??"").toTitleCase()}",
+    //     subTitle: LocaleData.confirmLogOut.getString(navigationService.navigatorKey.currentState!.context)
+    // );
+  }
+
+  showSoftLogout()async{
+    // popDialog(
+    //     context: navigationService.navigatorKey.currentState!.context,
+    //     onTap: ()=> navigationService.navigateToWidget(const LoginWithPinScreen()),
+    //     title: "${LocaleData.logOut.getString(navigationService.navigatorKey.currentState!.context)} ${(userService.user.user?.firstName??"").toTitleCase()} ${(userService.user.user?.lastName??"").toTitleCase()}",
+    //     subTitle: LocaleData.confirmLogOut.getString(navigationService.navigatorKey.currentState!.context)
+    // );
+  }
+
+
+  getUser() async {
+    startLoader();
+    try{
+      // var res = await repository.getUser();
+    }catch(err){
+      print(err);
+    }
+    stopLoader();
+    notifyListeners();
+  }
+
+  set viewState(ViewState newState) {
+    _viewState = newState;
+    _viewState == ViewState.Loading ? isLoading = true : isLoading = false;
+    notifyListeners();
+  }
+
+  goBack() {
+    navigationService.goBack();
+  }
+
+  logOuts(BuildContext context) {
+    // popDialog(context: context, onTap: userService.logout, title: "Log out");
+  }
+
+  bool isLoading = false;
+
+  void startLoader() {
+    if (!isLoading) {
+      isLoading = true;
+      viewState = ViewState.Loading;
+      notifyListeners();
+    }
+  }
+
+  Map<String, dynamic> filterNullValues(Map<String, dynamic> data) {
+    Map<String, dynamic> filteredData = {};
+
+    data.forEach((key, value) {
+      if (value != null) {
+        filteredData[key] = value;
+      }
+    });
+
+    return filteredData;
+  }
+
+  String formatNumber(num number, {int? decimalPlaces, bool? roundUp}) {
+    if (decimalPlaces != null && decimalPlaces < 0) {
+      throw ArgumentError("decimalPlaces cannot be negative");
+    }
+
+    if (decimalPlaces != null && decimalPlaces == 0) {
+      return roundUp != null && roundUp ? number.ceil().toString() : number.floor().toString();
+    }
+
+    final formatter = NumberFormat.decimalPattern();
+
+    if (decimalPlaces != null) {
+      formatter.minimumFractionDigits = decimalPlaces;
+      formatter.maximumFractionDigits = decimalPlaces;
+    }
+
+    return roundUp != null && roundUp
+        ? formatter.format(number)
+        : formatter.format(double.parse(number.toStringAsFixed(decimalPlaces ?? 0)));
+  }
+
+  String getFileTypeFromUrl(String url) {
+    List<String> parts = url.split('/');
+    String fileName = parts.last;
+    List<String> fileNameParts = fileName.split('.');
+
+    if (fileNameParts.length > 1) {
+      String extension = fileNameParts.last;
+      switch (extension.toLowerCase()) {
+        case 'jpg':
+        case 'jpeg':
+        case 'png':
+        case 'svg':
+        case 'heic':
+        case 'webp':
+          return 'image.${extension.toLowerCase()}';
+        case 'mp4':
+        case 'avi':
+        case 'mov':
+          return 'video.${extension.toLowerCase()}';
+        case 'pdf':
+          return 'PDF.${extension.toLowerCase()}';
+        case 'docx':
+        case 'doc':
+          return 'Document.${extension.toLowerCase()}';
+        default:
+          return 'Unknown';
+      }
+    } else {
+      return 'Unknown';
+    }
+  }
+
+  Future popDialog({
+    required BuildContext context,
+    VoidCallback? onTap,
+    VoidCallback? otherOnTap,
+    String? title,
+    String? subTitle,
+    String? cancelButtonText,
+    String? doItButtonText,
+    Widget? prefixIcon1,
+    Widget? child,
+    Widget? prefixIcon2,
+  }) async {
+    return await showCupertinoModalSheet(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) => Container()
+        // ActionBottomSheet(
+        //   onTap: onTap,
+        //   title: title,
+        //   subTitle: subTitle,
+        //   cancelButtonText: cancelButtonText,
+        //   doItButtonText: doItButtonText,
+        //   prefixIcon1: prefixIcon1,
+        //   prefixIcon2: prefixIcon2,
+        //   otherOnTap: otherOnTap,
+        //   child: child,
+        // )
+    );
+  }
+
+  void stopLoader() {
+    if (isLoading) {
+      isLoading = false;
+      viewState = ViewState.Idle;
+      notifyListeners();
+    }
+  }
+
+
+  checkFirstTime()async{
+    String? data = await storageService.readItem(key: DbTable.FIRST_TIME_USER);
+    if(data==null){
+      print("FIRST TIME");
+      await storageService.storeItem(key: DbTable.FIRST_TIME_USER, value: "false");
+      // await checkAuth();
+    }else{
+      print("NOT FIRST TIME");
+    }
+  }
+
+}

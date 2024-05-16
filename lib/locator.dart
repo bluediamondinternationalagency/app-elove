@@ -1,0 +1,40 @@
+import 'package:get_it/get_it.dart';
+
+import 'data/repository/repository.service.dart';
+import 'data/services/local/cache.service.dart';
+import 'data/services/local/locale.service.dart';
+import 'data/services/local/navigation.service.dart';
+import 'data/services/local/storage.service.dart';
+import 'data/services/local/theme.service.dart';
+import 'data/services/local/user.service.dart';
+import 'data/services/web/authentication.service.dart';
+import 'screens/auth/auth_selector/auth.selector.vm.dart';
+import 'screens/auth/login/login.vm.dart';
+import 'screens/auth/sign_up/signup.vm.dart';
+import 'screens/base.vm.dart';
+
+GetIt locator = GetIt.I;
+
+setupLocator() {
+  registerViewModel();
+  setUpServices();
+}
+
+setUpServices(){
+  locator.registerLazySingleton<NavigationService>(() => NavigationService());
+  locator.registerLazySingleton<StorageService>(() => StorageService());
+  locator.registerLazySingleton<Repository>(() => Repository());
+  locator.registerLazySingleton<AppCache>(() => AppCache());
+  locator.registerLazySingleton<UserService>(() => UserService());
+  locator.registerLazySingleton<ThemeModel>(() => ThemeModel());
+  locator.registerLazySingleton<LocaleService>(() => LocaleService());
+  locator.registerLazySingleton<AuthenticationService>(() => AuthenticationService());
+}
+
+registerViewModel(){
+  /* TODO Setup viewModels*/
+  locator.registerFactory<BaseViewModel>(() => BaseViewModel());
+  locator.registerFactory<AuthSelectorViewModel>(() => AuthSelectorViewModel());
+  locator.registerFactory<SignUpViewModel>(() => SignUpViewModel());
+  locator.registerFactory<LoginViewModel>(() => LoginViewModel());
+}

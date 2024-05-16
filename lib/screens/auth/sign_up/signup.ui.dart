@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:r4m/data/cache/app-images.dart';
+import 'package:r4m/localization/locales.dart';
+import 'package:r4m/utils/string-extensions.dart';
+import 'package:r4m/utils/widget_extensions.dart';
+import 'package:r4m/widget/app-button.dart';
+import 'package:r4m/widget/apptexts.dart';
+
+import '../../../data/cache/palette.dart';
+import '../../base.ui.dart';
+import 'signup.vm.dart';
+
+class HonestView extends StatelessWidget {
+  const HonestView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BaseView<SignUpViewModel>(
+      builder: (_, model, them, child)=> Scaffold(
+        appBar: AppBar(),
+        body: Padding(
+          padding: 16.sp.padA,
+          child: Column(
+            children: [
+              AppText(
+                LocaleData.honestQuestion.convertString(),
+                size: 25.sp,
+                weight: FontWeight.w500,
+                align: TextAlign.center,
+              ),
+              30.sp.sbH,
+              AppText(
+                LocaleData.tapCheckMark.convertString(),
+                size: 16.sp,
+                weight: FontWeight.w700,
+                align: TextAlign.center,
+              ),
+              30.sp.sbH,
+              Expanded(
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    splashColor: model.isHonest? textFieldBorderColor.withOpacity(0.3): successColor.withOpacity(0.3),
+                    onTap: model.changeHonest,
+                    borderRadius: BorderRadius.circular(16.sp),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          width: 1.sp,
+                          color: model.isHonest? successColor: textFieldBorderColor
+                        ),
+                        borderRadius: BorderRadius.circular(16.sp)
+                      ),
+                      alignment: Alignment.center,
+                      child: SvgPicture.asset(
+                        AppImages.checkMarkLarge,
+                        color: model.isHonest? null: textFieldBorderColor.withOpacity(0.3),
+                      ),
+                    ),
+                  ),
+                )
+              ),
+              50.sp.sbH,
+              AppButton(
+                isLoading: model.isLoading,
+                text: LocaleData.continues.convertString(),
+                onTap: model.isHonest? model.navigateToName: null,
+              ),
+              20.sp.sbH,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
