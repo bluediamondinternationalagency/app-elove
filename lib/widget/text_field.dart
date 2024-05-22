@@ -23,6 +23,7 @@ class AppTextField extends StatefulWidget {
   final bool? enabled;
   final bool isPassword;
   final bool underline;
+  final bool showValidation;
   final TextInputAction? textInputAction;
   final TextEditingController? controller;
   final List<TextInputFormatter>? inputFormatters;
@@ -52,6 +53,7 @@ class AppTextField extends StatefulWidget {
     this.readOnly = false,
     this.enabled,
     this.isPassword = false,
+    this.showValidation = true,
     this.underline = false,
     this.textInputAction,
     this.controller,
@@ -141,7 +143,7 @@ class _AppTextFieldState extends State<AppTextField> {
             onTap: widget.onTap,
             readOnly: widget.readOnly,
             enabled: widget.enabled ?? true,
-            obscureText: widget.isPassword ? !_focusNode.hasFocus : false,
+            obscureText: widget.isPassword ? isVisible : false,
             textInputAction: widget.textInputAction ?? TextInputAction.next,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
             controller: widget.controller,
@@ -185,13 +187,13 @@ class _AppTextFieldState extends State<AppTextField> {
             keyboardType: widget.keyboardType,
           ),
         ),
-        _validationError == null? 0.0.sbH: 5.sp.sbH,
-        _validationError == null? 0.0.sbH:
+        widget.showValidation? _validationError == null? 0.0.sbH: 5.sp.sbH: 0.0.sbH,
+        widget.showValidation? _validationError == null? 0.0.sbH:
         Row(
           children: [
             AppText(_validationError??"", size: 13.sp, color: primaryColor,)
           ],
-        )
+        ): 0.0.sbH
       ],
     );
   }

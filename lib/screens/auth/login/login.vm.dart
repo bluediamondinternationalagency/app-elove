@@ -3,7 +3,8 @@ import 'package:r4m/utils/dartz.x.dart';
 import 'package:r4m/utils/snack_message.dart';
 
 import '../../base.vm.dart';
-import 'login.pin.ui.dart';
+import '../../home/bottom.nav.ui.dart';
+import '../sign_up/signup.ui.dart';
 
 class LoginViewModel extends BaseViewModel {
   bool obscure = true;
@@ -12,20 +13,21 @@ class LoginViewModel extends BaseViewModel {
   var pinController = TextEditingController();
   var finalPhoneController = TextEditingController();
 
-  String removeLeadingZero(String phoneNumber) {
-    if (phoneNumber.trim().startsWith("0")) {
-      return phoneNumber.trim().substring(1);
-    } else {
-      return phoneNumber.trim();
-    }
-  }
-
   onChange(String? val)async{
     formKey.currentState!.validate();
     phoneNumber = val??"";
     notifyListeners();
   }
 
+
+  onChanged(String? val)async{
+    formKey.currentState!.validate();
+    notifyListeners();
+  }
+
+  navigateToSignUp(){
+    navigationService.navigateToWidget(const HonestView());
+  }
 
   changeObscure(){
     obscure = !obscure;
@@ -38,14 +40,15 @@ class LoginViewModel extends BaseViewModel {
     notifyListeners();
   }
 
-  login(String phone) async {
+  login() async {
     startLoader();
     try{
       var res = await repository.login(
-        phoneNumber: phone, pin: pinController.text.trim()
+        email: phoneController.text.trim(), pin: pinController.text.trim()
       );
       if(res.isRight()){
         showCustomToast("Login Successful", success: true);
+        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
         stopLoader();
         notifyListeners();
       }else{
@@ -65,8 +68,8 @@ class LoginViewModel extends BaseViewModel {
 
   }
 
-  goToPin(){
-    navigationService.navigateToWidget(LoginPinScreen(phoneNumber: finalPhoneController.text.trim()));
-  }
+  // goToPin(){
+  //   navigationService.navigateToWidget(LoginPinScreen(phoneNumber: finalPhoneController.text.trim()));
+  // }
 
 }

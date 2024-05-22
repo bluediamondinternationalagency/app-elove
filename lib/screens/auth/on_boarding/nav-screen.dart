@@ -8,6 +8,7 @@ import '../../../data/repository/repository.service.dart';
 import '../../../data/services/local/user.service.dart';
 import '../../../locator.dart';
 import '../../../utils/widget_extensions.dart';
+import '../../home/bottom.nav.ui.dart';
 import '../auth_selector/auth.selector.ui.dart';
 
 class NavScreen extends StatefulWidget {
@@ -28,17 +29,7 @@ class _NavScreenState extends State<NavScreen> {
   init() async {
     Timer(const Duration(seconds: 0), () {
       if(locator<UserService>().isUserLoggedIn){
-        // if(locator<UserService>().user.user?.verification?.email==false){
-        //   navigationService.navigateToAndRemoveUntil(VerifyOTPRoute);
-        // }else{
-        //   if(locator<UserService>().user.pinSet==true){
-        //     /*TODO*/
-        //     navigationService.navigateToAndRemoveUntilWidget(const LoginWithPinScreen());
-        //   }else{
-        //     // CreatePinRoute
-        //     navigationService.navigateToAndRemoveUntil(CreatePinRoute);
-        //   }
-        // }
+        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
       }else{
         navigationService.navigateToAndRemoveUntilWidget(const AuthSelectorScreen());
         // navigationService.navigateToWidget(const HomePage());

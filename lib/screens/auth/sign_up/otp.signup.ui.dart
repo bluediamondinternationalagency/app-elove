@@ -13,6 +13,7 @@ import '../../../data/cache/palette.dart';
 import '../../../utils/validator.dart';
 import '../../../widget/app-button.dart';
 import '../../../widget/apptexts.dart';
+import '../../../widget/auth-progress-indicator.dart';
 import '../../base.ui.dart';
 
 class OtpSignUpScreen extends StatelessWidget {
@@ -25,7 +26,9 @@ class OtpSignUpScreen extends StatelessWidget {
       onModelReady: (m)=> m.startTimer(),
       notDefaultLoading: true,
       builder: (_, model, theme, child)=> Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+          title: Text(LocaleData.createAnAccount.convertString()),
+        ),
         body: Padding(
           padding: 16.sp.padA,
           child: Form(
@@ -33,9 +36,13 @@ class OtpSignUpScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                AuthProgressIndicator(
+                    total: 7, current: fromEmail==true?6: 4
+                ),
+                30.sp.sbH,
                 AppText(
                   LocaleData.enterCode.convertString(),
-                  size: 25.sp,
+                  size: 16.sp,
                   weight: FontWeight.w500,
                 ),
                 10.sp.sbH,

@@ -10,6 +10,7 @@ import 'package:r4m/widget/text_field.dart';
 
 import '../../../widget/app-button.dart';
 import '../../../widget/apptexts.dart';
+import '../../../widget/auth-progress-indicator.dart';
 import '../../base.ui.dart';
 
 class PhoneSignUpScreen extends StatelessWidget {
@@ -20,7 +21,9 @@ class PhoneSignUpScreen extends StatelessWidget {
     return BaseView<SignUpViewModel>(
       notDefaultLoading: true,
       builder: (_, model, theme, child)=> Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+          title: Text(LocaleData.createAnAccount.convertString()),
+        ),
         body: Padding(
           padding: 16.sp.padA,
           child: Form(
@@ -28,9 +31,13 @@ class PhoneSignUpScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const AuthProgressIndicator(
+                    total: 7, current: 3
+                ),
+                30.sp.sbH,
                 AppText(
                   LocaleData.enterPhoneNumber.convertString(),
-                  size: 25.sp,
+                  size: 16.sp,
                   weight: FontWeight.w500,
                 ),
                 20.sp.sbH,
@@ -45,6 +52,7 @@ class PhoneSignUpScreen extends StatelessWidget {
                           if(value.length != 14){
                             return "Invalid Phone Number";
                           }
+                          return null;
                         },
                       ),
                       30.sp.sbH,

@@ -18,16 +18,15 @@ class AuthenticationService {
     required String firstName,
     required String lastName,
     required String gender,
-    required String pin,
-    required String otpToken
+    required String password,
   }) async {
     try {
-      Response response = await connect().post("auth/signup/pin", data: {
+      Response response = await connect().post("auth/signup/password", data: {
         "phoneNumber": phoneNumber,
         "email": email,
         "name": "$firstName $lastName",
         "gender": gender.toUpperCase(),
-        "pin": pin,
+        "password": password,
       });
       return Right(ResModel.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
@@ -38,13 +37,13 @@ class AuthenticationService {
   }
 
   Future<Either<ResModel, LoginResponse>> login({
-    required String phoneNumber,
+    required String email,
     required String pin
   }) async {
     try {
-      Response response = await connect().post("auth/login/pin", data: {
-        "phoneNumber": phoneNumber,
-        "pin": pin,
+      Response response = await connect().post("auth/login/password", data: {
+        "email": email,
+        "password": pin,
       });
       return Right(LoginResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {

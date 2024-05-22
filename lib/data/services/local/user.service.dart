@@ -2,12 +2,14 @@ import 'dart:convert';
 
 import 'package:get_storage/get_storage.dart';
 import 'package:r4m/data/repository/repository.service.dart';
+import 'package:r4m/screens/auth/login/login.ui.dart';
 import 'package:r4m/utils/dartz.x.dart';
 
 import '../../../locator.dart';
 import '../../cache/database-keys.dart';
 import '../../model/login.model.dart';
 import '../../model/user.model.dart';
+import 'navigation.service.dart';
 import 'storage.service.dart';
 
 StorageService storageService = locator<StorageService>();
@@ -28,14 +30,14 @@ class UserService {
   initializer() async {
     final box = GetStorage();
     String? userToken = box.read(DbTable.TOKEN_TABLE_NAME);
-
     if(userToken==null){
       user = User();
       isUserLoggedIn = false;
     }else{
       isUserLoggedIn = true;
-      // await getStoreUser();
+      await getStoreUser();
     }
+    print("ACCESS TOKEN (AUTH)::: $userToken");
     print("Is User Logged In:::: $isUserLoggedIn");
   }
 
@@ -51,7 +53,7 @@ class UserService {
     await storageService.deleteAllItems();
     isUserLoggedIn = false;
     user = User();
-    // locator<NavigationService>().navigateToAndRemoveUntil(LoginRoute);
+    locator<NavigationService>().navigateToAndRemoveUntilWidget(const LoginScreen());
   }
 
 

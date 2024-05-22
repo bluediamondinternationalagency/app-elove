@@ -23,19 +23,13 @@ class HonestView extends StatelessWidget {
         body: Padding(
           padding: 16.sp.padA,
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
                 LocaleData.honestQuestion.convertString(),
-                size: 25.sp,
-                weight: FontWeight.w500,
-                align: TextAlign.center,
-              ),
-              30.sp.sbH,
-              AppText(
-                LocaleData.tapCheckMark.convertString(),
                 size: 16.sp,
-                weight: FontWeight.w700,
-                align: TextAlign.center,
+                weight: FontWeight.w500,
+                align: TextAlign.start,
               ),
               30.sp.sbH,
               Expanded(
@@ -54,9 +48,32 @@ class HonestView extends StatelessWidget {
                         borderRadius: BorderRadius.circular(16.sp)
                       ),
                       alignment: Alignment.center,
-                      child: SvgPicture.asset(
-                        AppImages.checkMarkLarge,
-                        color: model.isHonest? null: textFieldBorderColor.withOpacity(0.3),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          SizedBox(
+                            height: height(context),
+                            width: width(context),
+                            child: Padding(
+                              padding: 25.sp.padA,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  AppText(
+                                    LocaleData.tapCheckMark.convertString(),
+                                    size: 13.sp,
+                                    align: TextAlign.start,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SvgPicture.asset(
+                            AppImages.checkMarkLarge,
+                            color: model.isHonest? null: textFieldBorderColor.withOpacity(0.3),
+                          ),
+                        ],
                       ),
                     ),
                   ),
