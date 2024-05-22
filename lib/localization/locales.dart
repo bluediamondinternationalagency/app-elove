@@ -54,10 +54,42 @@ mixin LocaleData {
   static const String welcomeUser = 'welcomeUser';
   static const String emptyPhoneNumber = 'emptyPhoneNumber';
   static const String invalidPhoneNumber = 'invalidPhoneNumber';
+  static const String password8 = 'password8';
+  static const String passwordNumber = 'passwordNumber';
+  static const String passwordCapital = 'passwordCapital';
+  static const String passwordSmall = 'passwordSmall';
+  static const String passwordSign = 'passwordSign';
+  static const String resetLoginPassword = 'resetLoginPassword';
+  static const String setLoginPassword = 'setLoginPassword';
+  static const String phoneNumberExists = 'phoneNumberExists';
+  static const String enterPassword = 'enterPassword';
+  static const String confirmPassword = 'confirmPassword';
+  static const String materialPoints = 'materialPoints';
+  static const String assets = 'assets';
+  static const String filter = 'filter';
+  static const String logOut = 'logOut';
+  static const String confirmLogOut = 'confirmLogOut';
+  static const String confirmPasswordSamePassword = 'confirmPasswordSamePassword';
 
 
   static const Map<String, dynamic> EN = {
     emptyPhoneNumber: "Phone Number cannot be empty",
+    materialPoints: "Material Points",
+    logOut: "Log out",
+    confirmLogOut: "Confirm Log out",
+    assets: "Assets",
+    filter: "Filter",
+    password8: "8 characters minimum",
+    enterPassword: "Enter Password",
+    confirmPassword: "Confirm Password",
+    phoneNumberExists: "Please use another number as this number exists already",
+    resetLoginPassword: "Reset login password",
+    setLoginPassword: "Create login password",
+    passwordNumber: "A number",
+    passwordCapital: "CAPITAL letter",
+    passwordSmall: "small letter",
+    confirmPasswordSamePassword: "Confirm password Must be equal to password",
+    passwordSign: "Password must contain signs (\$-@!*)",
     invalidPhoneNumber: "Invalid Phone Number",
     not: 'Not %a?  ',
     welcomeUser: 'Welcome',
@@ -104,7 +136,7 @@ mixin LocaleData {
     createAnAccount: 'Create an account',
     iHaveAccount: 'I already have an account',
     tapCheckMark: 'Promise yourself by tapping on the checkmark',
-    honestQuestion: 'As you know, true relationship is requires honesty. Do you promise to be an honest person?',
+    honestQuestion: 'True relationship requires honesty. Do you promise to be an honest person?',
     byCreating: 'By tapping “Create an account” or “I already have anaccout”, you agree to our Terms. Learn how we process your data in our Privact Policy and Cookies Policy',
 
 

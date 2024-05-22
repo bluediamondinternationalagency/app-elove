@@ -4,8 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 import 'package:r4m/data/services/local/cache.service.dart';
 import 'package:r4m/localization/locales.dart';
-import 'package:r4m/screens/auth/login/login.ui.dart';
-import 'package:r4m/screens/auth/sign_up/confirm.pin.signup.ui.dart';
 import 'package:r4m/screens/auth/sign_up/gender.signup.ui.dart';
 import 'package:r4m/utils/dartz.x.dart';
 import 'package:r4m/utils/snack_message.dart';
@@ -13,6 +11,7 @@ import 'package:r4m/utils/string-extensions.dart';
 import 'package:r4m/widget/success-screen.dart';
 
 import '../../base.vm.dart';
+import '../../home/bottom.nav.ui.dart';
 import 'create.pin.signup.ui.dart';
 import 'email.signup.ui.dart';
 import 'name.signup.ui.dart';
@@ -21,6 +20,14 @@ import 'phone.signup.ui.dart';
 
 class SignUpViewModel extends BaseViewModel {
   bool isHonest = false;
+
+  bool hasNumber = false;
+  bool has8Character = false;
+  bool hasSymbol = false;
+  bool hasSmallLetter = false;
+  bool hasCapitalLetter = false;
+  bool sameAsPassword = false;
+
   bool obscure = true;
   var firstNameController = TextEditingController();
   var emailController = TextEditingController();
@@ -48,9 +55,39 @@ class SignUpViewModel extends BaseViewModel {
     notifyListeners();
   }
 
+  validates(){
+    String value = pinController.text.trim();
+    RegExp regex = RegExp(r'[A-Z]');
+    RegExp smallRegex = RegExp(r"[a-z]");
+    RegExp numberRegex = RegExp(r'\d');
+    RegExp signRegex = RegExp(r'[!@#$%^&*(),\-_.?":;{}|<>]');
+    has8Character = value.length > 7;
+    hasNumber = numberRegex.hasMatch(value);
+    hasSmallLetter = smallRegex.hasMatch(value);
+    hasSymbol = signRegex.hasMatch(value);
+    hasCapitalLetter = regex.hasMatch(value);
+    sameAsPassword = value == confirmPinController.text.trim();
+    notifyListeners();
+
+  }
+
+  double calculateValidationRatio() {
+    int trueCount = 0;
+    if (hasNumber) trueCount++;
+    if (has8Character) trueCount++;
+    if (hasSymbol) trueCount++;
+    if (hasSmallLetter) trueCount++;
+    if (hasCapitalLetter) trueCount++;
+    if (sameAsPassword) trueCount++;
+
+    return trueCount / 6;
+  }
+
+
   onChange(String? val)async{
     formKey.currentState!.validate();
     onChangePhoneNumber(val??"");
+    validates();
     notifyListeners();
   }
 
@@ -79,7 +116,12 @@ class SignUpViewModel extends BaseViewModel {
     try{
       var res = await repository.checkPhoneNumber(phoneNumber: phoneNumber);
       if(res.isRight()){
-        isNotAvailable = true;
+        if(res.asRight().exists==false){
+          isNotAvailable = true;
+        }else{
+          showCustomToast(LocaleData.phoneNumberExists.convertString());
+          isNotAvailable = false;
+        }
         stopLoader();
         notifyListeners();
       }else{
@@ -239,14 +281,17 @@ class SignUpViewModel extends BaseViewModel {
   submit()async{
     startLoader();
     try{
-      var res = await repository.signUp(phoneNumber: appCache.phone??"", email: appCache.authModel.email??"", firstName: appCache.authModel.firstName??"", lastName: appCache.authModel.lastName??"", gender: appCache.authModel.gender??"", pin: appCache.authModel.pin??"", otpToken: "");
+      var res = await repository.signUp(phoneNumber: appCache.phone??"", email: appCache.authModel.email??"", firstName: appCache.authModel.firstName??"", lastName: appCache.authModel.lastName??"", gender: appCache.authModel.gender??"", password: pinController.text.trim());
       if(res.isRight()){
         showCustomToast(res.asRight().message??"", success: true);
         stopLoader();
         notifyListeners();
         navigationService.navigateToWidget(
           SuccessScreen(
-            onTap:()=> navigationService.navigateToAndRemoveUntilWidget(const LoginScreen()),
+            onTap:(){
+              navigationService.goBack();
+              login();
+            },
             title: "Hi ${appCache.authModel.firstName??""}",
             body: LocaleData.accountCreatedSuccessfully.convertString(),
           )
@@ -348,6 +393,29 @@ class SignUpViewModel extends BaseViewModel {
     navigationService.navigateToWidget(const EmailSignUpScreen());
   }
 
+  login() async {
+    startLoader();
+    try{
+      var res = await repository.login(
+          email: appCache.authModel.email??"", pin: pinController.text.trim()
+      );
+      if(res.isRight()){
+        showCustomToast("Login Successful", success: true);
+        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
+        stopLoader();
+        notifyListeners();
+      }else{
+        showCustomToast(res.asLeft().message??"");
+        stopLoader();
+        notifyListeners();
+      }
+    }catch(err){
+      print(err);
+      stopLoader();
+      notifyListeners();
+    }
+  }
+
   navigateToConfirmPin(){
     appCache.authModel = AuthModel(
       firstName: appCache.authModel.firstName,
@@ -357,7 +425,7 @@ class SignUpViewModel extends BaseViewModel {
       email: appCache.authModel.email,
       pin: pinController.text.trim()
     );
-    navigationService.navigateToWidget(const ConfirmPinScreen());
+    // navigationService.navigateToWidget(const ConfirmPinScreen());
   }
 
   navigateToPin(){

@@ -21,15 +21,15 @@ String? Function(String?)? passwordValidator = (String? val) {
   RegExp numberRegex = RegExp(r'\d');
   RegExp signRegex = RegExp(r'[!@#$%^&*(),\-_.?":;{}|<>]');
   if (value.length < 7) {
-    return "password must be more than seven (7) 😭";
+    return LocaleData.password8.convertString();
   } else if (!regex.hasMatch(value)){
-    return "password must contain CAPITAL letter 😭";
+    return LocaleData.passwordCapital.convertString();
   } else if (!smallRegex.hasMatch(value)){
-    return "password must contain small letter 😭";
+    return LocaleData.passwordSmall;
   } else if (!numberRegex.hasMatch(value)){
-    return "password must contain Numbers (0-9) 😭";
+    return LocaleData.passwordNumber.convertString();
   } else if (!signRegex.hasMatch(value)){
-    return "password must contain signs (\$-@!*) 😭";
+    return LocaleData.passwordSign.convertString();
   }
   return null;
 };

@@ -7,15 +7,18 @@ import '../../locator.dart';
 import '../model/check.number.model.dart';
 import '../model/default.model.dart';
 import '../model/login.model.dart';
+import '../model/recommendation-response.dart';
 import '../model/user.model.dart';
 import '../model/verify.otp.response.dart';
 import '../services/local/storage.service.dart';
 import '../services/local/user.service.dart';
 import '../services/web/authentication.service.dart';
+import '../services/web/explore.service.dart';
 
 StorageService _storageService = locator<StorageService>();
 UserService _userService = locator<UserService>();
 AuthenticationService _auth = locator<AuthenticationService>();
+ExploreService _exploreService = locator<ExploreService>();
 NavigationService navigationService = locator<NavigationService>();
 
 class Repository {
@@ -26,8 +29,7 @@ class Repository {
     required String firstName,
     required String lastName,
     required String gender,
-    required String pin,
-    required String otpToken
+    required String password,
   }) async {
     return _auth.signUp(
       phoneNumber: phoneNumber,
@@ -35,16 +37,15 @@ class Repository {
       firstName: firstName,
       lastName: lastName,
       gender: gender,
-      pin: pin,
-      otpToken: otpToken
+      password: password,
     );
   }
 
   Future<Either<ResModel, LoginResponse>> login({
-    required String phoneNumber,
+    required String email,
     required String pin
   }) async {
-    var res = await _auth.login(phoneNumber: phoneNumber, pin: pin);
+    var res = await _auth.login(email: email, pin: pin);
     if(res.isRight()){
       _userService.storeToken(res.asRight());
     }
@@ -70,6 +71,10 @@ class Repository {
     required String otp
   }) async {
     return _auth.verifyForgetPin(phoneNumber: phoneNumber, otp: otp);
+  }
+
+  Future<Either<ResModel, RecommendationResponse>> getRecommendation({int? page, int? limit}) async {
+    return _exploreService.getRecommendation(page: page, limit: limit);
   }
 
   Future<Either<ResModel, ResModel>> forgetPin({

@@ -56,7 +56,6 @@ class AppCard extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            splashColor: splashColor?? Colors.grey.shade500,
             borderRadius: borderRadius?? BorderRadius.circular(radius ?? 12),
             child: Container(
               height: heights,
@@ -64,7 +63,7 @@ class AppCard extends StatelessWidget {
               padding: padding ?? 16.0.padA,
               decoration: decoration ??
                   BoxDecoration(
-                      color: color??(backgroundColor!=null ? backgroundColor!.withOpacity(0.9): Theme.of(context).backgroundColor),
+                      color: color??(backgroundColor!=null ? backgroundColor!.withOpacity(0.9): Colors.transparent),
                       borderRadius: borderRadius??  BorderRadius.circular(radius ?? 12),
                       boxShadow: useShadow != true
                           ? null

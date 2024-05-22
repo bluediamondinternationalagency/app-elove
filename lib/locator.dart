@@ -8,10 +8,13 @@ import 'data/services/local/storage.service.dart';
 import 'data/services/local/theme.service.dart';
 import 'data/services/local/user.service.dart';
 import 'data/services/web/authentication.service.dart';
+import 'data/services/web/explore.service.dart';
 import 'screens/auth/auth_selector/auth.selector.vm.dart';
 import 'screens/auth/login/login.vm.dart';
 import 'screens/auth/sign_up/signup.vm.dart';
 import 'screens/base.vm.dart';
+import 'screens/home/bottom.nav.vm.dart';
+import 'screens/home/explore/explore.vm.dart';
 
 GetIt locator = GetIt.I;
 
@@ -28,6 +31,7 @@ setUpServices(){
   locator.registerLazySingleton<UserService>(() => UserService());
   locator.registerLazySingleton<ThemeModel>(() => ThemeModel());
   locator.registerLazySingleton<LocaleService>(() => LocaleService());
+  locator.registerLazySingleton<ExploreService>(() => ExploreService());
   locator.registerLazySingleton<AuthenticationService>(() => AuthenticationService());
 }
 
@@ -37,4 +41,6 @@ registerViewModel(){
   locator.registerFactory<AuthSelectorViewModel>(() => AuthSelectorViewModel());
   locator.registerFactory<SignUpViewModel>(() => SignUpViewModel());
   locator.registerFactory<LoginViewModel>(() => LoginViewModel());
+  locator.registerFactory<BottomNavigationViewModel>(() => BottomNavigationViewModel());
+  locator.registerFactory<ExploreHomeViewModel>(() => ExploreHomeViewModel());
 }

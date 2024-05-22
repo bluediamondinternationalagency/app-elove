@@ -8,6 +8,7 @@ import 'package:r4m/widget/app-card.dart';
 
 import '../../../localization/locales.dart';
 import '../../../widget/apptexts.dart';
+import '../../../widget/auth-progress-indicator.dart';
 import '../../base.ui.dart';
 import 'signup.vm.dart';
 
@@ -18,7 +19,9 @@ class GenderSignUpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseView<SignUpViewModel>(
         builder: (_, model, them, child)=> Scaffold(
-          appBar: AppBar(),
+          appBar: AppBar(
+            title: Text(LocaleData.createAnAccount.convertString()),
+          ),
           body: Form(
             key: model.formKey,
             child: Padding(
@@ -26,9 +29,13 @@ class GenderSignUpScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  const AuthProgressIndicator(
+                      total: 7, current: 2
+                  ),
+                  30.sp.sbH,
                   AppText(
                     LocaleData.iAm.convertString(),
-                    size: 25.sp,
+                    size: 16.sp,
                     weight: FontWeight.w500,
                   ),
                   16.sp.sbH,

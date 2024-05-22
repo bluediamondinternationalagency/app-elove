@@ -6,6 +6,7 @@ import 'package:r4m/utils/widget_extensions.dart';
 
 import '../../../data/cache/palette.dart';
 import '../../../localization/locales.dart';
+import '../../../utils/validator.dart';
 import '../../../widget/app-button.dart';
 import '../../../widget/apptexts.dart';
 import '../../../widget/text_field.dart';
@@ -35,22 +36,27 @@ class LoginScreen extends StatelessWidget {
                         weight: FontWeight.w500,
                       ),
                       20.sp.sbH,
-                      CustomPhoneNumberInput(
+                      AppTextField(
+                        labelText: LocaleData.enterEmail.convertString(),
+                        validator: emailValidator,
                         controller: model.phoneController,
-                        onInputChanged: (val)=>model.onChange(val.phoneNumber),
-                        validator: (val){
-                          String value = val??"";
-                          if(value.length != 14){
-                            return "Invalid Phone Number";
-                          }
-                        },
+                        onChanged: model.onChanged,
+                      ),
+                      30.sp.sbH,
+                      AppTextField(
+                        controller: model.pinController,
+                        isPassword: true,
+                        onChanged: model.onChanged,
+                        maxLines: 1,
+                        labelText: LocaleData.enterPassword.convertString(),
+                        validator: passwordValidator,
                       ),
                     ],
                   ),
                 ),
                 AppButton(
                   isLoading: model.isLoading,
-                  onTap: model.phoneNumber.length == 14? model.goToPin : null,
+                  onTap: model.formKey.currentState?.validate()==true? model.login : null,
                   text: LocaleData.continues.convertString(),
                 ),
                 16.sp.sbH,
@@ -69,7 +75,7 @@ class LoginScreen extends StatelessWidget {
                           color: orange
                         ),
                           recognizer: TapGestureRecognizer()
-                            ..onTap =(){}
+                            ..onTap =model.navigateToSignUp
                       ),
                     ],
                   ),

@@ -10,6 +10,22 @@ class AppImages {
   static const checkMark = 'assets/svg/check_mark_2.svg';
   static const errorIcon = 'assets/svg/error_icon.svg';
   static const successIcon = 'assets/svg/success_icon.svg';
+  static const chat = 'assets/svg/chat.svg';
+  static const explore = 'assets/svg/explore.svg';
+  static const feed = 'assets/svg/feed.svg';
+  static const wave = 'assets/svg/wave.svg';
+  static const wave1 = 'assets/svg/wave1.svg';
+  static const love = 'assets/svg/love.svg';
+  static const love1 = 'assets/svg/love1.svg';
+  static const flower = 'assets/svg/flower.svg';
+  static const flower1 = 'assets/svg/heart1.svg';
+  static const match = 'assets/svg/match.svg';
+  static const shop = 'assets/svg/shop.svg';
+  static const materialPoint = 'assets/svg/material-point.svg';
+  static const crush = 'assets/svg/crush.svg';
+  static const pic1 = 'https://s3-alpha-sig.figma.com/img/d67f/54dd/870828eb512d701ecc33feb9c71d6646?Expires=1717372800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=Dgr9MXhlPeL5RyTiE4m~WcrlxmN90b1K0zZNv9MjjaKyPrq2zcpbVqwZWD1DydedCtO1iydOJlOzQRVTojWG9GMwUKxDPLVSQI-zazujIq6H~PgYw2KE0xBegNwezt36NZH0jjB1q4cvhWmfpi9EaNzzoc1exIyvzBefCNKlkzDmk15rZjr2S4k36Kr8jL1lFEFCFYMa1Z3S-hpZ~btFRRTi9OUIwfU2iXjUMCrU~-uS6DJ2CMwWniYon-FKPOI2QuNwEZcvi4D6zXBADXo11r2jf1KYf~DjNt4vBVLSgMWb5kkFNcoOLlQFVbFyYNtUcaJCxLbw7uKosHEulCSgVQ__';
+  static const pic2 ='https://s3-alpha-sig.figma.com/img/9aa5/6766/fc589aef71a434e396c3b39e7b53e210?Expires=1717372800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=H3Fxgfwn43e1VsmcqsRGX6GPwxRtG8sJC60SFb-C7-yS2Ob2-i4byEbfbJ0m4ajo3-G3F0cv96CbsYuzFT69Cg1wS5SbK7Chw-j5KbW-uXl6~8LsvFziGGIn-mh0cuhxp91o0oVmQE320saohCYZx9jNStVDXMDK0mOCGa5gEhH6npSk4pndJ6M~wt8pZM0dCAq9ohlpyCeShLbec1y~MB0IZU1xspy57AnA6UDgqskZZd9uJzN6~0RW1zPd427yiiK-n~0j7lZdn3kthHybGfhZcPid~ihICogSVGNq8beEVX0WnEBH8rOKxXu2Qqqsd6Agi58YcO0vt5xdEniCvg__';
+  static const pic3 ='https://s3-alpha-sig.figma.com/img/0f03/545d/c278b946d21e34cbba7ad5a3804c2385?Expires=1717372800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=J-IdKLdF~95yTZdBh7MNWsq1sl0JPDglaS0PRkbtXUhHf23kF9ADuk-Q5ObM6C-zqyVb-7spwAGdqkeKa1x8jg9RGkac5PkE-4DEfnWjh-JSSj2ma-P5y~bjrySg4JDsIoetIR5A-rZIS8OzlXIiWlVdxJqYRifHHfd5Fs2LuY7Xud0N-0173snBx~odjSiQnXDjm0zb0H7Vi0q1NGEZxpXk~Jzn-1XjzJ9EfpBjd9CO0RqYtJ2IRFG9Ic7fKl67NxW5VKVwGlIKC3LUoRTuwIrnt4n5Fas0sLwZErSAUkSoXlGi2Ymk~1LbfdXmwoG5Nk1RMdNYT-RHYXDKsQlEzg__';
 
 
 }

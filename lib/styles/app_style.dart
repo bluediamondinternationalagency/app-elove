@@ -26,17 +26,17 @@ class Styles {
         focusColor: const Color(0xffA8DAB5),
         disabledColor: const Color(0xFFBFACAC),
         iconTheme: IconThemeData(
-          color: isDark? Colors.white: Colors.black
+          color: isDark? Colors.white: textColorLightMode
         ),
         textTheme: TextTheme(
           bodyMedium: TextStyle(
-            color: isDark? Colors.white : Colors.black,
+            color: isDark? Colors.white : textColorLightMode,
             fontSize: 14.sp,
             fontFamily: 'Aileron',
             fontWeight: FontWeight.normal,
           ),
           bodyLarge: TextStyle(
-            color: isDark? Colors.white : Colors.black,
+            color: isDark? Colors.white : textColorLightMode,
             fontSize: 24.sp,
             fontFamily: 'Aileron',
             fontWeight: FontWeight.w700,
@@ -45,7 +45,7 @@ class Styles {
             fontSize: 16.sp,
             fontFamily: 'Aileron',
             fontWeight: FontWeight.w700,
-            color: isDark? Colors.white : Colors.black
+            color: isDark? Colors.white : textColorLightMode
           ),
           // subtitle2: TextStyle(
           //     fontSize: 24.sp,
@@ -62,11 +62,11 @@ class Styles {
           systemOverlayStyle: isDark? SystemUiOverlayStyle.light: SystemUiOverlayStyle.dark,
           color: Colors.transparent,
           foregroundColor: Colors.black,
-          iconTheme: const IconThemeData(color: Colors.black),
+          iconTheme: IconThemeData(color: textColorLightMode),
           titleTextStyle: TextStyle(
-            fontSize: 20.sp,
-            fontWeight: FontWeight.w700,
-            color: isDark? Colors.white : Colors.black,
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w600,
+            color: isDark? Colors.white : textColorLightMode,
             fontFamily: 'Aileron',
           ),
         ),

@@ -11,6 +11,7 @@ import 'package:r4m/widget/text_field.dart';
 
 import '../../../widget/app-button.dart';
 import '../../../widget/apptexts.dart';
+import '../../../widget/auth-progress-indicator.dart';
 import '../../base.ui.dart';
 
 class EmailSignUpScreen extends StatelessWidget {
@@ -21,7 +22,9 @@ class EmailSignUpScreen extends StatelessWidget {
     return BaseView<SignUpViewModel>(
       notDefaultLoading: true,
       builder: (_, model, theme, child)=> Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+          title: Text(LocaleData.createAnAccount.convertString()),
+        ),
         body: Padding(
           padding: 16.sp.padA,
           child: Form(
@@ -29,12 +32,16 @@ class EmailSignUpScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const AuthProgressIndicator(
+                    total: 7, current: 5
+                ),
+                30.sp.sbH,
                 Expanded(
                   child: ListView(
                     children: [
                       AppText(
                         LocaleData.whatsYourEmail.convertString(),
-                        size: 25.sp,
+                        size: 16.sp,
                         weight: FontWeight.w700,
                       ),
                       10.sp.sbH,

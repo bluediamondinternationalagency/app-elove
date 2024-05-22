@@ -13,7 +13,9 @@ import '../data/services/local/locale.service.dart';
 import '../data/services/local/navigation.service.dart';
 import '../data/services/local/storage.service.dart';
 import '../data/services/local/user.service.dart';
+import '../localization/locales.dart';
 import '../locator.dart';
+import '../widget/action-widget.dart';
 
 class BaseViewModel extends ChangeNotifier {
   ViewState _viewState = ViewState.Loading;
@@ -75,12 +77,12 @@ class BaseViewModel extends ChangeNotifier {
   }
 
   showLogout()async{
-    // popDialog(
-    //     context: navigationService.navigatorKey.currentState!.context,
-    //     onTap: userService.logout,
-    //     title: "${LocaleData.logOut.convertString()} ${(userService.user.user?.firstName??"").toTitleCase()} ${(userService.user.user?.lastName??"").toTitleCase()}",
-    //     subTitle: LocaleData.confirmLogOut.getString(navigationService.navigatorKey.currentState!.context)
-    // );
+    popDialog(
+        context: navigationService.navigatorKey.currentState!.context,
+        onTap: userService.logout,
+        title: "${LocaleData.logOut.convertString()} ${(userService.user.name??"").toTitleCase()}",
+        subTitle: LocaleData.confirmLogOut.convertString()
+    );
   }
 
   showSoftLogout()async{
@@ -208,18 +210,18 @@ class BaseViewModel extends ChangeNotifier {
     return await showCupertinoModalSheet(
         barrierDismissible: false,
         context: context,
-        builder: (BuildContext context) => Container()
-        // ActionBottomSheet(
-        //   onTap: onTap,
-        //   title: title,
-        //   subTitle: subTitle,
-        //   cancelButtonText: cancelButtonText,
-        //   doItButtonText: doItButtonText,
-        //   prefixIcon1: prefixIcon1,
-        //   prefixIcon2: prefixIcon2,
-        //   otherOnTap: otherOnTap,
-        //   child: child,
-        // )
+        builder: (BuildContext context) =>
+        ActionBottomSheet(
+          onTap: onTap,
+          title: title,
+          subTitle: subTitle,
+          cancelButtonText: cancelButtonText,
+          doItButtonText: doItButtonText,
+          prefixIcon1: prefixIcon1,
+          prefixIcon2: prefixIcon2,
+          otherOnTap: otherOnTap,
+          child: child,
+        )
     );
   }
 
