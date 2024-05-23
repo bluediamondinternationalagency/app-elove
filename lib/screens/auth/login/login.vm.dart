@@ -4,6 +4,7 @@ import 'package:r4m/utils/snack_message.dart';
 
 import '../../base.vm.dart';
 import '../../home/bottom.nav.ui.dart';
+import '../forget-password/selector.forgot.ui.dart';
 import '../sign_up/signup.ui.dart';
 
 class LoginViewModel extends BaseViewModel {
@@ -29,6 +30,10 @@ class LoginViewModel extends BaseViewModel {
     navigationService.navigateToWidget(const HonestView());
   }
 
+  navigateToForgot(){
+    navigationService.navigateToWidget(const TypeSelectorScreen());
+  }
+
   changeObscure(){
     obscure = !obscure;
     notifyListeners();
@@ -47,6 +52,7 @@ class LoginViewModel extends BaseViewModel {
         email: phoneController.text.trim(), pin: pinController.text.trim()
       );
       if(res.isRight()){
+        await repository.getUser();
         showCustomToast("Login Successful", success: true);
         navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
         stopLoader();

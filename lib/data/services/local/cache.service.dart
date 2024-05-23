@@ -21,6 +21,7 @@ class AppCache {
   String? otp;
   String? emailOtp;
   String? phone;
+  String? forgotEmailType;
   AuthModel authModel = AuthModel();
 
   clearAuth(){

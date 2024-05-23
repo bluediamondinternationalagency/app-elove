@@ -32,8 +32,8 @@ class LoginScreen extends StatelessWidget {
                     children: [
                       AppText(
                         LocaleData.loginToContinue.convertString(),
-                        size: 25.sp,
-                        weight: FontWeight.w500,
+                        size: 16.sp,
+                        weight: FontWeight.w700,
                       ),
                       20.sp.sbH,
                       AppTextField(
@@ -51,6 +51,20 @@ class LoginScreen extends StatelessWidget {
                         labelText: LocaleData.enterPassword.convertString(),
                         validator: passwordValidator,
                       ),
+                      50.sp.sbH,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            onTap: model.navigateToForgot,
+                            child: AppText(
+                              LocaleData.forgotPassword.convertString(),
+                              color: orange,
+                              weight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      )
                     ],
                   ),
                 ),
