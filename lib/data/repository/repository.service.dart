@@ -90,6 +90,38 @@ class Repository {
     return _auth.requestOtpPhone(phoneNumber: phoneNumber);
   }
 
+  Future<Either<ResModel, ResModel>> forgotPasswordEmail({
+    required String email,
+  }) async {
+    return _auth.forgotPasswordEmail(email: email);
+  }
+
+  Future<Either<ResModel, ResModel>> resetForgotPassword({
+    required String emailOrPhone,
+    required String password,
+    required bool isEmail,
+  }) async {
+    return _auth.resetForgotPassword(emailOrPhone: emailOrPhone, password: password, isEmail: isEmail);
+  }
+
+  Future<Either<ResModel, ResModel>> verifyForgotPassword({
+    required String emailOrPhone,
+    required String otp,
+    required bool isEmail,
+  }) async {
+    return _auth.verifyForgotPassword(
+      emailOrPhone: emailOrPhone,
+      otp: otp,
+      isEmail: isEmail
+    );
+  }
+
+  Future<Either<ResModel, ResModel>> forgotPasswordPhone({
+    required String phoneNumber,
+  }) async {
+    return _auth.forgotPasswordPhone(phoneNumber: phoneNumber);
+  }
+
   Future<Either<ResModel, ResModel>> requestOtp({
     required String email,
   }) async {

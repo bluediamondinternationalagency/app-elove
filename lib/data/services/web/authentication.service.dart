@@ -152,6 +152,86 @@ class AuthenticationService {
     }
   }
 
+  Future<Either<ResModel, ResModel>> forgotPasswordEmail({
+    required String email,
+  }) async {
+    try {
+      Response response = await connect().post("auth/forgot/password",
+        data: {
+          "email": email
+        }
+      );
+      return Right(ResModel.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, ResModel>> forgotPasswordPhone({
+    required String phoneNumber,
+  }) async {
+    try {
+      Response response = await connect().post("auth/forgot/password",
+        data: {
+          "phoneNumber": phoneNumber
+        }
+      );
+      return Right(ResModel.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, ResModel>> verifyForgotPassword({
+    required String emailOrPhone,
+    required String otp,
+    required bool isEmail,
+  }) async {
+    try {
+      Response response = await connect().post("auth/forgot/password/verify",
+        data: isEmail? {
+          "email": emailOrPhone,
+          "otp": otp
+        }: {
+          "phoneNumber": emailOrPhone,
+          "otp": otp
+        }
+      );
+      return Right(ResModel.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, ResModel>> resetForgotPassword({
+    required String emailOrPhone,
+    required String password,
+    required bool isEmail,
+  }) async {
+    try {
+      Response response = await connect().patch("auth/reset/password",
+        data: isEmail? {
+          "email": emailOrPhone,
+          "password": password
+        }: {
+          "phoneNumber": emailOrPhone,
+          "password": password
+        }
+      );
+      return Right(ResModel.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
   Future<Either<ResModel, ResModel>> requestOtpPhone({
     required String phoneNumber,
   }) async {

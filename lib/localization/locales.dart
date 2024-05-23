@@ -49,6 +49,7 @@ mixin LocaleData {
   static const String login = 'login';
   static const String enterPinToContinue = 'enterPinToContinue';
   static const String forgotPin = 'forgotPin';
+  static const String forgotPassword = 'forgotPassword';
   static const String switchAccount = 'switchAccount';
   static const String not = 'notUser';
   static const String welcomeUser = 'welcomeUser';
@@ -69,12 +70,21 @@ mixin LocaleData {
   static const String filter = 'filter';
   static const String logOut = 'logOut';
   static const String confirmLogOut = 'confirmLogOut';
+  static const String recoverWith = 'recoverWith';
+  static const String emailAddress = 'emailAddress';
+  static const String enterCodeToReset = 'enterCodeToReset';
+  static const String loading = 'loading';
   static const String confirmPasswordSamePassword = 'confirmPasswordSamePassword';
 
 
   static const Map<String, dynamic> EN = {
     emptyPhoneNumber: "Phone Number cannot be empty",
     materialPoints: "Material Points",
+    loading: "Loading..",
+    emailAddress: "Email Address",
+    enterCodeToReset: "Enter the code to reset your password",
+    recoverWith: "I want to recover my password with...",
+    forgotPassword: "Forgot Password",
     logOut: "Log out",
     confirmLogOut: "Confirm Log out",
     assets: "Assets",

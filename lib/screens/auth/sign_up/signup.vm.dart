@@ -100,6 +100,30 @@ class SignUpViewModel extends BaseViewModel {
     }
   }
 
+  login(String email, String password) async {
+    startLoader();
+    try{
+      var res = await repository.login(
+          email: email, pin: password
+      );
+      if(res.isRight()){
+        await repository.getUser();
+        showCustomToast("Login Successful", success: true);
+        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
+        stopLoader();
+        notifyListeners();
+      }else{
+        showCustomToast(res.asLeft().message??"");
+        stopLoader();
+        notifyListeners();
+      }
+    }catch(err){
+      print(err);
+      stopLoader();
+      notifyListeners();
+    }
+  }
+
 
   onChangeEmail(String val)async{
     isEmailNotAvailable = false;
@@ -107,7 +131,11 @@ class SignUpViewModel extends BaseViewModel {
   }
 
   changeGender(String val)async{
-    selectedGender = val;
+    if(LocaleData.male.convertString() ==val){
+      selectedGender = "MALE";
+    }else{
+      selectedGender = "FEMALE";
+    }
     notifyListeners();
   }
 
@@ -290,7 +318,7 @@ class SignUpViewModel extends BaseViewModel {
           SuccessScreen(
             onTap:(){
               navigationService.goBack();
-              login();
+              login(appCache.authModel.email??"", pinController.text.trim());
             },
             title: "Hi ${appCache.authModel.firstName??""}",
             body: LocaleData.accountCreatedSuccessfully.convertString(),
@@ -391,29 +419,6 @@ class SignUpViewModel extends BaseViewModel {
       phoneNumber: appCache.authModel.phoneNumber,
     );
     navigationService.navigateToWidget(const EmailSignUpScreen());
-  }
-
-  login() async {
-    startLoader();
-    try{
-      var res = await repository.login(
-          email: appCache.authModel.email??"", pin: pinController.text.trim()
-      );
-      if(res.isRight()){
-        showCustomToast("Login Successful", success: true);
-        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
-        stopLoader();
-        notifyListeners();
-      }else{
-        showCustomToast(res.asLeft().message??"");
-        stopLoader();
-        notifyListeners();
-      }
-    }catch(err){
-      print(err);
-      stopLoader();
-      notifyListeners();
-    }
   }
 
   navigateToConfirmPin(){
