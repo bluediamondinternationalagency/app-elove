@@ -21,7 +21,19 @@ class StateScreen extends StatelessWidget {
       onModelReady: (m)=> m.locationInit(),
       notDefaultLoading: true,
       builder: (_, model, theme, child)=> Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+          actions: [
+            model.userService.user.basicDetails?.state != null ? InkWell(
+              onTap: model.navigateToWork,
+              child: Padding(
+                padding: 16.sp.padH,
+                child: AppText(
+                  LocaleData.skip.convertString(), color: primaryColor,
+                ),
+              ),
+            ): 0.0.sbH
+          ],
+        ),
         body: Padding(
           padding: 16.sp.padA,
           child: Column(

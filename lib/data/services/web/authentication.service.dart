@@ -295,7 +295,7 @@ class AuthenticationService {
     num? longitude,
     num? latitude,
     String? preferredAgeRange,
-    int? preferredLocationRadius,
+    num? preferredLocationRadius,
     String? profileImage,
     String? profileAudio,
     String? prospect,

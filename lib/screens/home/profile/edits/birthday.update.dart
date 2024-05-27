@@ -19,7 +19,19 @@ class BirthdayUpdate extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseView<ProfileEditViewModel>(
       builder: (_, model, theme, child)=> Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+          actions: [
+            model.userService.user.basicDetails?.dob != null ? InkWell(
+              onTap: model.goToWhatAreYouLookingFor,
+              child: Padding(
+                padding: 16.sp.padH,
+                child: AppText(
+                  LocaleData.skip.convertString(), color: primaryColor,
+                ),
+              ),
+            ): 0.0.sbH
+          ],
+        ),
         body: Padding(
           padding: 16.sp.padA,
           child: Column(
@@ -42,7 +54,7 @@ class BirthdayUpdate extends StatelessWidget {
                           onDateTimeChanged: model.changeDateOfBirth,
                           minimumYear: 1900,
                           maximumDate: DateTime.now().subtract(const Duration(days: 6559)),
-                          initialDateTime: DateTime.now().subtract(const Duration(days: 6570)),
+                          initialDateTime: model.userService.user.basicDetails?.dob != null ? DateTime.parse(model.userService.user.basicDetails?.dob??""): DateTime.now().subtract(const Duration(days: 6570)),
                           backgroundColor: Colors.white,
                         ),
                       ),

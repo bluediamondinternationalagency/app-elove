@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:r4m/data/services/local/location.service.dart';
@@ -11,9 +13,12 @@ import 'package:r4m/utils/dartz.x.dart';
 
 import '../../../../data/cache/palette.dart';
 import '../../../../data/model/country-state-response.dart';
+import '../../../../data/services/local/notification.service.dart';
 import '../../../../utils/app-buttom-sheet.dart';
 import '../../../../utils/snack_message.dart';
 import '../../../base.vm.dart';
+import '../../bottom.nav.ui.dart';
+import '../profile.home.ui.dart';
 import 'birthday.update.dart';
 import 'images.upload.ui.dart';
 import 'location.range.ui.dart';
@@ -21,6 +26,7 @@ import 'profile.picture.upload.dart';
 import 'religion.ui.dart';
 import 'state.ui.dart';
 import 'take.on.religion.dart';
+import 'visible.profile.ui.dart';
 import 'what.are.you.looking.ui.dart';
 import 'work.screen.ui.dart';
 
@@ -30,7 +36,14 @@ class ProfileEditViewModel extends BaseViewModel {
   List<String> imagePaths = [];
   String? selectedProfilePicture;
   List<File> images = [];
+  List<String> profileImages = [];
   DateTime? dob;
+
+  imageInit()async{
+    profileImages = userService.user.basicDetails?.uploads??[];
+    print(profileImages.length);
+    notifyListeners();
+  }
 
   changeDateOfBirth(DateTime val){
     dob = val;
@@ -98,10 +111,18 @@ class ProfileEditViewModel extends BaseViewModel {
     try{
       var res = await repository.uploadImage(image: image?? imagePaths[0]);
       if(res.isRight()){
-        await updateUserObject(
-          goNext: image == null? navigateToProfilePic: navigateToBirthday,
-          profileImage: res.asRight().publicUrl??""
-        );
+        if(image != null){
+          await updateUserObject(
+              goNext: navigateToBirthday,
+              profileImage: res.asRight().publicUrl??""
+          );
+        }else{
+          await updateUserObject(
+              goNext: navigateToProfilePic,
+              uploads: imagePaths
+          );
+        }
+
       }
       stopLoader();
       notifyListeners();
@@ -164,7 +185,7 @@ class ProfileEditViewModel extends BaseViewModel {
     num? longitude,
     num? latitude,
     String? preferredAgeRange,
-    int? preferredLocationRadius,
+    num? preferredLocationRadius,
     String? profileImage,
     String? profileAudio,
     String? prospect,
@@ -293,6 +314,36 @@ class ProfileEditViewModel extends BaseViewModel {
     notifyListeners();
   }
 
+  prospectInit(){
+    if(userService.user.basicDetails?.prospect != null){
+      selectLookingFor(lookingForOptions.firstWhere((element) => element['value']== userService.user.basicDetails?.prospect));
+    }
+    notifyListeners();
+  }
+
+  religiousTakeInit(){
+    if(userService.user.basicDetails?.takeOnReligion != null){
+      selectTakeOnReligion(takeOnReligionOptions.firstWhere((element) => element['value']== userService.user.basicDetails?.takeOnReligion));
+    }
+    notifyListeners();
+  }
+
+  religionInit(){
+    if(userService.user.basicDetails?.religion != null){
+      selectReligion(religionOptions.firstWhere((element) => element['value']== userService.user.basicDetails?.religion));
+    }
+    notifyListeners();
+  }
+
+  workInit(){
+    if(userService.user.basicDetails?.profession != null){
+      workTypeController = TextEditingController(text: userService.user.basicDetails?.profession);
+      formKey.currentState?.validate();
+      notifyListeners();
+    }
+    notifyListeners();
+  }
+
   selectTakeOnReligion(Map<String, String> val)async{
     takeOnReligion = val["value"];
     notifyListeners();
@@ -367,7 +418,10 @@ class ProfileEditViewModel extends BaseViewModel {
   ];
 
   locationInit()async{
-    await getLocation();
+    await getLocalLocation();
+    if(countries.isEmpty){
+      await getLocation();
+    }
   }
 
   List<Countries> countries = [];
@@ -387,6 +441,9 @@ class ProfileEditViewModel extends BaseViewModel {
     if(res?.data != null){
       countries = res?.data??[];
       await changeCountry(countries.firstWhere((country) => country.name!.toLowerCase().contains("nigeria")));
+      if(userService.user.basicDetails?.state != null){
+        changeState(states.firstWhere((element) => element.name!.toUpperCase().contains((userService.user.basicDetails?.state??"").toUpperCase())));
+      }
     }
     notifyListeners();
   }
@@ -398,6 +455,9 @@ class ProfileEditViewModel extends BaseViewModel {
       if(res?.data != null){
         countries = res?.data??[];
         await changeCountry(countries.firstWhere((country) => country.name!.toLowerCase().contains("nigeria")));
+        if(userService.user.basicDetails?.state != null){
+          changeState(states.firstWhere((element) => element.name!.toUpperCase().contains((userService.user.basicDetails?.state??"").toUpperCase())));
+        }
       }
       stopLoader();
       notifyListeners();
@@ -434,16 +494,73 @@ class ProfileEditViewModel extends BaseViewModel {
   }
 
   bool hasLocationPermission = false;
-  PositionGeo? position;
+  Position? position;
+  LatLng? center;
 
   mapInit()async{
     hasLocationPermission = await locator<LocationViewModel>().handlePermission()??false;
     if(hasLocationPermission){
       startLoader();
       position =  await locator<LocationViewModel>().getCurrentPosition();
+      if(position?.longitude != null){
+        center = LatLng(position!.latitude, position!.longitude);
+      }
+      if(userService.user.basicDetails?.preferredAgeRange != null){
+        currentLowerValue = double.parse((userService.user.basicDetails?.preferredAgeRange??"").split("-").first);
+        currentUpperValue = double.parse((userService.user.basicDetails?.preferredAgeRange??"").split("-").last);
+      }
+      if(userService.user.basicDetails?.preferredLocationRadius != null){
+        radius = (userService.user.basicDetails?.preferredLocationRadius??1000).toDouble();
+      }
       stopLoader();
     }
     notifyListeners();
+  }
+
+  GoogleMapController? mopController;
+  double radius = 100.0;
+
+  changeRadius(double value){
+    radius = value;
+    notifyListeners();
+  }
+
+  onMapControllerChange(GoogleMapController controller){
+    mopController = controller;
+    notifyListeners();
+  }
+
+  double currentLowerValue = 18.0;
+  double currentUpperValue = 60.0;
+
+  void onRangeChanged(double lower, double upper) {
+    currentLowerValue = lower;
+    currentUpperValue = upper;
+    notifyListeners();
+  }
+
+  submitRange()async{
+    updateUserObject(
+      goNext: goToVisible,
+      preferredAgeRange: "${currentLowerValue.toInt()}-${currentUpperValue.toInt()}",
+      preferredLocationRadius: radius,
+      longitude: position?.longitude??0.0,
+      latitude: position?.latitude??0.0,
+    );
+  }
+
+  goToVisible() async {
+    await NotificationService.initialize();
+    navigationService.navigateToWidget(const YourProfileVisibleScreen());
+  }
+
+  goToExplore(){
+    navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
+  }
+
+  goToProfile(){
+    navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
+    navigationService.navigateToWidget(const ProfileHomeScreen());
   }
 
 }

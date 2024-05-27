@@ -20,8 +20,21 @@ class WorkSituationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseView<ProfileEditViewModel>(
+      onModelReady: (m) => m.workInit(),
       builder: (_, model, theme, child)=> Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+          actions: [
+            model.userService.user.basicDetails?.profession != null ? InkWell(
+              onTap: model.navigateToTakeLocation,
+              child: Padding(
+                padding: 16.sp.padH,
+                child: AppText(
+                  LocaleData.skip.convertString(), color: primaryColor,
+                ),
+              ),
+            ): 0.0.sbH
+          ],
+        ),
         body: Form(
           key: model.formKey,
           child: Padding(

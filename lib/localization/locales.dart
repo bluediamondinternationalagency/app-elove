@@ -122,9 +122,11 @@ mixin LocaleData {
   static const String returnToExplore = 'returnToExplore';
   static const String profile = 'profile';
   static const String confirmPasswordSamePassword = 'confirmPasswordSamePassword';
+  static const String skip = 'skip';
 
 
   static const Map<String, dynamic> EN = {
+    skip: "Skip",
     emptyPhoneNumber: "Phone Number cannot be empty",
     basicProfile: "Basic Profile",
     profile: "Profile",

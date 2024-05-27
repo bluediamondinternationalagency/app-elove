@@ -37,7 +37,7 @@ dependencies:
   cupertino_icons: ^1.0.6
   flutter_dotenv: ^5.1.0
   get_storage: ^2.1.1
-  get_it: ^7.7.0
+  get_it: ^8.0.0-pre-1
   flutter_screenutil: ^5.9.0
   oktoast: ^3.4.0
   flutter_secure_storage: ^9.1.1
@@ -51,7 +51,7 @@ dependencies:
   cupertino_modal_sheet: ^1.1.0
   flutter_localization: ^0.2.0
   uni_links: ^0.5.1
-  image_picker: ^1.0.8
+  image_picker: ^1.1.1
   flutter_spinkit: ^5.2.1
   flutter_shimmer: ^2.1.2
   url_launcher: ^6.2.6
@@ -62,6 +62,9 @@ dependencies:
   lottie: ^3.1.2
   image_cropper: ^5.0.1
   geolocator: ^11.1.0
+  google_maps_flutter: ^2.3.0
+  flutter_local_notifications: ^17.1.2
+  permission_handler: ^11.3.1
 
 dev_dependencies:
   flutter_test:
@@ -72,7 +75,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^3.0.0
+  flutter_lints: ^4.0.0
 
 icons_launcher:
   image_path: "assets/image/r4m.png"

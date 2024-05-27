@@ -105,7 +105,7 @@ class LocationViewModel extends BaseViewModel {
 
   }
 
-  Future<PositionGeo?> getCurrentPosition() async {
+  Future<Position?> getCurrentPosition() async {
 
     final position = await _geolocatorPlatform.getCurrentPosition();
     print(position);
@@ -117,7 +117,7 @@ class LocationViewModel extends BaseViewModel {
 
     notifyListeners();
 
-    return PositionGeo(latitude: latitude, longitude: longitude);
+    return position;
   }
 
 

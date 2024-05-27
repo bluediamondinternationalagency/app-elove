@@ -4,6 +4,7 @@ class AppImages {
   static const appLogo = 'assets/image/r4m.png';
   static const womanImage = 'assets/image/r4m_woman.png';
   static const homeImage = 'assets/image/marriage.png';
+  static const basicCard = 'assets/image/basic_card.png';
 
   // SVG
   static const checkMarkLarge = 'assets/svg/check_mark.svg';
@@ -12,6 +13,7 @@ class AppImages {
   static const successIcon = 'assets/svg/success_icon.svg';
   static const chat = 'assets/svg/chat.svg';
   static const chatActive = 'assets/svg/chat_a.svg';
+  static const locationRed = 'assets/svg/location_red.svg';
   static const explore = 'assets/svg/explore.svg';
   static const exploreActive = 'assets/svg/explore_a.svg';
   static const feed = 'assets/svg/feed.svg';

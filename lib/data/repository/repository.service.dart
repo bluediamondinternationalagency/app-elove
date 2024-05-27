@@ -136,7 +136,7 @@ class Repository {
   Future<Either<ResModel, User>> getUser() async {
     var res = await _auth.getUser();
     if(res.isRight()){
-      _userService.storeUser(res.asRight());
+      await _userService.storeUser(res.asRight());
     }
     return res;
   }
@@ -149,7 +149,7 @@ class Repository {
     num? longitude,
     num? latitude,
     String? preferredAgeRange,
-    int? preferredLocationRadius,
+    num? preferredLocationRadius,
     String? profileImage,
     String? profileAudio,
     String? prospect,
@@ -195,8 +195,8 @@ class Repository {
 
   Future<CountryStateData?> getCountriesAndState() async {
     var res = await  _auth.getCountriesAndState();
-    if(res?.data!=null){
-      storeCountriesAndState(res);
+    if(res?.data != null){
+      await storeCountriesAndState(res);
     }
     return res;
   }

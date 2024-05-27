@@ -5,6 +5,7 @@ import 'data/services/local/cache.service.dart';
 import 'data/services/local/locale.service.dart';
 import 'data/services/local/location.service.dart';
 import 'data/services/local/navigation.service.dart';
+import 'data/services/local/notification.service.dart';
 import 'data/services/local/storage.service.dart';
 import 'data/services/local/theme.service.dart';
 import 'data/services/local/user.service.dart';
@@ -38,6 +39,7 @@ setUpServices(){
   locator.registerLazySingleton<ExploreService>(() => ExploreService());
   locator.registerLazySingleton<LocationViewModel>(() => LocationViewModel());
   locator.registerLazySingleton<AuthenticationService>(() => AuthenticationService());
+  locator.registerLazySingleton<NotificationService>(() => NotificationService());
 }
 
 registerViewModel(){

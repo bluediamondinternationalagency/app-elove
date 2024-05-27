@@ -19,6 +19,7 @@ import 'data/cache/config.dart';
 import 'data/routes/router.dart';
 import 'data/services/local/locale.service.dart';
 import 'data/services/local/navigation.service.dart';
+import 'data/services/local/notification.service.dart';
 import 'data/services/local/theme.service.dart';
 import 'data/services/local/user.service.dart';
 import 'locator.dart';
@@ -29,6 +30,7 @@ Future<void> main () async {
 
   await dotenv.load(fileName: ".env");
   await GetStorage.init();
+
 
   await setupLocator();
 
@@ -50,6 +52,7 @@ Future<void> main () async {
   // Initialize and check login Status
   await locator<UserService>().initializer();
   await locator<LocaleService>().init();
+  await NotificationService.initialize();
 
 
   runApp(const MyApp());

@@ -45,6 +45,14 @@ class MultipleUploadResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['0'] = this.s0;
     data['1'] = this.s1;
+    data['2'] = this.s2;
+    data['3'] = this.s3;
+    data['4'] = this.s4;
+    data['5'] = this.s5;
+    data['6'] = this.s6;
+    data['7'] = this.s7;
+    data['8'] = this.s8;
+    data['9'] = this.s9;
     return data;
   }
 }

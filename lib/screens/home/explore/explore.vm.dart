@@ -34,10 +34,9 @@ class ExploreHomeViewModel extends BaseViewModel {
 
   checkCompletion() async {
     await Future.delayed(const Duration(milliseconds: 500));
-    showCompleteProfile();
-    // if((userService.user.basicDetails?.completion??0) < 20){
-    //   showCompleteProfile();
-    // }
+    if((userService.user.basicDetails?.completion??0) < 20){
+      showCompleteProfile();
+    }
   }
 
   getRecommendation({int? page, int? limit}) async {

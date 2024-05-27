@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,7 +22,19 @@ class ProfilePicUpload extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseView<ProfileEditViewModel>(
       builder: (_, model, theme, child)=> Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+          actions: [
+            model.userService.user.basicDetails?.profileImage != null ? InkWell(
+              onTap: model.navigateToBirthday,
+              child: Padding(
+                padding: 16.sp.padH,
+                child: AppText(
+                  LocaleData.skip.convertString(), color: primaryColor,
+                ),
+              ),
+            ): 0.0.sbH
+          ],
+        ),
         body: Padding(
           padding: 16.sp.padA,
           child: Column(
@@ -57,12 +70,16 @@ class ProfilePicUpload extends StatelessWidget {
                           color: primaryColor,
                           image: model.selectedProfilePicture != null? DecorationImage(
                             image: FileImage(File(model.selectedProfilePicture??""))
+                          ): model.userService.user.basicDetails?.profileImage != null ? DecorationImage(
+                            image: CachedNetworkImageProvider(model.userService.user.basicDetails?.profileImage??""),
+                            fit: BoxFit.cover
                           ): null
                         ),
                         child: SvgPicture.asset(
                           AppImages.addCircle,
                           height: 45.sp,
                           width: 45.sp,
+                          color: model.userService.user.basicDetails?.profileImage != null ? primaryColor: null,
                         ),
                       ),
                     ),

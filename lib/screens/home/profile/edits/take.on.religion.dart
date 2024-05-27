@@ -17,8 +17,21 @@ class TakeOnReligionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseView<ProfileEditViewModel>(
+      onModelReady: (m)=> m.religiousTakeInit(),
       builder: (_, model, theme, child)=> Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+          actions: [
+            model.userService.user.basicDetails?.takeOnReligion != null ? InkWell(
+              onTap: model.navigateToReligion,
+              child: Padding(
+                padding: 16.sp.padH,
+                child: AppText(
+                  LocaleData.skip.convertString(), color: primaryColor,
+                ),
+              ),
+            ): 0.0.sbH
+          ],
+        ),
         body: Padding(
           padding: 16.sp.padA,
           child: Column(
