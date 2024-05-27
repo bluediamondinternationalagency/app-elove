@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 import 'data/repository/repository.service.dart';
 import 'data/services/local/cache.service.dart';
 import 'data/services/local/locale.service.dart';
+import 'data/services/local/location.service.dart';
 import 'data/services/local/navigation.service.dart';
 import 'data/services/local/storage.service.dart';
 import 'data/services/local/theme.service.dart';
@@ -16,6 +17,8 @@ import 'screens/auth/sign_up/signup.vm.dart';
 import 'screens/base.vm.dart';
 import 'screens/home/bottom.nav.vm.dart';
 import 'screens/home/explore/explore.vm.dart';
+import 'screens/home/profile/edits/profile.edit.vm.dart';
+import 'screens/home/profile/profile.home.vm.dart';
 
 GetIt locator = GetIt.I;
 
@@ -33,6 +36,7 @@ setUpServices(){
   locator.registerLazySingleton<ThemeModel>(() => ThemeModel());
   locator.registerLazySingleton<LocaleService>(() => LocaleService());
   locator.registerLazySingleton<ExploreService>(() => ExploreService());
+  locator.registerLazySingleton<LocationViewModel>(() => LocationViewModel());
   locator.registerLazySingleton<AuthenticationService>(() => AuthenticationService());
 }
 
@@ -45,4 +49,6 @@ registerViewModel(){
   locator.registerFactory<BottomNavigationViewModel>(() => BottomNavigationViewModel());
   locator.registerFactory<ExploreHomeViewModel>(() => ExploreHomeViewModel());
   locator.registerFactory<ForgotPasswordViewModel>(() => ForgotPasswordViewModel());
+  locator.registerFactory<ProfileEditViewModel>(() => ProfileEditViewModel());
+  locator.registerFactory<ProfileHomeViewModel>(() => ProfileHomeViewModel());
 }

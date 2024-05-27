@@ -11,9 +11,7 @@ import '../../cache/database-keys.dart';
 import '../local/storage.service.dart';
 
 
-connect() {
-  StorageService storageService = locator<StorageService>();
-  UserService userService = locator<UserService>();
+connect({bool? useFormData}) {
   BaseOptions options = BaseOptions(
       baseUrl: Config.BASEURL,
       connectTimeout: const Duration(seconds: 60),
@@ -28,9 +26,13 @@ connect() {
         print(options.data.toString());
         final box = GetStorage();
         String? value = box.read(DbTable.TOKEN_TABLE_NAME);
-        // print("ACCESS TOKEN::: $value");
+        print("ACCESS TOKEN::: $value");
         if (value != null && value.isNotEmpty) {
           options.headers['Authorization'] = "Bearer $value";
+          if(useFormData == true){
+            options.headers['Accept'] = "multipart/form-data";
+            options.headers['Content-Type'] = "multipart/form-data";
+          }
         }
         return handler.next(options);
       },

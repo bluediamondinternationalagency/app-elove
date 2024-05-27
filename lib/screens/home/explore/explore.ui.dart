@@ -1,10 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:lottie/lottie.dart';
 import 'package:r4m/data/cache/app-images.dart';
 import 'package:r4m/data/cache/palette.dart';
+import 'package:r4m/data/repository/repository.service.dart';
 import 'package:r4m/localization/locales.dart';
 import 'package:r4m/utils/shimmer_loaders.dart';
 import 'package:r4m/utils/string-extensions.dart';
@@ -12,6 +15,9 @@ import 'package:r4m/utils/widget_extensions.dart';
 import 'package:r4m/widget/app-card.dart';
 import 'package:r4m/widget/apptexts.dart';
 
+import '../../../data/model/user.model.dart';
+import '../../../widget/app-button.dart';
+import '../../../widget/default-profile-pic.dart';
 import '../../base.ui.dart';
 import 'explore.vm.dart';
 
@@ -27,30 +33,15 @@ class ExploreHomeScreen extends StatelessWidget {
           title: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              30.sp.sbW,
+              16.sp.sbW,
               Expanded(
                 child: Row(
                   children: [
-                    Container(
-                      height: 40,
-                      width: 40,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: disablePrimaryColor,
-                        shape: BoxShape.circle,
-                        image: (model.userService.user.basicDetails?.uploads??[]).isEmpty? null: DecorationImage(
-                          image: CachedNetworkImageProvider(
-                            model.userService.user.basicDetails?.uploads?[0]??""
-                          )
-                        ),
+                    InkWell(
+                      onTap: model.goToProfile,
+                      child: DefaultProfilePic(
+                        user: model.userService.user,
                       ),
-                      child: (model.userService.user.basicDetails?.uploads??[]).isEmpty?
-                      AppText(
-                        "${((model.userService.user.name??"").split(" ")[0])[0]}${((model.userService.user.name??"").split(" ")[1])[0]}",
-                        size: 16, weight: FontWeight.w700,
-                        color: secondaryColor,
-                      ) :
-                      null,
                     ),
                     10.sp.sbW,
                     Column(
@@ -91,7 +82,9 @@ class ExploreHomeScreen extends StatelessWidget {
                     bordered: true,
                     borderColor: Theme.of(context).textTheme.bodyMedium?.color,
                     radius: 40,
-                    onTap: (){},
+                    onTap: (){
+                      model.getUser();
+                    },
                     padding: 12.0.padA,
                     expandable: true,
                     child: Row(
@@ -125,7 +118,8 @@ class ExploreHomeScreen extends StatelessWidget {
                     ),
                   ),
                 ],
-              )
+              ),
+              16.sp.sbW,
             ],
           ),
         ),
@@ -340,6 +334,95 @@ class GestureCount extends StatelessWidget {
             weight: FontWeight.w700,
           ),
         ),
+      ),
+    );
+  }
+}
+
+class CompleteProfilePopUp extends StatelessWidget {
+  final User user;
+  final VoidCallback onTap;
+  final double height;
+  const CompleteProfilePopUp({super.key, required this.user, required this.onTap, required this.height});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 20.sp),
+      child: ListView(
+        padding: 0.0.padA,
+        children: [
+          SizedBox(
+            height: height - 80.sp,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(115.sp/2),
+                  child: SizedBox(
+                    height: 115.sp,
+                    width: 115.sp,
+                    child: Stack(
+                      alignment: Alignment.bottomCenter,
+                      children: [
+                        DefaultProfilePic(
+                          user: user,
+                          size: 115.sp,
+                          textSize: 47.sp,
+                        ),
+                        SvgPicture.asset(AppImages.test, width: 115.sp, fit: BoxFit.fitWidth,),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: AppText(
+                            "${(user.basicDetails?.completion??0).toInt()}%",
+                            color: Colors.white,
+                            weight: FontWeight.w700,
+                            size: 20.sp,
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+                Column(
+                  children: [
+                    AppText(
+                      LocaleData.noOneCanSeeYou.convertString(),
+                      isBold: true,
+                      align: TextAlign.center,
+                      size: 16.sp,
+                    ),
+                    16.sp.sbH,
+                    AppText(
+                      LocaleData.inOrderToSend.convertString(),
+                      align: TextAlign.center,
+                    )
+                  ],
+                ),
+                Column(
+                  children: [
+                    AppButton(
+                      isLoading: false,
+                      text: LocaleData.completeMyProfile.convertString(),
+                      onTap: (){
+                        navigationService.goBack();
+                        onTap();
+                      },
+                    ),
+                    5.sp.sbH,
+                    AppButton(
+                      isLoading: false,
+                      text: LocaleData.remindMeLater.convertString(),
+                      onTap: navigationService.goBack,
+                      backGroundColor: Colors.white,
+                      textColor: primaryColor,
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

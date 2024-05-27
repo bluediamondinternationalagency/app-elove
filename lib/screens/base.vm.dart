@@ -2,6 +2,8 @@ import 'package:cupertino_modal_sheet/cupertino_modal_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:r4m/data/services/local/location.service.dart';
+import 'package:r4m/data/services/local/location.service.dart';
 import 'package:r4m/utils/string-extensions.dart';
 import 'package:r4m/utils/widget_extensions.dart';
 
@@ -98,7 +100,7 @@ class BaseViewModel extends ChangeNotifier {
   getUser() async {
     startLoader();
     try{
-      // var res = await repository.getUser();
+      await repository.getUser();
     }catch(err){
       print(err);
     }

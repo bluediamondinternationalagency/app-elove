@@ -72,6 +72,7 @@ class UserService {
     }else{
       User userResponse = User.fromJson(jsonDecode(data));
       user = userResponse;
+      _repository.getUser();
       return user;
     }
   }
