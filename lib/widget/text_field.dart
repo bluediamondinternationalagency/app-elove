@@ -115,10 +115,12 @@ class _AppTextFieldState extends State<AppTextField> {
     return Column(
       children: [
         Container(
-          decoration: !widget.underline? BoxDecoration(
+          decoration: !widget.underline
+              ? BoxDecoration(
             border: Border.all(width: widget.borderWidth ?? 1.sp, color: borderColor),
             borderRadius: BorderRadius.circular(widget.radius ?? 12.sp),
-          ): BoxDecoration(
+          )
+              : BoxDecoration(
             border: Border(
               bottom: BorderSide(width: widget.borderWidth ?? 1.sp, color: borderColor),
             ),
@@ -143,57 +145,61 @@ class _AppTextFieldState extends State<AppTextField> {
             onTap: widget.onTap,
             readOnly: widget.readOnly,
             enabled: widget.enabled ?? true,
-            obscureText: widget.isPassword ? isVisible : false,
+            obscureText: widget.isPassword ? !isVisible : false,
             textInputAction: widget.textInputAction ?? TextInputAction.next,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
             controller: widget.controller,
             inputFormatters: widget.inputFormatters,
             decoration: InputDecoration(
-                filled: true, // Add this line to enable filled decoration
-                counter: 0.0.sbH,
+                filled: true,
+                counter: null,
+                counterText: "",
                 hintText: widget.hintText,
-                enabled: widget.enabled??true,
-                fillColor:widget.enabled == false? Theme.of(context).disabledColor : ( widget.fillColor ?? Colors.transparent),
+                enabled: widget.enabled ?? true,
+                fillColor: widget.enabled == false
+                    ? Theme.of(context).disabledColor
+                    : (widget.fillColor ?? Colors.transparent),
                 prefixIcon: widget.prefixIcon,
-                suffixIcon: widget.suffixIcon ?? (widget.isPassword
-                    ? IconButton(
-                    onPressed: () {
-                      setState(() {
-                        isVisible = !isVisible;
-                      });
-                    },
-                    icon: widget.suffixIcon ??
-                        Icon(isVisible
-                            ? Iconsax.eye_slash
-                            : Iconsax.eye, size: 20,
-                          color: Theme.of(context).unselectedWidgetColor,
-                        ))
-                    : widget.suffixIcon),
-
+                suffixIcon: widget.suffixIcon ??
+                    (widget.isPassword
+                        ? IconButton(
+                        onPressed: () {
+                          setState(() {
+                            isVisible = !isVisible;
+                          });
+                        },
+                        icon: widget.suffixIcon ??
+                            Icon(
+                              isVisible ? Iconsax.eye_slash : Iconsax.eye,
+                              size: 20,
+                              color: Theme.of(context).unselectedWidgetColor,
+                            ))
+                        : widget.suffixIcon),
                 label: widget.label,
                 labelText: widget.labelText,
                 labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: textFieldBorderColor),
                 hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 15.sp, fontFamily: 'Aileron'),
                 helperStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
                 isDense: true,
-                contentPadding: widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.sp, vertical: 5.sp),
+                contentPadding:
+                widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.sp, vertical: 5.sp),
                 focusedBorder: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 errorBorder: InputBorder.none,
                 focusedErrorBorder: InputBorder.none,
                 disabledBorder: InputBorder.none,
-                errorStyle: TextStyle(fontSize: 0.sp)
-            ),
+                errorStyle: TextStyle(fontSize: 0.sp)),
             keyboardType: widget.keyboardType,
           ),
         ),
-        widget.showValidation? _validationError == null? 0.0.sbH: 5.sp.sbH: 0.0.sbH,
-        widget.showValidation? _validationError == null? 0.0.sbH:
-        Row(
-          children: [
-            AppText(_validationError??"", size: 13.sp, color: primaryColor,)
-          ],
-        ): 0.0.sbH
+        if (widget.showValidation && _validationError != null) ...[
+          SizedBox(height: 5.sp),
+          Row(
+            children: [
+              AppText(_validationError ?? "", size: 13.sp, color: primaryColor)
+            ],
+          )
+        ],
       ],
     );
   }

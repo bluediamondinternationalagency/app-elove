@@ -5,18 +5,11 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:oktoast/oktoast.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-import 'package:r4m/localization/locales.dart';
 import 'package:r4m/styles/app_style.dart';
-import 'package:r4m/utils/snack_message.dart';
-import 'package:r4m/utils/string-extensions.dart';
-import 'package:r4m/utils/validator.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/app-button.dart';
-import 'package:r4m/widget/text_field.dart';
 
 import 'data/cache/config.dart';
-import 'data/routes/router.dart';
 import 'data/services/local/locale.service.dart';
 import 'data/services/local/navigation.service.dart';
 import 'data/services/local/notification.service.dart';
@@ -24,6 +17,7 @@ import 'data/services/local/theme.service.dart';
 import 'data/services/local/user.service.dart';
 import 'locator.dart';
 import 'screens/auth/on_boarding/splash.screen.ui.dart';
+
 
 Future<void> main () async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,7 +46,7 @@ Future<void> main () async {
   // Initialize and check login Status
   await locator<UserService>().initializer();
   await locator<LocaleService>().init();
-  await NotificationService.initialize();
+  NotificationService.initialize();
 
 
   runApp(const MyApp());
