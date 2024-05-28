@@ -3,14 +3,45 @@ import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:r4m/data/model/user.model.dart';
+import 'package:mime/mime.dart';
+import 'package:http_parser/http_parser.dart';
 
 import '../../model/check.number.model.dart';
+import '../../model/country-state-response.dart';
 import '../../model/default.model.dart';
+import '../../model/image-upload-response.dart';
 import '../../model/login.model.dart';
-import '../../model/verify.otp.response.dart';
 import 'base.api.service.dart';
 
 class AuthenticationService {
+
+  Map<String, dynamic> removeNullValues(Map<String, dynamic> json) {
+    // Create a new map to hold the cleaned JSON object
+    final Map<String, dynamic> cleanedJson = {};
+
+    // Iterate over each key-value pair in the original JSON object
+    json.forEach((key, value) {
+      if (value != null) {
+        if (value is Map<String, dynamic>) {
+          // If the value is a nested JSON object, recursively clean it
+          cleanedJson[key] = removeNullValues(value);
+        } else if (value is List) {
+          // If the value is a list, clean each item in the list
+          cleanedJson[key] = value.map((item) {
+            if (item is Map<String, dynamic>) {
+              return removeNullValues(item);
+            }
+            return item;
+          }).toList();
+        } else {
+          // If the value is not null, add it to the cleaned JSON object
+          cleanedJson[key] = value;
+        }
+      }
+    });
+
+    return cleanedJson;
+  }
 
   Future<Either<ResModel, ResModel>> signUp({
     required String phoneNumber,
@@ -256,6 +287,71 @@ class AuthenticationService {
     }
   }
 
+  Future<Either<ResModel, User>> updateUserObject({
+    String? name,
+    String? dob,
+    String? profession,
+    String? state,
+    num? longitude,
+    num? latitude,
+    String? preferredAgeRange,
+    num? preferredLocationRadius,
+    String? profileImage,
+    String? profileAudio,
+    String? prospect,
+    String? religion,
+    String? takeOnReligion,
+    List<String>? uploads,
+  }) async {
+    try {
+      var data = {
+        "name": name,
+        "dob": dob,
+        "profession": profession,
+        "state": state,
+        "longitude": longitude,
+        "latitude":latitude,
+        "preferredAgeRange": preferredAgeRange,
+        "preferredLocationRadius": preferredLocationRadius,
+        "profileImage": profileImage,
+        "profileAudio": profileAudio,
+        "prospect": prospect,
+        "religion": religion,
+        "takeOnReligion": takeOnReligion,
+        "uploads": uploads
+      };
+
+      var nonNullBody = removeNullValues(data);
+
+      Response response = await connect().patch("users/basic", data: nonNullBody);
+      return Right(User.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<CountryStateData?> getCountriesAndState() async {
+    try {
+      Dio dio = Dio();
+      var response = await dio.get("https://countriesnow.space/api/v0.1/countries/states",
+          options: Options(followRedirects: true, headers: {
+            "Accept": "application/json",
+          }));
+      CountryStateData responseData = CountryStateData.fromJson(response.data);
+      return responseData;
+    } on DioError catch (err) {
+
+      var res = resModelFromJson(err.response?.data);
+      // if(res.errors != null){
+      //   showCustomToast(formatErrors(res.errors));
+      // }
+      print(err);
+      return null;
+    }
+  }
+
   Future<Either<ResModel, NumberExistsResponse>> checkPhoneNumber({required String phoneNumber}) async {
     try {
       Response response = await connect().get("auth/exists?phoneNumber=$phoneNumber");
@@ -271,6 +367,44 @@ class AuthenticationService {
     try {
       Response response = await connect().get("auth/exists?email=$email");
       return Right(NumberExistsResponse.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, SingleUploadResponse>> uploadImage({required String image}) async {
+    try {
+      var formData = FormData();
+      formData.files.addAll([
+        MapEntry("image", await MultipartFile.fromFile(image, contentType: MediaType('image', 'jpeg'))),
+      ]);
+      Response response = await connect(useFormData: true).post("upload/image", data: formData);
+      return Right(SingleUploadResponse.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, MultipleUploadResponse>> uploadImages({required List<String> images}) async {
+    try {
+      FormData formData = FormData();
+
+      for (var e in images) {
+        String? type = lookupMimeType(e);
+        String fileType = type??"";
+        String useType = fileType.contains("image")?"image":"video";
+        String useFinal = fileType.contains("image")?"jpeg":"mp4";
+
+        formData.files.addAll([
+          MapEntry("images", await MultipartFile.fromFile(e, contentType: MediaType(useType, useFinal))),
+        ]);
+      }
+      Response response = await connect().post("upload/images", data: formData);
+      return Right(MultipleUploadResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {

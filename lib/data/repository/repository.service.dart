@@ -1,11 +1,16 @@
+import 'dart:convert';
+
 import 'package:dartz/dartz.dart';
 import 'package:r4m/data/services/local/navigation.service.dart';
 import 'package:r4m/data/services/local/navigation.service.dart';
 import 'package:r4m/utils/dartz.x.dart';
 
 import '../../locator.dart';
+import '../cache/database-keys.dart';
 import '../model/check.number.model.dart';
+import '../model/country-state-response.dart';
 import '../model/default.model.dart';
+import '../model/image-upload-response.dart';
 import '../model/login.model.dart';
 import '../model/recommendation-response.dart';
 import '../model/user.model.dart';
@@ -131,9 +136,43 @@ class Repository {
   Future<Either<ResModel, User>> getUser() async {
     var res = await _auth.getUser();
     if(res.isRight()){
-      _userService.storeUser(res.asRight());
+      await _userService.storeUser(res.asRight());
     }
     return res;
+  }
+
+  Future<Either<ResModel, User>> updateUserObject({
+    String? name,
+    String? dob,
+    String? profession,
+    String? state,
+    num? longitude,
+    num? latitude,
+    String? preferredAgeRange,
+    num? preferredLocationRadius,
+    String? profileImage,
+    String? profileAudio,
+    String? prospect,
+    String? religion,
+    String? takeOnReligion,
+    List<String>? uploads,
+  }) async {
+    return _auth.updateUserObject(
+      name: name,
+      dob: dob,
+      profession: profession,
+      state: state,
+      longitude: longitude,
+      latitude: latitude,
+      preferredAgeRange: preferredAgeRange,
+      preferredLocationRadius: preferredLocationRadius,
+      profileImage: profileImage,
+      profileAudio: profileAudio,
+      prospect: prospect,
+      religion: religion,
+      takeOnReligion: takeOnReligion,
+      uploads: uploads,
+    );
   }
 
   Future<Either<ResModel, NumberExistsResponse>> checkPhoneNumber({
@@ -142,8 +181,41 @@ class Repository {
     return _auth.checkPhoneNumber(phoneNumber: phoneNumber);
   }
 
+  Future<Either<ResModel, MultipleUploadResponse>> uploadImages({required List<String> images}) async {
+    return _auth.uploadImages(images: images);
+  }
+
+  Future<Either<ResModel, SingleUploadResponse>> uploadImage({required String image}) async {
+    return _auth.uploadImage(image: image);
+  }
+
   Future<Either<ResModel, NumberExistsResponse>> checkEmail({required String email}) async {
     return _auth.checkEmail(email: email);
+  }
+
+  Future<CountryStateData?> getCountriesAndState() async {
+    var res = await  _auth.getCountriesAndState();
+    if(res?.data != null){
+      await storeCountriesAndState(res);
+    }
+    return res;
+  }
+
+  storeCountriesAndState(CountryStateData? response) async {
+    print("Store countries");
+    await storageService.storeItem(
+        key: DbTable.COUNTRY_STATE_TABLE_NAME, value: jsonEncode(response));
+  }
+
+  Future<CountryStateData?> getLocalCountriesAndState() async {
+    String? data = await storageService.readItem(key: DbTable.COUNTRY_STATE_TABLE_NAME);
+    print(data);
+    if(data!=null){
+      CountryStateData dataResponse = CountryStateData.fromJson(jsonDecode(data));
+      return dataResponse;
+    }else{
+      return null;
+    }
   }
 
 

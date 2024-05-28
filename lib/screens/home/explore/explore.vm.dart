@@ -1,9 +1,16 @@
+import 'package:cupertino_modal_sheet/cupertino_modal_sheet.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:r4m/utils/dartz.x.dart';
 
 import '../../../data/model/recommendation-response.dart';
 import '../../../data/model/user.model.dart';
+import '../../../utils/widget_extensions.dart';
+import '../../../widget/drawer-appbar.dart';
 import '../../base.vm.dart';
+import '../profile/profile.home.ui.dart';
+import 'explore.ui.dart';
 
 class ExploreHomeViewModel extends BaseViewModel {
   RecommendationResponse recommendationResponse = RecommendationResponse();
@@ -21,7 +28,15 @@ class ExploreHomeViewModel extends BaseViewModel {
 
   init()async{
     breakdown = userService.user.gestureOverview?.breakdown?? breakdown;
+    checkCompletion();
     await getRecommendation(page: 1, limit: 50);
+  }
+
+  checkCompletion() async {
+    await Future.delayed(const Duration(milliseconds: 500));
+    if((userService.user.basicDetails?.completion??0) < 20){
+      showCompleteProfile();
+    }
   }
 
   getRecommendation({int? page, int? limit}) async {
@@ -42,6 +57,51 @@ class ExploreHomeViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }
+  }
+
+  showCompleteProfile() async {
+    BuildContext context = navigationService.navigatorKey.currentState!.context;
+    showCupertinoModalSheet(
+        context: context,
+        builder: (_){
+          double heights = 550/844;
+          return DraggableScrollableSheet(
+              initialChildSize: heights,
+              snap: true,
+              maxChildSize: 0.95,
+              snapSizes: [heights, 0.95],
+              builder:(_, scroll){
+                return Container(
+                  decoration: BoxDecoration(
+                      color: Theme.of(_).cardColor,
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(30),
+                        topRight: Radius.circular(30),
+                      )
+                  ),
+                  child: Column(
+                    children: [
+                      SingleChildScrollView(
+                        controller: scroll,
+                        child: Padding(
+                          padding: 16.sp.padA,
+                          child: const BottomSheetAppBar(),
+                        ),
+                      ),
+                      Expanded(
+                          child: CompleteProfilePopUp(user: userService.user, onTap: goToProfile, height: (((550/844) * MediaQuery.of(context).size.height) - 60.sp),)
+                      )
+                    ],
+                  ),
+                );
+              }
+          );
+        }
+    );
+  }
+
+  goToProfile(){
+    navigationService.navigateToWidget(const ProfileHomeScreen()).whenComplete(init);
   }
 
 }

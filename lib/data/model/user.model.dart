@@ -73,21 +73,21 @@ class User {
 class BasicDetails {
   String? id;
   String? userId;
-  Null? profession;
-  Null? dob;
-  Null? state;
+  String? profession;
+  String? dob;
+  String? state;
   String? country;
-  Null? longitude;
-  Null? latitude;
-  Null? preferredAgeRange;
-  Null? preferredLocationRadius;
+  num? longitude;
+  num? latitude;
+  String? preferredAgeRange;
+  num? preferredLocationRadius;
   List<String>? uploads;
-  Null? profileImage;
-  Null? profileAudio;
-  Null? prospect;
-  Null? religion;
-  Null? takeOnReligion;
-  int? completion;
+  String? profileImage;
+  String? profileAudio;
+  String? prospect;
+  String? religion;
+  String? takeOnReligion;
+  num? completion;
   String? createdAt;
   String? updatedAt;
 

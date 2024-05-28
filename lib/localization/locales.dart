@@ -74,12 +74,108 @@ mixin LocaleData {
   static const String emailAddress = 'emailAddress';
   static const String enterCodeToReset = 'enterCodeToReset';
   static const String loading = 'loading';
+  static const String uploadBestPic = 'uploadBestPic';
+  static const String addAtLeastThree = 'addAtLeastThree';
+  static const String noOneCanSeeYou = 'noOneCanSeeYou';
+  static const String inOrderToSend = 'inOrderToSend';
+  static const String completeMyProfile = 'completeMyProfile';
+  static const String remindMeLater = 'remindMeLater';
+  static const String addPhoto = 'addPhoto';
+  static const String uploadGenuinePics = 'uploadGenuinePics';
+  static const String okay = 'okay';
+  static const String cancel = 'cancel';
+  static const String photoGallery = 'photoGallery';
+  static const String takeAPhoto = 'takeAPhoto';
+  static const String uploadYourProfileImage = 'uploadYourProfileImage';
+  static const String selectAPhoto = 'selectAPhoto';
+  static const String whenIsYourBirthday = 'whenIsYourBirthday';
+  static const String whatAreYouLookingFor = 'whatAreYouLookingFor';
+  static const String marriage = 'marriage';
+  static const String justADate = 'justADate';
+  static const String notSureYet = 'notSureYet';
+  static const String committedRelationShip = 'committedRelationShip';
+  static const String whatsYourTakeReligion = 'whatsYourTakeReligion';
+  static const String itsVeryImportant = 'itsVeryImportant';
+  static const String iDontReallyMind = 'iDontReallyMind';
+  static const String christian = 'christian';
+  static const String catholic = 'catholic';
+  static const String muslim = 'muslim';
+  static const String others = 'others';
+  static const String iRatherNotSay = 'iRatherNotSay';
+  static const String atheist = 'atheist';
+  static const String whereAreYouLocated = 'whereAreYouLocated';
+  static const String whatsYouReligiousBelief = 'whatsYouReligiousBelief';
+  static const String selectYourState = 'selectYourState';
+  static const String whatDoYouDoForWork = 'whatDoYouDoForWork';
+  static const String jobTitle = 'jobTitle';
+  static const String whoWouldYouLikeToSee = 'whoWouldYouLikeToSee';
+  static const String age = 'age';
+  static const String to = 'to';
+  static const String maximumDistance = 'maximumDistance';
+  static const String anyWhere = 'anyWhere';
+  static const String allowUsSendYouNotification = 'allowUsSendYouNotification';
+  static const String yourProfileIsNowVisible = 'yourProfileIsNowVisible';
+  static const String addMoreInfoToIncrease = 'addMoreInfoToIncrease';
+  static const String basicProfile = 'basicProfile';
+  static const String goToProfile = 'goToProfile';
+  static const String illFinishLater = 'illFinishLater';
+  static const String returnToExplore = 'returnToExplore';
+  static const String profile = 'profile';
   static const String confirmPasswordSamePassword = 'confirmPasswordSamePassword';
+  static const String skip = 'skip';
 
 
   static const Map<String, dynamic> EN = {
+    skip: "Skip",
     emptyPhoneNumber: "Phone Number cannot be empty",
+    basicProfile: "Basic Profile",
+    profile: "Profile",
+    illFinishLater: "I’ll finish later, ",
+    returnToExplore: "return to explore",
+    goToProfile: "Go to Profile",
+    addMoreInfoToIncrease: "Add more info to increase your chances",
+    yourProfileIsNowVisible: "You profile is now visible to others",
     materialPoints: "Material Points",
+    age: "Age",
+    allowUsSendYouNotification: "Allow us to send you notification",
+    to: "to",
+    maximumDistance: "Maximum distance",
+    anyWhere: "Anywhere",
+    whoWouldYouLikeToSee: "Who would you like to see?",
+    christian: "Christian",
+    selectYourState: "Select your state",
+    jobTitle: "Job Title",
+    whatDoYouDoForWork: "What do you do for work?",
+    whereAreYouLocated: "Where are you located?",
+    atheist: "Atheist",
+    iRatherNotSay: "I’d rather not say",
+    catholic: "Catholic",
+    others: "Others",
+    muslim: "Muslim",
+    whatsYouReligiousBelief: "What’s your religion beliefs?",
+    iDontReallyMind: "I don’t really mind",
+    itsVeryImportant: "It is very important to me",
+    whatsYourTakeReligion: "What is your take on dating someone with the same religious faith?",
+    marriage: "Marriage",
+    notSureYet: "Not sure yet",
+    justADate: "Just a date",
+    committedRelationShip: "A committed relationship",
+    whenIsYourBirthday: "When is your birthday",
+    whatAreYouLookingFor: "What are you looking for?",
+    uploadYourProfileImage: "Upload your profile image",
+    selectAPhoto: "Select a photo to use are your profile image or avatar.",
+    okay: "Okay!",
+    cancel: "Cancel",
+    photoGallery: "Photo gallery",
+    takeAPhoto: "Take a photo",
+    addPhoto: "Add Photo",
+    uploadGenuinePics: "Upload genuine photos of yourself. They should not display nudity, and should not be avatars, landscapes, babies or animal pictures`",
+    remindMeLater: "Remind me later",
+    completeMyProfile: "Complete my profile",
+    inOrderToSend: "In order to send and receive gestures, your profile needs to be at least 50% complete. This helps people know who they’re connecting with.",
+    noOneCanSeeYou: "No one can see you",
+    uploadBestPic: "Upload your best photos",
+    addAtLeastThree: "Add at least 3 photos of yourself to increase your chances of finding a compatible match.",
     loading: "Loading..",
     emailAddress: "Email Address",
     enterCodeToReset: "Enter the code to reset your password",
