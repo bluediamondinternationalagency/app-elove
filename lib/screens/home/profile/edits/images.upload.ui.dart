@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -68,22 +69,120 @@ class UploadImagesScreen extends StatelessWidget {
                             alignment: Alignment.center,
                             child: Stack(
                               children: [
+                                // GridView.builder(
+                                //     itemCount: (model.userService.user.basicDetails?.uploads?.length??0) + 9,
+                                //     controller: model.scrollController,
+                                //     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                //       crossAxisCount: 3,
+                                //       crossAxisSpacing: 8.sp,
+                                //       mainAxisSpacing: 8.sp,
+                                //       childAspectRatio: 1.5,
+                                //       mainAxisExtent: (height / 3)-10,
+                                //     ),
+                                //     itemBuilder: (_,i){
+                                //       return ClipRRect(
+                                //         borderRadius: BorderRadius.circular(8.sp),
+                                //         child: Container(
+                                //           decoration: const BoxDecoration(
+                                //             color: Color(0xFFF0EBEB)
+                                //           ),
+                                //           child: Container(
+                                //             child: Column(
+                                //               crossAxisAlignment: CrossAxisAlignment.center,
+                                //               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                //               children: [
+                                //                 SvgPicture.asset(
+                                //                   AppImages.brokenImage,
+                                //                   height: 35.sp,
+                                //                   width: 35.sp,
+                                //                 ),
+                                //                 AppText(
+                                //                   LocaleData.addPhoto.convertString(),
+                                //                   isBold: true,
+                                //                   size: 13.sp,
+                                //                   color: const Color(0xFF594D4D),
+                                //                 )
+                                //               ],
+                                //             ),
+                                //           ),
+                                //         ),
+                                //       );
+                                //     }
+                                // ),
                                 GridView.builder(
-                                    itemCount: 9,
-                                    physics: const NeverScrollableScrollPhysics(),
-                                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 3,
-                                      crossAxisSpacing: 8.sp,
-                                      mainAxisSpacing: 8.sp,
-                                      childAspectRatio: 1.5,
-                                      mainAxisExtent: (height / 3)-10,
-                                    ),
-                                    itemBuilder: (_,i){
+                                  itemCount: (model.userService.user.basicDetails?.uploads?.length ?? 0) + (model.imagePaths.length)  + 9,
+                                  controller: model.scrollController,
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 3,
+                                    crossAxisSpacing: 8.sp,
+                                    mainAxisSpacing: 8.sp,
+                                    childAspectRatio: 1.5,
+                                    mainAxisExtent: (height / 3) - 10,
+                                  ),
+                                  itemBuilder: (_, i) {
+                                    List<String> images = model.userService.user.basicDetails?.uploads ?? [];
+                                    int totalLength = (model.userService.user.basicDetails?.uploads?.length ?? 0) + (model.imagePaths.length) + 1;
+                                    if (i < images.length + model.imagePaths.length) {
+                                      String imageUrl;
+                                      bool isNetworkImage;
+                                      if (i < images.length) {
+                                        imageUrl = images[i];
+                                        isNetworkImage = true;
+                                      } else {
+                                        imageUrl = model.imagePaths[i - images.length];
+                                        isNetworkImage = false;
+                                      }
+
+                                      return ClipRRect(
+                                        borderRadius: BorderRadius.circular(8.sp),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFF0EBEB),
+                                            image: DecorationImage(
+                                              image: isNetworkImage
+                                                  ? CachedNetworkImageProvider(imageUrl)
+                                                  : FileImage(File(imageUrl)) as ImageProvider,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          child: Material(
+                                            color: Colors.transparent,
+                                            child: InkWell(
+                                              onTap: () {
+                                                // Handle image tap if needed
+                                              },
+                                              child: Container(),
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    } else if(i == images.length + model.imagePaths.length) {
+                                      // Placeholder for adding a new image
+                                      return ClipRRect(
+                                        borderRadius: BorderRadius.circular(8.sp),
+                                        child: Container(
+                                          color: primaryColor,
+                                          child: Material(
+                                            color: Colors.transparent,
+                                            child: InkWell(
+                                              onTap: model.showCompleteProfile,
+                                              child: Center(
+                                                child: SvgPicture.asset(
+                                                  AppImages.addCircle,
+                                                  height: 35.sp,
+                                                  width: 35.sp,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    }else{
                                       return ClipRRect(
                                         borderRadius: BorderRadius.circular(8.sp),
                                         child: Container(
                                           decoration: const BoxDecoration(
-                                            color: Color(0xFFF0EBEB)
+                                              color: Color(0xFFF0EBEB)
                                           ),
                                           child: Container(
                                             child: Column(
@@ -102,74 +201,6 @@ class UploadImagesScreen extends StatelessWidget {
                                                   color: const Color(0xFF594D4D),
                                                 )
                                               ],
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    }
-                                ),
-                                GridView.builder(
-                                    itemCount: model.imagePaths.length + 1,
-                                    physics: const NeverScrollableScrollPhysics(),
-                                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 3,
-                                      crossAxisSpacing: 8.sp,
-                                      mainAxisSpacing: 8.sp,
-                                      childAspectRatio: 1.5,
-                                      mainAxisExtent: (height / 3)-10,
-                                    ),
-                                  itemBuilder: (_, i) {
-                                      List<String> images = [];
-                                    if (i < images.length + model.imagePaths.length) {
-                                      String imageUrl;
-                                      bool isNetworkImage;
-                                      if (i < images.length) {
-                                        imageUrl = images[i];
-                                        isNetworkImage = true;
-                                      } else {
-                                        imageUrl = model.imagePaths[i - images.length];
-                                        isNetworkImage = false;
-                                      }
-                                      return ClipRRect(
-                                        borderRadius: BorderRadius.circular(8.sp),
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            color: const Color(0xFFF0EBEB),
-                                            image: DecorationImage(
-                                              image: isNetworkImage
-                                                  ? NetworkImage(imageUrl)
-                                                  : FileImage(File(imageUrl)) as ImageProvider,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                          child: Material(
-                                            color: Colors.transparent,
-                                            child: InkWell(
-                                              onTap: () {
-                                                // Handle image tap if needed
-                                              },
-                                              child: Container(),
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    } else {
-                                      // Placeholder for adding a new image
-                                      return ClipRRect(
-                                        borderRadius: BorderRadius.circular(8.sp),
-                                        child: Container(
-                                          color: primaryColor,
-                                          child: Material(
-                                            color: Colors.transparent,
-                                            child: InkWell(
-                                              onTap: model.showCompleteProfile,
-                                              child: Center(
-                                                child: SvgPicture.asset(
-                                                  AppImages.addCircle,
-                                                  height: 35.sp,
-                                                  width: 35.sp,
-                                                )
-                                              ),
                                             ),
                                           ),
                                         ),

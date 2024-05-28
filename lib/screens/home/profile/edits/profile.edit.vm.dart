@@ -31,6 +31,7 @@ import 'what.are.you.looking.ui.dart';
 import 'work.screen.ui.dart';
 
 class ProfileEditViewModel extends BaseViewModel {
+  ScrollController scrollController = ScrollController();
   bool isAccepted = false;
 
   List<String> imagePaths = [];
@@ -166,7 +167,7 @@ class ProfileEditViewModel extends BaseViewModel {
     try{
       var res = await repository.uploadImages(images: imagePaths);
       if(res.isRight()){
-        await updateUserObject(uploads: convertJsonToListOfStrings(jsonDecode(jsonEncode(res.asRight()))), goNext:()=> navigateToProfilePic());
+        await updateUserObject(uploads: [...userService.user.basicDetails?.uploads??[], ...convertJsonToListOfStrings(jsonDecode(jsonEncode(res.asRight())))], goNext:()=> navigateToProfilePic());
       }
       stopLoader();
       notifyListeners();
