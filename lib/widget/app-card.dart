@@ -49,14 +49,14 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: borderRadius??  BorderRadius.circular(radius ?? 12),
+      borderRadius: borderRadius??  BorderRadius.circular(radius ?? 16),
       child: Container(
         margin: margin ?? 0.0.padH,
         child: Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: borderRadius?? BorderRadius.circular(radius ?? 12),
+            borderRadius: borderRadius?? BorderRadius.circular(radius ?? 16),
             child: Container(
               height: heights,
               width: widths ?? (expandable == true ? null : width(context)),
@@ -64,7 +64,7 @@ class AppCard extends StatelessWidget {
               decoration: decoration ??
                   BoxDecoration(
                       color: color??(backgroundColor!=null ? backgroundColor!.withOpacity(0.9): Colors.transparent),
-                      borderRadius: borderRadius??  BorderRadius.circular(radius ?? 12),
+                      borderRadius: borderRadius??  BorderRadius.circular(radius ?? 16),
                       boxShadow: useShadow != true
                           ? null
                           : [

@@ -4,7 +4,11 @@ class AppImages {
   static const appLogo = 'assets/image/r4m.png';
   static const womanImage = 'assets/image/r4m_woman.png';
   static const homeImage = 'assets/image/marriage.png';
+  static const advanced = 'assets/image/advanced.png';
   static const basicCard = 'assets/image/basic_card.png';
+  static const basics = 'assets/image/basics.png';
+  static const becomePremium = 'assets/image/become_premium.png';
+  static const advances = 'assets/image/advances.png';
 
   // SVG
   static const checkMarkLarge = 'assets/svg/check_mark.svg';
@@ -13,8 +17,12 @@ class AppImages {
   static const successIcon = 'assets/svg/success_icon.svg';
   static const chat = 'assets/svg/chat.svg';
   static const chatActive = 'assets/svg/chat_a.svg';
+  static const verificationBadge = 'assets/svg/verify.svg';
+  static const verificationAccount = 'assets/svg/verify_account.svg';
+  static const arrowForward = 'assets/svg/arrowForward.svg';
   static const locationRed = 'assets/svg/location_red.svg';
   static const explore = 'assets/svg/explore.svg';
+  static const logOut = 'assets/svg/logout.svg';
   static const exploreActive = 'assets/svg/explore_a.svg';
   static const feed = 'assets/svg/feed.svg';
   static const feedActive = 'assets/svg/feed_a.svg';
@@ -44,3 +52,66 @@ class AppImages {
 class AppLottie {
   static const redWave = 'assets/lottie/red_wave.json';
 }
+
+List<Map<String, String>> lookingForOptions =[
+  {
+    "title":"Marriage",
+    "value":"MARRIAGE",
+  },
+  {
+    "title":"A committed relationship",
+    "value":"COMMITTED_RELATIONSHIP",
+  },
+  {
+    "title":"Just a date",
+    "value":"DATE",
+  },
+  {
+    "title":"Not sure yet",
+    "value":"UNSURE",
+  },
+
+];
+
+List<Map<String, String>> takeOnReligionOptions =[
+  {
+    "title":"It is very important to me",
+    "value":"VERY_IMPORTANT",
+  },
+  {
+    "title":"I don’t really mind",
+    "value":"DONT_MIND",
+  },
+  {
+    "title":"Not sure yet",
+    "value":"UNSURE",
+  },
+];
+
+List<Map<String, String>> religionOptions =[
+  {
+    "title":"Christian",
+    "value":"CHRISTIANITY",
+  },
+  {
+    "title":"Muslim",
+    "value":"ISLAM",
+  },
+  {
+    "title":"Atheist",
+    "value":"ATHEIST",
+  },
+  {
+    "title":"Agnostic",
+    "value":"AGNOSTIC",
+  },
+  {
+    "title":"Others",
+    "value":"OTHERS",
+  },
+  {
+    "title":"I’d rather not say",
+    "value":"PREFER_NOT_TO_SAY",
+  },
+
+];

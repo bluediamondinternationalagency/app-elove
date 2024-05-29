@@ -66,6 +66,7 @@ mixin LocaleData {
   static const String enterPassword = 'enterPassword';
   static const String confirmPassword = 'confirmPassword';
   static const String materialPoints = 'materialPoints';
+  static const String materialTokens = 'materialTokens';
   static const String assets = 'assets';
   static const String filter = 'filter';
   static const String logOut = 'logOut';
@@ -117,21 +118,66 @@ mixin LocaleData {
   static const String yourProfileIsNowVisible = 'yourProfileIsNowVisible';
   static const String addMoreInfoToIncrease = 'addMoreInfoToIncrease';
   static const String basicProfile = 'basicProfile';
+  static const String addBasicInfo = 'addBasicInfo';
   static const String goToProfile = 'goToProfile';
   static const String illFinishLater = 'illFinishLater';
   static const String returnToExplore = 'returnToExplore';
   static const String profile = 'profile';
   static const String confirmPasswordSamePassword = 'confirmPasswordSamePassword';
+  static const String goPremium = 'goPremium';
   static const String skip = 'skip';
+  static const String seeTheBenefit = 'seeTheBenefit';
+  static const String advanceProfile = 'advanceProfile';
+  static const String standOutFromTheCrowd = 'standOutFromTheCrowd';
+  static const String editProfile = 'editProfile';
+  static const String increaseCharmingAppeal = 'increaseCharmingAppeal';
+  static const String addNewMaterialPoint = 'addNewMaterialPoint';
+  static const String viewAll = 'viewAll';
+  static const String account = 'account';
+  static const String yourAccountIsVerified = 'yourAccountIsVerified';
+  static const String phoneAndEmailVerify = 'phoneAndEmailVerify';
+  static const String settings = 'settings';
+  static const String setting = 'setting';
+  static const String privacyAndNotification = 'privacyAndNotification';
+  static const String editProfileInfo = 'editProfileInfo';
+  static const String photoBioInfo = 'photoBioInfo';
+  static const String helpAndSupport = 'helpAndSupport';
+  static const String faqHelpDesk = 'faqHelpDesk';
+  static const String logout = 'logout';
+  static const String signOutOfAccount = 'signOutOfAccount';
+  // static const String account = 'account';
 
 
   static const Map<String, dynamic> EN = {
+    account: "Account",
+    yourAccountIsVerified: "Your account is verified",
+    phoneAndEmailVerify: "Phone number and email verification",
+    settings: "Settings",
+    materialTokens: "Material Tokens",
+    setting: "Setting",
+    privacyAndNotification: "Privacy and Notification",
+    editProfileInfo: "Edit Profile Info",
+    photoBioInfo: "Profile bio info",
+    helpAndSupport: "Help & support",
+    faqHelpDesk: "FAQ, Help desk",
+    logout: "Log Out",
+    signOutOfAccount: "Sign out of your account",
+    // account: "Account",
+    advanceProfile: "Advance Profile",
+    viewAll: "View all",
+    addNewMaterialPoint: "Add new material token",
+    increaseCharmingAppeal: "Increase your charming appeal by showcasing your best qualities. Profiles with more tokens have 200% more chance of matching.",
+    standOutFromTheCrowd: "Stand out from the crowd with more info",
+    goPremium: "Go premium",
+    seeTheBenefit: "See the benefit you get with a premium account.",
     skip: "Skip",
+    editProfile: "Edit Profile",
     emptyPhoneNumber: "Phone Number cannot be empty",
     basicProfile: "Basic Profile",
     profile: "Profile",
     illFinishLater: "I’ll finish later, ",
     returnToExplore: "return to explore",
+    addBasicInfo: "Add basic profile info to increase your chances ",
     goToProfile: "Go to Profile",
     addMoreInfoToIncrease: "Add more info to increase your chances",
     yourProfileIsNowVisible: "You profile is now visible to others",

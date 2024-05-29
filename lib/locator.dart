@@ -20,6 +20,7 @@ import 'screens/home/bottom.nav.vm.dart';
 import 'screens/home/explore/explore.vm.dart';
 import 'screens/home/profile/edits/profile.edit.vm.dart';
 import 'screens/home/profile/profile.home.vm.dart';
+import 'screens/home/profile/setting/setting.vm.dart';
 
 GetIt locator = GetIt.I;
 
@@ -53,4 +54,5 @@ registerViewModel(){
   locator.registerFactory<ForgotPasswordViewModel>(() => ForgotPasswordViewModel());
   locator.registerFactory<ProfileEditViewModel>(() => ProfileEditViewModel());
   locator.registerFactory<ProfileHomeViewModel>(() => ProfileHomeViewModel());
+  locator.registerFactory<SettingsViewModel>(() => SettingsViewModel());
 }

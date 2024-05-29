@@ -247,4 +247,17 @@ class BaseViewModel extends ChangeNotifier {
     }
   }
 
+  int calculateAge(DateTime dob) {
+    DateTime currentDate = DateTime.now();
+    int age = currentDate.year - dob.year;
+
+    // Adjust the age if the current date is before the person's birthday this year
+    if (currentDate.month < dob.month ||
+        (currentDate.month == dob.month && currentDate.day < dob.day)) {
+      age--;
+    }
+
+    return age;
+  }
+
 }

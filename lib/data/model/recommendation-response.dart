@@ -74,7 +74,7 @@ class BasicDetails {
   int? preferredLocationRadius;
   List<String>? uploads;
   String? profileImage;
-  Null? profileAudio;
+  String? profileAudio;
   String? prospect;
   String? religion;
   String? takeOnReligion;

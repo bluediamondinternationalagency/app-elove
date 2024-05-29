@@ -65,6 +65,8 @@ dependencies:
   google_maps_flutter: ^2.3.0
   flutter_local_notifications: ^17.1.2
   permission_handler: ^11.3.1
+  flutter_sound: ^9.2.13
+  audioplayers: ^6.0.0
 
 dev_dependencies:
   flutter_test:

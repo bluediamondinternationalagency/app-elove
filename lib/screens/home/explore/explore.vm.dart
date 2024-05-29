@@ -10,6 +10,7 @@ import '../../../utils/widget_extensions.dart';
 import '../../../widget/drawer-appbar.dart';
 import '../../base.vm.dart';
 import '../profile/profile.home.ui.dart';
+import '../profile/setting/setting.ui.dart';
 import 'explore.ui.dart';
 
 class ExploreHomeViewModel extends BaseViewModel {
@@ -89,7 +90,7 @@ class ExploreHomeViewModel extends BaseViewModel {
                         ),
                       ),
                       Expanded(
-                          child: CompleteProfilePopUp(user: userService.user, onTap: goToProfile, height: (((550/844) * MediaQuery.of(context).size.height) - 60.sp),)
+                          child: CompleteProfilePopUp(user: userService.user, onTap: goToEdit, height: (((550/844) * MediaQuery.of(context).size.height) - 60.sp),)
                       )
                     ],
                   ),
@@ -101,6 +102,10 @@ class ExploreHomeViewModel extends BaseViewModel {
   }
 
   goToProfile(){
+    navigationService.navigateToWidget(const SettingsScreen()).whenComplete(init);
+  }
+
+  goToEdit(){
     navigationService.navigateToWidget(const ProfileHomeScreen()).whenComplete(init);
   }
 
