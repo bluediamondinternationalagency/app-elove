@@ -15,8 +15,10 @@ import 'package:r4m/utils/widget_extensions.dart';
 import 'package:r4m/widget/app-card.dart';
 import 'package:r4m/widget/apptexts.dart';
 
+import '../../../data/model/recommendation-response.dart';
 import '../../../data/model/user.model.dart';
 import '../../../widget/app-button.dart';
+import '../../../widget/audio_player.dart';
 import '../../../widget/default-profile-pic.dart';
 import '../../base.ui.dart';
 import 'explore.vm.dart';
@@ -103,7 +105,6 @@ class ExploreHomeScreen extends StatelessWidget {
                     bordered: true,
                     borderColor: Theme.of(context).textTheme.bodyMedium?.color,
                     radius: 40,
-                    onTap: model.showLogout,
                     padding: 12.0.padA,
                     expandable: true,
                     child: Row(
@@ -159,6 +160,7 @@ class ExploreHomeScreen extends StatelessWidget {
                 onPageChanged: model.changeRecommendation,
                 itemCount: model.isLoading && model.recommendations.isEmpty? 3 : model.recommendations.length,
                 itemBuilder: (_, i){
+                  Recommendations? recommend = model.recommendations[i];
                   return Container(
                     height: height(context),
                     width: width(context),
@@ -196,7 +198,98 @@ class ExploreHomeScreen extends StatelessWidget {
                                 end: Alignment.bottomCenter
                             ),
                           ),
-                          child: model.isLoading && model.recommendations.isEmpty? const ShimmerCard(): Container(),
+                          child: model.isLoading && model.recommendations.isEmpty?
+                          const ShimmerCard():
+                          Padding(
+                            padding: 16.sp.padA,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppText(
+                                  "${(recommend.name??"").split(" ").first}, ${model.calculateAge(DateTime.parse(recommend.basicDetails?.dob??"${DateTime.now()}"))}",
+                                  size: 31.sp,
+                                  align: TextAlign.start,
+                                  color: Colors.white,
+                                  isBold: true,
+                                ),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    SvgPicture.asset(
+                                      AppImages.materialPoint,
+                                      width: 13.09,
+                                      height: 16.36,
+                                      fit: BoxFit.cover,
+                                    ),
+                                    2.sp.sbW,
+                                    AppText(
+                                      "${recommend.materialPoints?.total??0} ${LocaleData.materialPoints.convertString()}",
+                                      size: 10.sp,
+                                      color: Colors.white,
+                                      isBold: true,
+                                    )
+                                  ],
+                                ),
+                                10.sp.sbH,
+                                Row(
+                                  children: [
+                                    Expanded(child: SoundPlayer(url: recommend.basicDetails?.profileAudio,)),
+                                  ],
+                                ),
+                                16.sp.sbH,
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    SvgPicture.asset(
+                                      AppImages.locationRed,
+                                      height: 16.sp,
+                                      width: 16.sp,
+                                    ),
+                                    10.sp.sbW,
+                                    AppText(recommend.basicDetails?.state??"", size: 13.sp, isBold: true, color: Colors.white,)
+                                  ],
+                                ),
+                                8.sp.sbH,
+                                Row(
+                                  children: [
+                                    AppCard(
+                                      expandable: true,
+                                      bordered: true,
+                                      borderWidth: 1.sp,
+                                      color: Colors.white.withOpacity(0.05),
+                                      borderColor: Colors.white,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8.0.sp, vertical: 2.sp
+                                      ),
+                                      child: AppText(
+                                        recommend.basicDetails?.religion == null? "": (religionOptions.firstWhere((element) => element['value']== (model.userService.user.basicDetails?.religion??""))['title']??"").toTitleCase(),
+                                        size: 10.sp,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    5.sp.sbW,
+                                    AppCard(
+                                      expandable: true,
+                                      bordered: true,
+                                      borderWidth: 1.sp,
+                                      color: Colors.white.withOpacity(0.05),
+                                      borderColor: Colors.white,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8.0.sp, vertical: 2.sp
+                                      ),
+                                      child: AppText(
+                                        recommend.basicDetails?.profession??"",
+                                        size: 10.sp,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ),
