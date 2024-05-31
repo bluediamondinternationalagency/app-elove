@@ -40,10 +40,13 @@ class PhoneEmailScreen extends StatelessWidget {
                       model.appCache.forgotEmailType == "PHONE"?
                       CustomPhoneNumberInput(
                         controller: model.phoneController,
-                        onInputChanged: (val)=>model.onChange(val.phoneNumber),
+                        onInputChanged: (val){
+                          model.getCountryCode(val.dialCode);
+                          model.onChange(val.phoneNumber);
+                        },
                         validator: (val){
-                          String value = val??"";
-                          if(value.length != 14){
+                          String value = transformPhoneNumber(model.phoneController.text.trim().trimSpaces()??"");
+                          if(value.length != 10){
                             return "Invalid Phone Number";
                           }
                           return null;
@@ -77,7 +80,7 @@ class PhoneEmailScreen extends StatelessWidget {
                 10.sp.sbH,
                 AppButton(
                   isLoading: false,
-                  onTap: model.appCache.forgotEmailType == "PHONE"? (model.phoneNumber.length == 14? model.requestOtp: null) : (model.formKey.currentState?.validate() == true? model.requestOtpEmail : null),
+                  onTap: model.appCache.forgotEmailType == "PHONE"? (model.phoneNumber.length == 10? model.requestOtp: null) : (model.formKey.currentState?.validate() == true? model.requestOtpEmail : null),
                   text: LocaleData.continues.convertString(),
                 ),
                 16.sp.sbH,

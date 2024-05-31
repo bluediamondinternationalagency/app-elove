@@ -46,10 +46,13 @@ class PhoneSignUpScreen extends StatelessWidget {
                     children: [
                       CustomPhoneNumberInput(
                         controller: model.phoneController,
-                        onInputChanged: (val)=>model.onChange(val.phoneNumber),
+                        onInputChanged: (val){
+                          model.getCountryCode(val.dialCode);
+                          model.onChange(val.phoneNumber);
+                        },
                         validator: (val){
-                          String value = val??"";
-                          if(value.length != 14){
+                          String value = transformPhoneNumber(model.phoneController.text.trim().trimSpaces()??"");
+                          if(value.length != 10){
                             return "Invalid Phone Number";
                           }
                           return null;

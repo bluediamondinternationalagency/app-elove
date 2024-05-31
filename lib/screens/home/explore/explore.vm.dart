@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:r4m/utils/dartz.x.dart';
+import 'package:r4m/utils/snack_message.dart';
 
 import '../../../data/model/recommendation-response.dart';
 import '../../../data/model/user.model.dart';
@@ -23,14 +24,21 @@ class ExploreHomeViewModel extends BaseViewModel {
   Recommendations? selectedRecommendations;
 
   changeRecommendation(int index){
-    selectedRecommendations = recommendations[index];
+    if(index != recommendations.length){
+      selectedRecommendations = recommendations[index];
+    }
     notifyListeners();
   }
 
   init()async{
     breakdown = userService.user.gestureOverview?.breakdown?? breakdown;
     checkCompletion();
-    await getRecommendation(page: 1, limit: 50);
+    await getRecommendation(page: 1, limit: 500);
+  }
+
+  refresh(int index)async{
+    getUser();
+    getRecommendation(page: 1, limit: 500, index: index);
   }
 
   checkCompletion() async {
@@ -40,7 +48,7 @@ class ExploreHomeViewModel extends BaseViewModel {
     }
   }
 
-  getRecommendation({int? page, int? limit}) async {
+  getRecommendation({int? page, int? limit, int? index}) async {
     startLoader();
     try{
       var res = await repository.getRecommendation(page: page, limit: limit);
@@ -49,10 +57,31 @@ class ExploreHomeViewModel extends BaseViewModel {
         recommendations = recommendationResponse.recommendations??[];
         if(recommendations.isNotEmpty){
           await changeRecommendation(0);
+          pageController = PageController(initialPage: index??0, viewportFraction: 0.8);
         }
         stopLoader();
         notifyListeners();
       }
+      stopLoader();
+      notifyListeners();
+    }catch(err){
+      print(err);
+      stopLoader();
+      notifyListeners();
+    }
+  }
+
+  sendGesture({required String gesture}) async {
+    startLoader();
+    try{
+      var res = await repository.sendGesture(recipientId: selectedRecommendations?.id??"", type: gesture);
+      if(res.isRight()){
+        int index = recommendations.indexWhere((element) => element.id == selectedRecommendations?.id);
+        await refresh(index+1);
+        showCustomToast(res.asRight().message??"", success: true,);
+      }
+      stopLoader();
+      notifyListeners();
     }catch(err){
       print(err);
       stopLoader();

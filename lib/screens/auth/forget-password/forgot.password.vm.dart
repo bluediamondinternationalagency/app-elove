@@ -68,7 +68,7 @@ class ForgotPasswordViewModel extends BaseViewModel {
   requestOtp()async{
     startLoader();
     try{
-      var res = await repository.forgotPasswordPhone(phoneNumber: phoneNumber.split("+").last);
+      var res = await repository.forgotPasswordPhone(phoneNumber: countryCode.substring(1)+phoneNumber);
       if(res.isRight()){
         showCustomToast(res.asRight().message??"", success: true);
         stopLoader();
@@ -214,9 +214,16 @@ class ForgotPasswordViewModel extends BaseViewModel {
   }
 
   onChange(String? val)async{
-    formKey.currentState!.validate();
-    onChangePhoneNumber(val??"");
+    phoneNumber = transformPhoneNumber(phoneController.text.trim().trimSpaces()??"");
     validates();
+    formKey.currentState!.validate();
+    notifyListeners();
+  }
+
+  String countryCode = "";
+
+  getCountryCode(String? val)async{
+    countryCode = val??"";
     notifyListeners();
   }
 

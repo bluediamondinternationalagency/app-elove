@@ -20,4 +20,19 @@ class ExploreService {
     }
   }
 
+  Future<Either<ResModel, ResModel>> sendGesture({String? message, required String recipientId, required String type}) async {
+    try {
+      Response response = await connect().post("gestures", data:{
+        "recipientId": recipientId,
+        "type": type,
+        "message": message
+      });
+      return Right(ResModel.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
 }
