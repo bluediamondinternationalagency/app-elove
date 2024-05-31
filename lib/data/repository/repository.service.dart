@@ -192,6 +192,9 @@ class Repository {
   Future<Either<ResModel, NumberExistsResponse>> checkEmail({required String email}) async {
     return _auth.checkEmail(email: email);
   }
+  Future<Either<ResModel, ResModel>> sendGesture({String? message, required String recipientId, required String type}) async {
+    return _exploreService.sendGesture(recipientId: recipientId, type: type, message: message);
+  }
 
   Future<CountryStateData?> getCountriesAndState() async {
     var res = await  _auth.getCountriesAndState();

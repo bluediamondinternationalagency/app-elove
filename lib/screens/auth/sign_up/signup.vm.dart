@@ -39,6 +39,7 @@ class SignUpViewModel extends BaseViewModel {
   String? selectedGender;
 
   String phoneNumber = "";
+  String countryCode = "";
   bool isNotAvailable = false;
   bool isEmailNotAvailable = false;
 
@@ -83,20 +84,25 @@ class SignUpViewModel extends BaseViewModel {
     return trueCount / 6;
   }
 
-
-  onChange(String? val)async{
-    formKey.currentState!.validate();
-    onChangePhoneNumber(val??"");
-    validates();
+  getCountryCode(String? val)async{
+    countryCode = val??"";
     notifyListeners();
   }
 
-  onChangePhoneNumber(String val)async{
-    isNotAvailable = false;
-    phoneNumber = val;
+
+  onChange(String? val)async{
+    phoneNumber = transformPhoneNumber(phoneController.text.trim().trimSpaces()??"");
+    validates();
+    formKey.currentState!.validate();
+    onChangePhoneNumber(val);
     notifyListeners();
-    if(phoneNumber.length == 14){
-      checkPhoneNumber();
+  }
+
+  onChangePhoneNumber(String? val)async{
+    isNotAvailable = false;
+    notifyListeners();
+    if((countryCode+phoneNumber).length == 14){
+      checkPhoneNumber(countryCode+phoneNumber);
     }
   }
 
@@ -139,7 +145,7 @@ class SignUpViewModel extends BaseViewModel {
     notifyListeners();
   }
 
-  checkPhoneNumber()async{
+  checkPhoneNumber(String phoneNumber)async{
     startLoader();
     try{
       var res = await repository.checkPhoneNumber(phoneNumber: phoneNumber);
@@ -245,7 +251,7 @@ class SignUpViewModel extends BaseViewModel {
   requestOtp()async{
     startLoader();
     try{
-      var res = await repository.requestOtpPhone(phoneNumber: phoneNumber.split("+").last);
+      var res = await repository.requestOtpPhone(phoneNumber: countryCode.substring(1)+phoneNumber);
       if(res.isRight()){
         showCustomToast(res.asRight().message??"", success: true);
         stopLoader();

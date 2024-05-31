@@ -151,44 +151,45 @@ class _AppTextFieldState extends State<AppTextField> {
             controller: widget.controller,
             inputFormatters: widget.inputFormatters,
             decoration: InputDecoration(
-                filled: true,
-                counter: null,
-                counterText: "",
-                hintText: widget.hintText,
-                enabled: widget.enabled ?? true,
-                fillColor: widget.enabled == false
-                    ? Theme.of(context).disabledColor
-                    : (widget.fillColor ?? Colors.transparent),
-                prefixIcon: widget.prefixIcon,
-                suffixIcon: widget.suffixIcon ??
-                    (widget.isPassword
-                        ? IconButton(
-                        onPressed: () {
-                          setState(() {
-                            isVisible = !isVisible;
-                          });
-                        },
-                        icon: widget.suffixIcon ??
-                            Icon(
-                              isVisible ? Iconsax.eye_slash : Iconsax.eye,
-                              size: 20,
-                              color: Theme.of(context).unselectedWidgetColor,
-                            ))
-                        : widget.suffixIcon),
-                label: widget.label,
-                labelText: widget.labelText,
-                labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: textFieldBorderColor),
-                hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 15.sp, fontFamily: 'Aileron'),
-                helperStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
-                isDense: true,
-                contentPadding:
-                widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.sp, vertical: 5.sp),
-                focusedBorder: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                errorBorder: InputBorder.none,
-                focusedErrorBorder: InputBorder.none,
-                disabledBorder: InputBorder.none,
-                errorStyle: TextStyle(fontSize: 0.sp)),
+              filled: true,
+              counter: null,
+              counterText: "",
+              hintText: widget.hintText,
+              enabled: widget.enabled ?? true,
+              fillColor: widget.enabled == false
+                  ? Theme.of(context).disabledColor
+                  : (widget.fillColor ?? Colors.transparent),
+              prefixIcon: widget.prefixIcon,
+              suffixIcon: widget.suffixIcon ??
+                  (widget.isPassword
+                      ? IconButton(
+                      onPressed: () {
+                        setState(() {
+                          isVisible = !isVisible;
+                        });
+                      },
+                      icon: widget.suffixIcon ??
+                          Icon(
+                            isVisible ? Iconsax.eye_slash : Iconsax.eye,
+                            size: 20,
+                            color: Theme.of(context).unselectedWidgetColor,
+                          ))
+                      : widget.suffixIcon),
+              label: widget.label,
+              labelText: widget.labelText,
+              labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: textFieldBorderColor),
+              hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 15.sp, fontFamily: 'Aileron'),
+              helperStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+              isDense: true,
+              contentPadding:
+              widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.sp, vertical: 10.sp),
+              focusedBorder: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              errorBorder: InputBorder.none,
+              focusedErrorBorder: InputBorder.none,
+              disabledBorder: InputBorder.none,
+              errorStyle: TextStyle(fontSize: 0.sp)
+            ),
             keyboardType: widget.keyboardType,
           ),
         ),
