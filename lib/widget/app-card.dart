@@ -51,6 +51,24 @@ class AppCard extends StatelessWidget {
     return ClipRRect(
       borderRadius: borderRadius??  BorderRadius.circular(radius ?? 16),
       child: Container(
+        decoration: decoration?? BoxDecoration(
+          color: color??(backgroundColor!=null ? backgroundColor!.withOpacity(0.9): Colors.transparent),
+          borderRadius: borderRadius??  BorderRadius.circular(radius ?? 16),
+          boxShadow: useShadow != true
+              ? null
+              : [
+            BoxShadow(
+              color: Colors.grey.shade200,
+              blurRadius: blurRadius ?? 1,
+              blurStyle: BlurStyle.normal,
+              spreadRadius: spreadRadius ?? 0.5),
+          ],
+          border: bordered == true
+            ? Border.all(
+            color: borderColor ?? primaryColor,
+            width: borderWidth ?? 2)
+            : null
+        ),
         margin: margin ?? 0.0.padH,
         child: Material(
           color: Colors.transparent,
@@ -61,24 +79,6 @@ class AppCard extends StatelessWidget {
               height: heights,
               width: widths ?? (expandable == true ? null : width(context)),
               padding: padding ?? 16.0.padA,
-              decoration: decoration ??
-                  BoxDecoration(
-                      color: color??(backgroundColor!=null ? backgroundColor!.withOpacity(0.9): Colors.transparent),
-                      borderRadius: borderRadius??  BorderRadius.circular(radius ?? 16),
-                      boxShadow: useShadow != true
-                          ? null
-                          : [
-                        BoxShadow(
-                            color: Colors.grey.shade200,
-                            blurRadius: blurRadius ?? 1,
-                            blurStyle: BlurStyle.normal,
-                            spreadRadius: spreadRadius ?? 0.5)
-                      ],
-                      border: bordered == true
-                          ? Border.all(
-                          color: borderColor ?? primaryColor,
-                          width: borderWidth ?? 2)
-                          : null),
               child: child,
             ),
           ),

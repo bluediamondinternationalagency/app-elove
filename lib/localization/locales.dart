@@ -145,11 +145,25 @@ mixin LocaleData {
   static const String faqHelpDesk = 'faqHelpDesk';
   static const String logout = 'logout';
   static const String signOutOfAccount = 'signOutOfAccount';
+  static const String sendRoseWithMessage = 'sendRoseWithMessage';
+  static const String youreOutOvInteraction = 'youreOutOvInteraction';
+  static const String specialAssets = 'specialAssets';
+  static const String theRose = 'theRose';
+  static const String collectible = 'collectible';
+  static const String claimCollectible = 'claimCollectible';
+  static const String freeHeartAndWave = 'freeHeartAndWave';
   // static const String account = 'account';
 
 
   static const Map<String, dynamic> EN = {
     account: "Account",
+    collectible: "Collectibles",
+    claimCollectible: "Claim Collectibles",
+    freeHeartAndWave: "Free Hearts and Waves replenish everyday but \nyou must login to to collect them",
+    specialAssets: "Special Assets",
+    theRose: "The Red Rose is a special connection asset, it tells the \none you send it to that they are special.",
+    sendRoseWithMessage: "Send rose with a romantic message",
+    youreOutOvInteraction: "Uh-oh! you're running low on flowers. Get more to continue connecting.",
     yourAccountIsVerified: "Your account is verified",
     phoneAndEmailVerify: "Phone number and email verification",
     settings: "Settings",

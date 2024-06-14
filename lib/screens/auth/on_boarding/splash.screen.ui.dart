@@ -32,6 +32,6 @@ class SplashScreen extends StatelessWidget {
         backgroundColor: Theme.of(context).primaryColor,
         nextScreen: const NavScreen(),
       ),
-    );;
+    );
   }
 }

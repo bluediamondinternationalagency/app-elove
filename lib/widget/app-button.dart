@@ -81,7 +81,7 @@ class AppButton extends StatelessWidget {
                       border: Border.all(width: borderWidth ?? 1.sp, color: borderColor ?? appBorderColor),
                       color: backGroundColor != null?
                       (onTap == null || isLoading==true? backGroundColor?.withOpacity(0.5): backGroundColor?.withOpacity(0.95))  :
-                      (onTap == null ? disablePrimaryColor : primaryColor.withOpacity(0.95)),
+                      (onTap == null || isLoading==true ? disablePrimaryColor : primaryColor.withOpacity(0.95)),
                     ),
                     child: Padding(
                         padding:

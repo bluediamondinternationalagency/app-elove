@@ -7,6 +7,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:location/location.dart';
 import 'package:r4m/data/services/local/location.service.dart';
 import 'package:r4m/locator.dart';
 import 'package:r4m/utils/dartz.x.dart';
@@ -290,9 +291,38 @@ class ProfileEditViewModel extends BaseViewModel {
     updateUserObject(goNext: navigateToTakeLocation, profession: workTypeController.text.trim());
   }
 
-  navigateToTakeLocation()async{
-    navigationService.navigateToWidget(const LocationRangeScreen());
+  final Location _locationService = Location();
+
+  navigateToTakeLocation() async {
+    print("Here");
+    bool _serviceEnabled = await _locationService.serviceEnabled();
+    if (!_serviceEnabled) {
+      _serviceEnabled = await _locationService.requestService();
+      if (!_serviceEnabled) {
+        // If the user does not enable the service, return
+        showCustomToast("Enable location to proceed");
+        return;
+      }
+    }
+
+    // Check if the necessary permissions are granted
+    PermissionStatus permissionGranted = await _locationService.hasPermission();
+    if (permissionGranted == PermissionStatus.denied) {
+      permissionGranted = await _locationService.requestPermission();
+      if (permissionGranted != PermissionStatus.granted) {
+        showCustomToast("Enable location to proceed");
+        // If the permission is not granted, return
+        return;
+      }
+    }
+
+    // If the service is enabled and permissions are granted, navigate to the map page
+    String? val = await navigationService.navigateToWidget(const LocationRangeScreen());
   }
+
+  // navigateToTakeLocation()async{
+  //   navigationService.navigateToWidget(const LocationRangeScreen());
+  // }
 
   navigateToTakeOnReligion()async{
     navigationService.navigateToWidget(const TakeOnReligionScreen());

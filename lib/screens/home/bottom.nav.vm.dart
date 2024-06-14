@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:r4m/screens/home/notification/notification.ui.dart';
+import 'package:r4m/utils/dartz.x.dart';
 
+import '../../data/model/notification-response.dart';
 import '../base.vm.dart';
 import 'explore/explore.ui.dart';
 
@@ -10,9 +13,8 @@ class BottomNavigationViewModel extends BaseViewModel {
     Scaffold(),
     Scaffold(),
     Scaffold(),
-    Scaffold(),
+    NotificationScreen(),
   ];
-
 
   onMount(){
     checkFirstTime();
@@ -30,6 +32,19 @@ class BottomNavigationViewModel extends BaseViewModel {
   void onNavigationItem(index) {
     selectedPage = index;
     notifyListeners();
+  }
+
+  List<NotificationResponse> notifications = [];
+
+  Stream<List<NotificationResponse>> getNotifications() async*{
+    // if (await isConnectedToNetwork()) {
+    //   var response = await repository.getNotification();
+    //   if(response.isRight()){
+    //     notifications = response.asRight();
+    //   }
+    //   notifyListeners();
+    //   Future.delayed(const Duration(seconds: 30));
+    // }
   }
 
 }

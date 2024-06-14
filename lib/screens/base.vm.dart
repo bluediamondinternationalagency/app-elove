@@ -1,3 +1,4 @@
+import 'package:connectivity/connectivity.dart';
 import 'package:cupertino_modal_sheet/cupertino_modal_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -258,6 +259,11 @@ class BaseViewModel extends ChangeNotifier {
     }
 
     return age;
+  }
+
+  Future<bool> isConnectedToNetwork() async {
+    var connectivityResult = await (Connectivity().checkConnectivity());
+    return connectivityResult != ConnectivityResult.none;
   }
 
 }

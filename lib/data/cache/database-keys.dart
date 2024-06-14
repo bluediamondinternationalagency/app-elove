@@ -9,6 +9,8 @@ class DbTable {
   static const String BIO_TABLE_TABLE_NAME = 'bioMetricData';
   static const String LANGUAGE_CODE = 'languageCode';
   static const String COUNTRY_STATE_TABLE_NAME = 'COUNTRY_STATE_TABLE_NAME';
+  static const String ROSE_OFFER_KEY = 'ROSE_OFFER_KEY';
+  static const String NOTIFICATION_OFFER_KEY = 'NOTIFICATION_OFFER_KEY';
   static const String FIRST_TIME_USER = 'isThisUserFirstTime';
   static const String LOGIN_TABLE_NAME = 'login';
   static const String USER_INFO_TABLE = 'userInfo';

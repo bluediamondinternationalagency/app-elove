@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:r4m/data/model/user.model.dart';
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
@@ -110,7 +111,7 @@ class AuthenticationService {
         "email": email,
         "otp": otp,
       });
-      print(response.statusCode);
+      debugPrint(response.statusCode.toString());
       return Right(ResModel.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
       return Left(resModelFromJson(e.response?.data));
@@ -347,7 +348,7 @@ class AuthenticationService {
       // if(res.errors != null){
       //   showCustomToast(formatErrors(res.errors));
       // }
-      print(err);
+      debugPrint(err.toString());
       return null;
     }
   }

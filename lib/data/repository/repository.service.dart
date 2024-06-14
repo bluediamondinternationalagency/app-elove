@@ -12,17 +12,20 @@ import '../model/country-state-response.dart';
 import '../model/default.model.dart';
 import '../model/image-upload-response.dart';
 import '../model/login.model.dart';
+import '../model/notification-response.dart';
 import '../model/recommendation-response.dart';
+import '../model/rose-offer-response.dart';
 import '../model/user.model.dart';
 import '../model/verify.otp.response.dart';
 import '../services/local/storage.service.dart';
 import '../services/local/user.service.dart';
 import '../services/web/authentication.service.dart';
 import '../services/web/explore.service.dart';
+import '../services/web/store.service.dart';
 
-StorageService _storageService = locator<StorageService>();
 UserService _userService = locator<UserService>();
 AuthenticationService _auth = locator<AuthenticationService>();
+StoreService _storeService = locator<StoreService>();
 ExploreService _exploreService = locator<ExploreService>();
 NavigationService navigationService = locator<NavigationService>();
 
@@ -192,6 +195,31 @@ class Repository {
   Future<Either<ResModel, NumberExistsResponse>> checkEmail({required String email}) async {
     return _auth.checkEmail(email: email);
   }
+
+  Future<Either<ResModel, List<NotificationResponse>>> getNotification() async {
+    var res = await _storeService.getNotification();
+    if(res.isRight()){
+      await storeNotifications(Notifications(notifications: res.asRight()));
+    }
+    return res;
+  }
+
+  Future<Either<ResModel, GetClaimableGesture>> getClaimableOffers() async {
+    return _storeService.getClaimableOffers();
+  }
+
+  Future<Either<ResModel, ClaimedGestureResponse>> claimOffers() async {
+    return _storeService.claimOffers();
+  }
+
+  Future<Either<ResModel, List<Packs>>> getRoseOffers() async {
+    var res = await _storeService.getRoseOffers();
+    if(res.isRight()){
+      await storeRoseOffer(RoseOfferResponse(packs: res.asRight()));
+    }
+    return res;
+  }
+
   Future<Either<ResModel, ResModel>> sendGesture({String? message, required String recipientId, required String type}) async {
     return _exploreService.sendGesture(recipientId: recipientId, type: type, message: message);
   }
@@ -208,6 +236,39 @@ class Repository {
     print("Store countries");
     await storageService.storeItem(
         key: DbTable.COUNTRY_STATE_TABLE_NAME, value: jsonEncode(response));
+  }
+
+  storeNotifications(Notifications response) async {
+    await storageService.storeItem(
+        key: DbTable.NOTIFICATION_OFFER_KEY, value: jsonEncode(response));
+  }
+
+  storeRoseOffer(RoseOfferResponse response) async {
+    print("Store roses");
+    await storageService.storeItem(
+        key: DbTable.ROSE_OFFER_KEY, value: jsonEncode(response));
+  }
+
+  Future<RoseOfferResponse?> getLocalRoseOffer() async {
+    String? data = await storageService.readItem(key: DbTable.ROSE_OFFER_KEY);
+    print(data);
+    if(data!=null){
+      RoseOfferResponse dataResponse = RoseOfferResponse.fromJson(jsonDecode(data));
+      return dataResponse;
+    }else{
+      return null;
+    }
+  }
+
+  Future<Notifications?> getLocalNotifications() async {
+    String? data = await storageService.readItem(key: DbTable.NOTIFICATION_OFFER_KEY);
+    // print(data);
+    if(data!=null){
+      Notifications dataResponse = Notifications.fromJson(jsonDecode(data));
+      return dataResponse;
+    }else{
+      return null;
+    }
   }
 
   Future<CountryStateData?> getLocalCountriesAndState() async {

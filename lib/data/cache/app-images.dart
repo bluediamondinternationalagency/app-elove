@@ -27,6 +27,9 @@ class AppImages {
   static const feed = 'assets/svg/feed.svg';
   static const feedActive = 'assets/svg/feed_a.svg';
   static const wave = 'assets/svg/wave.svg';
+  static const justHeart = 'assets/svg/just_heart.svg';
+  static const justRose = 'assets/svg/just_rose.svg';
+  static const justWave = 'assets/svg/just_wave.svg';
   static const wave1 = 'assets/svg/wave1.svg';
   static const love = 'assets/svg/love.svg';
   static const love1 = 'assets/svg/love1.svg';

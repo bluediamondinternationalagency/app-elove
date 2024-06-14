@@ -20,6 +20,8 @@ import '../../../data/model/user.model.dart';
 import '../../../widget/app-button.dart';
 import '../../../widget/audio_player.dart';
 import '../../../widget/default-profile-pic.dart';
+import '../../../widget/interaction-build.dart';
+import '../../../widget/stateful-overlay.dart';
 import '../../base.ui.dart';
 import 'explore.vm.dart';
 
@@ -30,219 +32,243 @@ class ExploreHomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseView<ExploreHomeViewModel>(
       onModelReady: (m)=> m.init(),
-      builder: (_, model, theme, child)=> Scaffold(
-        appBar: AppBar(
-          title: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              16.sp.sbW,
-              Expanded(
-                child: Row(
-                  children: [
-                    InkWell(
-                      onTap: model.goToProfile,
-                      child: DefaultProfilePic(
-                        user: model.userService.user,
-                      ),
-                    ),
-                    10.sp.sbW,
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
+      builder: (_, model, theme, child)=> Stack(
+        children: [
+          Scaffold(
+            appBar: AppBar(
+              title: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  16.sp.sbW,
+                  Expanded(
+                    child: Row(
                       children: [
-                        AppText(
-                          model.userService.user.name??"",
-                          size: 15,
-                          weight: FontWeight.w700,
+                        InkWell(
+                          onTap: model.goToProfile,
+                          child: DefaultProfilePic(
+                            user: model.userService.user,
+                          ),
                         ),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
+                        10.sp.sbW,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            SvgPicture.asset(
-                              AppImages.materialPoint,
-                              width: 13.09,
-                              height: 16.36,
-                              fit: BoxFit.cover,
-                            ),
-                            2.sp.sbW,
                             AppText(
-                              "${model.userService.user.materialPoints?.total??0} ${LocaleData.materialPoints.convertString()}",
-                              size: 10.sp,
-                              color: appPurple,
+                              model.userService.user.name??"",
+                              size: 15,
+                              weight: FontWeight.w700,
+                            ),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SvgPicture.asset(
+                                  AppImages.materialPoint,
+                                  width: 13.09,
+                                  height: 16.36,
+                                  fit: BoxFit.cover,
+                                ),
+                                2.sp.sbW,
+                                AppText(
+                                  "${model.userService.user.materialPoints?.total??0} ${LocaleData.materialPoints.convertString()}",
+                                  size: 10.sp,
+                                  color: appPurple,
+                                )
+                              ],
                             )
                           ],
                         )
                       ],
-                    )
-                  ],
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  AppCard(
-                    bordered: true,
-                    borderColor: Theme.of(context).textTheme.bodyMedium?.color,
-                    radius: 40,
-                    onTap: (){
-                      model.getUser();
-                    },
-                    padding: 12.0.padA,
-                    expandable: true,
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(AppImages.shop, height: 14, width: 14,),
-                        2.0.sbW,
-                        AppText(
-                          LocaleData.assets.convertString(),
-                          size: 10,
-                        )
-                      ],
                     ),
                   ),
-                  10.sp.sbW,
-                  AppCard(
-                    bordered: true,
-                    borderColor: Theme.of(context).textTheme.bodyMedium?.color,
-                    radius: 40,
-                    padding: 12.0.padA,
-                    expandable: true,
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(AppImages.explore, height: 14, width: 14,),
-                        2.0.sbW,
-                        AppText(
-                          LocaleData.filter.convertString(),
-                          size: 10,
-                        )
-                      ],
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      AppCard(
+                        bordered: true,
+                        borderColor: Theme.of(context).textTheme.bodyMedium?.color,
+                        radius: 40,
+                        onTap: (){
+                          model.getUser();
+                        },
+                        padding: 12.0.padA,
+                        expandable: true,
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(AppImages.shop, height: 14, width: 14,),
+                            2.0.sbW,
+                            AppText(
+                              LocaleData.assets.convertString(),
+                              size: 10,
+                            )
+                          ],
+                        ),
+                      ),
+                      10.sp.sbW,
+                      AppCard(
+                        bordered: true,
+                        borderColor: Theme.of(context).textTheme.bodyMedium?.color,
+                        radius: 40,
+                        padding: 12.0.padA,
+                        expandable: true,
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(AppImages.explore, height: 14, width: 14,),
+                            2.0.sbW,
+                            AppText(
+                              LocaleData.filter.convertString(),
+                              size: 10,
+                            )
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
+                  16.sp.sbW,
                 ],
               ),
-              16.sp.sbW,
-            ],
-          ),
-        ),
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            20.sp.sbH,
-            SizedBox(
-              height: 59.sp,
-              width: width(context),
-              child: ListView.builder(
-                itemCount: 22,
-                scrollDirection: Axis.horizontal,
-                itemBuilder: (_, i){
-                  return Container(
-                    margin: 8.sp.padR,
-                    height: 59.sp,
-                    width: 59.sp,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: i<4? primaryColor : Colors.transparent, width: i<4? 3: 0),
-                      image: DecorationImage(
-                        image: CachedNetworkImageProvider(
-                          i % 3 == 0? AppImages.pic1: AppImages.pic2,
-                        ),
-                        fit: BoxFit.fill
-                      )
-                    ),
-                  );
-                }
-              ),
             ),
-            20.sp.sbH,
-            Expanded(
-              child: PageView.builder(
-                controller: model.pageController,
-                onPageChanged: model.changeRecommendation,
-                itemCount: model.isLoading && model.recommendations.isEmpty? 3 : model.recommendations.length + 1,
-                itemBuilder: (_, i){
-                  return model.isLoading && model.recommendations.isEmpty? AppCard(
-                    heights: height(context),
-                    widths: width(context),
-                    radius: 30.sp,
-                    child: const ShimmerCard(),
-                  )
-                  : i == model.recommendations.length?
-                  AppCard(
-                    color: Theme.of(context).disabledColor.withOpacity(0.3),
-                    borderRadius:  BorderRadius.circular(30.sp),
-                  ):
-                  RecomendView(
-                    recommend: model.recommendations[i],
-                    isLoading: model.isLoading,
-                    length: model.recommendations.length,
-                    age: "${model.calculateAge(DateTime.parse(model.recommendations[i].basicDetails?.dob??"${DateTime.now()}"))}",
-                    religion: (religionOptions.firstWhere((element) => element['value']== (model.userService.user.basicDetails?.religion??""))['title']??"").toTitleCase(),
-                  );
-                }
-              )
-            ),
-            30.sp.sbH,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            body: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Column(
+                20.sp.sbH,
+                SizedBox(
+                  height: 59.sp,
+                  width: width(context),
+                  child: ListView.builder(
+                    itemCount: 22,
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (_, i){
+                      return Container(
+                        margin: 8.sp.padR,
+                        height: 59.sp,
+                        width: 59.sp,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: i<4? primaryColor : Colors.transparent, width: i<4? 3: 0),
+                          image: DecorationImage(
+                            image: CachedNetworkImageProvider(
+                              i % 3 == 0? AppImages.pic1: AppImages.pic2,
+                            ),
+                            fit: BoxFit.fill
+                          )
+                        ),
+                      );
+                    }
+                  ),
+                ),
+                20.sp.sbH,
+                Expanded(
+                  child: PageView.builder(
+                    controller: model.pageController,
+                    onPageChanged: model.changeRecommendation,
+                    itemCount: model.isLoading && model.recommendations.isEmpty? 3 : model.recommendations.length + 1,
+                    itemBuilder: (_, i){
+                      return model.isLoading && model.recommendations.isEmpty? AppCard(
+                        heights: height(context),
+                        widths: width(context),
+                        radius: 30.sp,
+                        margin: 8.sp.padH,
+                        padding: 0.0.padA,
+                        child: const ShimmerCard(),
+                      )
+                      : i == model.recommendations.length?
+                      AppCard(
+                        color: Theme.of(context).disabledColor.withOpacity(0.3),
+                        borderRadius:  BorderRadius.circular(30.sp),
+                        margin: 8.sp.padH,
+                        padding: 0.0.padA,
+                      ):
+                      RecommendView(
+                        key: model.recommendViewKeys[i],
+                        recommend: model.recommendations[i],
+                        isLoading: model.isLoading,
+                        length: model.recommendations.length,
+                        age: "${model.calculateAge(DateTime.parse(model.recommendations[i].basicDetails?.dob??"${DateTime.now()}"))}",
+                        religion: (religionOptions.firstWhere((element) => element['value']== (model.userService.user.basicDetails?.religion??""))['title']??"").toTitleCase(),
+                      );
+                    }
+                  )
+                ),
+                30.sp.sbH,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Column(
                       children: [
-                        GestureCount(count: "${model.breakdown.heart??0}",),
-                        15.sp.sbW,
-                        GestureCount(count: "${model.breakdown.wave??0}",),
-                        15.sp.sbW,
-                        GestureCount(count: "${model.breakdown.rose??0}",),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            GestureCount(count: model.heartCount.toString(),),
+                            15.sp.sbW,
+                            GestureCount(count: model.waveCount.toString(),),
+                            15.sp.sbW,
+                            GestureCount(count: model.flowerCount.toString(),),
+                          ],
+                        ),
+                        10.sp.sbH,
+                        AppCard(
+                          expandable: true,
+                          color: const Color(0xFFF0EBEB),
+                          padding: 10.sp.padA,
+                          radius: 120.sp,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              GestureButton(
+                                onTap: ()=> model.sendHeart,
+                                imageOne: AppImages.love,
+                                imageTwo: AppImages.love1
+                              ),
+                              15.sp.sbW,
+                              GestureButton(
+                                onTap: ()=> model.sendWave,
+                                imageOne: AppImages.wave,
+                                imageTwo: AppImages.wave1
+                              ),
+                              15.sp.sbW,
+                              GestureButton(
+                                onTap: model.startFlower,
+                                imageOne: AppImages.flower,
+                                imageTwo: AppImages.flower1
+                              ),
+                            ],
+                          ),
+                        ),
                       ],
-                    ),
-                    10.sp.sbH,
-                    AppCard(
-                      expandable: true,
-                      color: const Color(0xFFF0EBEB),
-                      padding: 10.sp.padA,
-                      radius: 120.sp,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          GestureButton(
-                            onTap: ()=> model.sendGesture(gesture: "heart"),
-                            imageOne: AppImages.love,
-                            imageTwo: AppImages.love1
-                          ),
-                          15.sp.sbW,
-                          GestureButton(
-                            onTap: ()=> model.sendGesture(gesture: "wave"),
-                            imageOne: AppImages.wave,
-                            imageTwo: AppImages.wave1
-                          ),
-                          15.sp.sbW,
-                          GestureButton(
-                            onTap: (){},
-                            imageOne: AppImages.flower,
-                            imageTwo: AppImages.flower1
-                          ),
-                        ],
-                      ),
                     ),
                   ],
                 ),
+                120.sp.sbH,
               ],
             ),
-            120.sp.sbH,
-          ],
-        ),
 
+          ),
+          model.showFlower? OverLayDialog(
+            textEditingController: model.flowerTextController,
+            goBack: model.sendFlower,
+            isLoading: model.isLoading,
+            onChange: model.onChange,
+            stopFlower: model.stopFlower,
+          ): 0.0.sbH,
+          model.showOutOfInteraction? OutOfInteractionOverLay(
+            closeModal: model.stopOutOfInteraction,
+            goToAddInteractions: model.goToAssets,
+          ): 0.0.sbH,
+        ],
       ),
     );
   }
 }
 
-class RecomendView extends StatelessWidget {
-  const RecomendView({
+class RecommendView extends StatefulWidget {
+  const RecommendView({
     super.key,
-    required this.recommend, required this.isLoading, required this.length, required this.age, required this.religion,
+    required this.recommend,
+    required this.isLoading,
+    required this.length,
+    required this.age,
+    required this.religion,
   });
 
   final Recommendations? recommend;
@@ -252,6 +278,15 @@ class RecomendView extends StatelessWidget {
   final String religion;
 
   @override
+  State<RecommendView> createState() => RecommendViewState();
+}
+
+class RecommendViewState extends State<RecommendView> with SingleTickerProviderStateMixin {
+  bool isWaving = false;
+  bool isFlower = false;
+  bool isHeart = false;
+
+  @override
   Widget build(BuildContext context) {
     return Container(
       height: height(context),
@@ -259,133 +294,170 @@ class RecomendView extends StatelessWidget {
       margin: 8.sp.padH,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(30.sp),
-        image: isLoading && length == 0? null : DecorationImage(
-          image: CachedNetworkImageProvider(
-              recommend?.basicDetails?.uploads?[0]??""
-          ),
-          fit: BoxFit.fill
-        )
+        image: widget.isLoading && widget.length == 0 ? null : DecorationImage(
+            image: CachedNetworkImageProvider(
+                widget.recommend?.basicDetails?.uploads?[0] ?? ""
+            ),
+            fit: BoxFit.fill
+        ),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(30.sp),
-        child: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Colors.transparent,
-                Color(0x98DA4D1F)
-              ],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter
-            ),
-          ),
-          child: Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                  colors: [
-                    Colors.transparent,
-                    Colors.black45
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter
+        child: Stack(
+          children: [
+            Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                    colors: [
+                      Colors.transparent,
+                      Color(0x98DA4D1F)
+                    ],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter
+                ),
               ),
-            ),
-            child:isLoading && length == 0?
-            const ShimmerCard():
-            Padding(
-              padding: 16.sp.padA,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    "${(recommend?.name??"").split(" ").first}, $age",
-                    size: 31.sp,
-                    align: TextAlign.start,
-                    color: Colors.white,
-                    isBold: true,
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                      colors: [
+                        Colors.transparent,
+                        Colors.black45
+                      ],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter
                   ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                ),
+                child: widget.isLoading && widget.length == 0
+                    ? const ShimmerCard()
+                    : Padding(
+                  padding: 16.sp.padA,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SvgPicture.asset(
-                        AppImages.materialPoint,
-                        width: 13.09,
-                        height: 16.36,
-                        fit: BoxFit.cover,
-                      ),
-                      2.sp.sbW,
                       AppText(
-                        "${recommend?.materialPoints?.total??0} ${LocaleData.materialPoints.convertString()}",
-                        size: 10.sp,
+                        "${(widget.recommend?.name ?? "").split(" ").first}, ${widget.age}",
+                        size: 31.sp,
+                        align: TextAlign.start,
                         color: Colors.white,
                         isBold: true,
+                      ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(
+                            AppImages.materialPoint,
+                            width: 13.09,
+                            height: 16.36,
+                            fit: BoxFit.cover,
+                          ),
+                          2.sp.sbW,
+                          AppText(
+                            "${widget.recommend?.materialPoints?.total ?? 0} ${LocaleData.materialPoints.convertString()}",
+                            size: 10.sp,
+                            color: Colors.white,
+                            isBold: true,
+                          )
+                        ],
+                      ),
+                      widget.recommend?.basicDetails?.profileAudio != null? 10.sp.sbH: 0.0.sbH,
+                      widget.recommend?.basicDetails?.profileAudio != null? Row(
+                        children: [
+                          Expanded(child: SoundPlayer(url: widget.recommend?.basicDetails?.profileAudio,)),
+                        ],
+                      ): 0.0.sbH,
+                      16.sp.sbH,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(
+                            AppImages.locationRed,
+                            height: 16.sp,
+                            width: 16.sp,
+                          ),
+                          10.sp.sbW,
+                          AppText(widget.recommend?.basicDetails?.state ?? "", size: 13.sp, isBold: true, color: Colors.white,)
+                        ],
+                      ),
+                      8.sp.sbH,
+                      Row(
+                        children: [
+                          AppCard(
+                            expandable: true,
+                            bordered: true,
+                            borderWidth: 1.sp,
+                            color: Colors.white.withOpacity(0.05),
+                            borderColor: Colors.white,
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 8.0.sp, vertical: 2.sp
+                            ),
+                            child: AppText(
+                              widget.recommend?.basicDetails?.religion == null ? "" : widget.religion,
+                              size: 10.sp,
+                              color: Colors.white,
+                            ),
+                          ),
+                          5.sp.sbW,
+                          AppCard(
+                            expandable: true,
+                            bordered: true,
+                            borderWidth: 1.sp,
+                            color: Colors.white.withOpacity(0.05),
+                            borderColor: Colors.white,
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 8.0.sp, vertical: 2.sp
+                            ),
+                            child: AppText(
+                              widget.recommend?.basicDetails?.profession ?? "",
+                              size: 10.sp,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
                       )
                     ],
                   ),
-                  10.sp.sbH,
-                  Row(
-                    children: [
-                      Expanded(child: SoundPlayer(url: recommend?.basicDetails?.profileAudio,)),
-                    ],
-                  ),
-                  16.sp.sbH,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        AppImages.locationRed,
-                        height: 16.sp,
-                        width: 16.sp,
-                      ),
-                      10.sp.sbW,
-                      AppText(recommend?.basicDetails?.state??"", size: 13.sp, isBold: true, color: Colors.white,)
-                    ],
-                  ),
-                  8.sp.sbH,
-                  Row(
-                    children: [
-                      AppCard(
-                        expandable: true,
-                        bordered: true,
-                        borderWidth: 1.sp,
-                        color: Colors.white.withOpacity(0.05),
-                        borderColor: Colors.white,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.0.sp, vertical: 2.sp
-                        ),
-                        child: AppText(
-                          recommend?.basicDetails?.religion == null? "": religion,
-                          size: 10.sp,
-                          color: Colors.white,
-                        ),
-                      ),
-                      5.sp.sbW,
-                      AppCard(
-                        expandable: true,
-                        bordered: true,
-                        borderWidth: 1.sp,
-                        color: Colors.white.withOpacity(0.05),
-                        borderColor: Colors.white,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.0.sp, vertical: 2.sp
-                        ),
-                        child: AppText(
-                          recommend?.basicDetails?.profession??"",
-                          size: 10.sp,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  )
-                ],
+                ),
               ),
             ),
-          ),
+            isWaving || isFlower || isHeart
+                ? AnimatedSvgWidget(svg: isWaving ? AppImages.justWave : isFlower ? AppImages.justRose : AppImages.justHeart,)
+                : 0.0.sbH
+          ],
         ),
       ),
     );
+  }
+
+  void startWave() async {
+    setState(() {
+      isWaving = true;
+    });
+    await Future.delayed(const Duration(seconds: 3));
+    setState(() {
+      isWaving = false;
+    });
+  }
+
+  void startFlower() async {
+    setState(() {
+      isFlower = true;
+    });
+    await Future.delayed(const Duration(seconds: 3));
+    setState(() {
+      isFlower = false;
+    });
+  }
+
+  void startHeart() async {
+    setState(() {
+      isHeart = true;
+    });
+    await Future.delayed(const Duration(seconds: 3));
+    setState(() {
+      isHeart = false;
+    });
   }
 }
 

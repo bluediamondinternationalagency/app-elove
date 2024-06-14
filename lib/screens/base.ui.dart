@@ -127,3 +127,77 @@ class SmallLoader extends StatelessWidget {
         ]);
   }
 }
+
+
+class OverLayView<T extends BaseViewModel> extends StatefulWidget {
+  final bool notDefaultLoading;
+  final Color? loaderColor;
+  final Widget Function(
+      BuildContext context, T model, ThemeModel theme, Widget? child)? builder;
+  final Function(T)? onModelReady;
+  final Function(T)? onMount;
+  final Function(T)? onDisposeModel;
+
+  const OverLayView(
+      {Key? key, this.builder, this.onModelReady, this.onDisposeModel, this.notDefaultLoading=false, this.onMount, this.loaderColor})
+      : super(key: key);
+
+  @override
+  _OverLayViewState<T> createState() => _OverLayViewState<T>();
+}
+
+class _OverLayViewState<T extends BaseViewModel> extends State<OverLayView<T>> {
+
+  String? currentLocale;
+  T model = locator<T>();
+
+  @override
+  void initState() {
+
+    currentLocale = model.localeService.language;
+    if (widget.onModelReady != null) {
+      widget.onModelReady!(model);
+    }
+    super.initState();
+    if (widget.onMount != null) {
+      widget.onMount!(model);
+    }
+  }
+
+
+
+
+  @override
+  void dispose() {
+    if (widget.onDisposeModel != null) {
+      widget.onDisposeModel!(model);
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<T>(
+        create: (_) => model,
+        child: Consumer2<T, ThemeModel>(
+          builder: (_, model, theme,  __) => Stack(
+            children: [
+              Column(
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                        onTap: FocusManager.instance.primaryFocus?.unfocus,
+                        child: widget.builder!.call(_, model, theme, __)
+                    ),
+                  ),
+                ],
+              ),
+              model.isLoading && widget.notDefaultLoading==true?
+              SmallLoader(color: widget.loaderColor,) : 0.0.sbH ,
+            ],
+            //widget.builder!,
+          ),
+        )
+    );
+  }
+}
