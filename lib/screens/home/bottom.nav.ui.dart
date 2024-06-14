@@ -21,10 +21,18 @@ class BottomNavigationScreen extends StatelessWidget {
         body: Stack(
           alignment: Alignment.bottomRight,
           children: [
-            SizedBox(
-              height: height(context),
-              width: width(context),
-              child: model.pages[model.selectedPage]
+            StreamBuilder(
+              stream: model.getNotifications(),
+              builder: (context, snapshot) {
+                return SizedBox(
+                  height: height(context),
+                  width: width(context),
+                  child: IndexedStack(
+                    index: model.selectedPage,
+                    children: model.pages,
+                  )
+                );
+              }
             ),
             Padding(
               padding: 30.sp.padA,

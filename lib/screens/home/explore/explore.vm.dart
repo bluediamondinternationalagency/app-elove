@@ -10,6 +10,7 @@ import '../../../data/model/user.model.dart';
 import '../../../utils/widget_extensions.dart';
 import '../../../widget/drawer-appbar.dart';
 import '../../base.vm.dart';
+import '../assets/add.assets.ui.dart';
 import '../profile/profile.home.ui.dart';
 import '../profile/setting/setting.ui.dart';
 import 'explore.ui.dart';
@@ -17,24 +18,38 @@ import 'explore.ui.dart';
 class ExploreHomeViewModel extends BaseViewModel {
   RecommendationResponse recommendationResponse = RecommendationResponse();
   List<Recommendations> recommendations = [];
+  List<GlobalKey<RecommendViewState>> recommendViewKeys = [];
   var pageController = PageController(initialPage: 0, viewportFraction: 0.8);
+
+  var flowerTextController = TextEditingController();
+
+  int waveCount = 0;
+  int heartCount = 0;
+  int flowerCount = 0;
 
   Breakdown breakdown = Breakdown();
 
   Recommendations? selectedRecommendations;
+  GlobalKey<RecommendViewState>? currentRecommendViewKey;
 
   changeRecommendation(int index){
     if(index != recommendations.length){
       selectedRecommendations = recommendations[index];
+      currentRecommendViewKey = recommendViewKeys[index];
     }
     notifyListeners();
   }
 
   init()async{
     breakdown = userService.user.gestureOverview?.breakdown?? breakdown;
+    waveCount = breakdown.wave??0;
+    heartCount = breakdown.heart??0;
+    flowerCount = breakdown.rose??0;
     checkCompletion();
     await getRecommendation(page: 1, limit: 500);
   }
+
+
 
   refresh(int index)async{
     getUser();
@@ -48,6 +63,11 @@ class ExploreHomeViewModel extends BaseViewModel {
     }
   }
 
+  initializeKeys(int count) {
+    recommendViewKeys = List.generate(count, (index) => GlobalKey<RecommendViewState>());
+    notifyListeners();
+  }
+
   getRecommendation({int? page, int? limit, int? index}) async {
     startLoader();
     try{
@@ -55,6 +75,7 @@ class ExploreHomeViewModel extends BaseViewModel {
       if(res.isRight()){
         recommendationResponse = res.asRight();
         recommendations = recommendationResponse.recommendations??[];
+        await initializeKeys(recommendations.length);
         if(recommendations.isNotEmpty){
           await changeRecommendation(0);
           pageController = PageController(initialPage: index??0, viewportFraction: 0.8);
@@ -71,21 +92,128 @@ class ExploreHomeViewModel extends BaseViewModel {
     }
   }
 
-  sendGesture({required String gesture}) async {
-    startLoader();
-    try{
-      var res = await repository.sendGesture(recipientId: selectedRecommendations?.id??"", type: gesture);
-      if(res.isRight()){
-        int index = recommendations.indexWhere((element) => element.id == selectedRecommendations?.id);
-        await refresh(index+1);
-        showCustomToast(res.asRight().message??"", success: true,);
+  void showEffect(String gesture) {
+    switch (gesture) {
+      case "heart": {
+        currentRecommendViewKey?.currentState?.startHeart();
+        heartCount -=1;
+        notifyListeners();
       }
-      stopLoader();
+      break;
+      case "wave": {
+        currentRecommendViewKey?.currentState?.startWave();
+        waveCount -=1;
+        notifyListeners();
+      }
+      break;
+      case "rose": {
+        currentRecommendViewKey?.currentState?.startFlower();
+        flowerCount -=1;
+        notifyListeners();
+      }
+      break;
+      default:
+        showCustomToast("Not found");
+    }
+  }
+
+  bool showFlower = false;
+  bool showOutOfInteraction = false;
+
+  startFlower(){
+    if(selectedRecommendations != null && flowerCount >0){
+      showFlower = true;
       notifyListeners();
-    }catch(err){
-      print(err);
-      stopLoader();
-      notifyListeners();
+    }else{
+      startOutOfInteraction();
+    }
+  }
+
+  startOutOfInteraction(){
+    showOutOfInteraction = true;
+    notifyListeners();
+  }
+
+  stopFlower(){
+    showFlower = false;
+    notifyListeners();
+  }
+
+  stopOutOfInteraction(){
+    showOutOfInteraction = false;
+    notifyListeners();
+  }
+
+  sendFlower(String val){
+    stopFlower();
+    sendGesture(gesture: "rose", message: val);
+  }
+
+  sendWave(){
+    if(waveCount > 0){
+      sendGesture(gesture: "wave");
+    }else{
+      startOutOfInteraction();
+    }
+  }
+
+  sendHeart(){
+    if(heartCount > 0){
+      sendGesture(gesture: "heart");
+    }else{
+      startOutOfInteraction();
+    }
+  }
+
+  goToAssets()async{
+    stopOutOfInteraction();
+    navigationService.navigateToWidget(const AddAssetScreen()).whenComplete(init);
+  }
+
+  onChange(String? val){
+    notifyListeners();
+  }
+
+  sendGesture({required String gesture, String? message}) async {
+    if(selectedRecommendations != null){
+      showEffect(gesture);
+
+      startLoader();
+      try{
+        var res = await repository.sendGesture(recipientId: selectedRecommendations?.id??"", type: gesture, message: message);
+        if(res.isRight()){
+          int index = recommendations.indexWhere((element) => element.id == selectedRecommendations?.id);
+          await refresh(index+1);
+          showCustomToast(res.asRight().message??"", success: true,);
+        }else{
+          switch (gesture) {
+            case "heart": {
+              heartCount +=1;
+              notifyListeners();
+            }
+            break;
+            case "wave": {
+              waveCount +=1;
+              notifyListeners();
+            }
+            break;
+            case "rose": {
+              flowerCount +=1;
+              notifyListeners();
+            }
+            break;
+            default:
+              showCustomToast("Not found");
+          }
+          showCustomToast(res.asLeft().message??"");
+        }
+        stopLoader();
+        notifyListeners();
+      }catch(err){
+        print(err);
+        stopLoader();
+        notifyListeners();
+      }
     }
   }
 

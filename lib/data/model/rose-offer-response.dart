@@ -1,0 +1,115 @@
+import 'dart:convert';
+
+import 'user.model.dart';
+
+List<Packs> getPacksDataListFromJson(String str) =>
+    List<Packs>.from(
+        json.decode(str).map((x) => Packs.fromJson(x)));
+
+class RoseOfferResponse {
+  List<Packs>? packs;
+
+  RoseOfferResponse({this.packs});
+
+  RoseOfferResponse.fromJson(Map<String, dynamic> json) {
+    if (json['packs'] != null) {
+      packs = <Packs>[];
+      json['packs'].forEach((v) {
+        packs!.add(new Packs.fromJson(v));
+      });
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    if (this.packs != null) {
+      data['packs'] = this.packs!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class Packs {
+  int? numOfRoses;
+  int? price;
+
+  Packs({this.numOfRoses, this.price});
+
+  Packs.fromJson(Map<String, dynamic> json) {
+    numOfRoses = json['numOfRoses'];
+    price = json['price'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['numOfRoses'] = this.numOfRoses;
+    data['price'] = this.price;
+    return data;
+  }
+}
+
+
+class GetClaimableGesture {
+  int? wave;
+  int? heart;
+
+  GetClaimableGesture({this.wave, this.heart});
+
+  GetClaimableGesture.fromJson(Map<String, dynamic> json) {
+    wave = json['wave'];
+    heart = json['heart'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['wave'] = this.wave;
+    data['heart'] = this.heart;
+    return data;
+  }
+}
+
+
+class ClaimedGestureResponse {
+  String? id;
+  String? userId;
+  Breakdown? breakdown;
+  int? total;
+  String? lastReplenishDate;
+  String? createdAt;
+  String? updatedAt;
+
+  ClaimedGestureResponse(
+      {this.id,
+        this.userId,
+        this.breakdown,
+        this.total,
+        this.lastReplenishDate,
+        this.createdAt,
+        this.updatedAt});
+
+  ClaimedGestureResponse.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['userId'];
+    breakdown = json['breakdown'] != null
+        ? new Breakdown.fromJson(json['breakdown'])
+        : null;
+    total = json['total'];
+    lastReplenishDate = json['lastReplenishDate'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['userId'] = this.userId;
+    if (this.breakdown != null) {
+      data['breakdown'] = this.breakdown!.toJson();
+    }
+    data['total'] = this.total;
+    data['lastReplenishDate'] = this.lastReplenishDate;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    return data;
+  }
+}

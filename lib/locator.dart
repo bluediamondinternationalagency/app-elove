@@ -11,13 +11,16 @@ import 'data/services/local/theme.service.dart';
 import 'data/services/local/user.service.dart';
 import 'data/services/web/authentication.service.dart';
 import 'data/services/web/explore.service.dart';
+import 'data/services/web/store.service.dart';
 import 'screens/auth/auth_selector/auth.selector.vm.dart';
 import 'screens/auth/forget-password/forgot.password.vm.dart';
 import 'screens/auth/login/login.vm.dart';
 import 'screens/auth/sign_up/signup.vm.dart';
 import 'screens/base.vm.dart';
+import 'screens/home/assets/add.assets.vm.dart';
 import 'screens/home/bottom.nav.vm.dart';
 import 'screens/home/explore/explore.vm.dart';
+import 'screens/home/notification/notification.vm.dart';
 import 'screens/home/profile/edits/profile.edit.vm.dart';
 import 'screens/home/profile/profile.home.vm.dart';
 import 'screens/home/profile/setting/setting.vm.dart';
@@ -41,6 +44,7 @@ setUpServices(){
   locator.registerLazySingleton<LocationViewModel>(() => LocationViewModel());
   locator.registerLazySingleton<AuthenticationService>(() => AuthenticationService());
   locator.registerLazySingleton<NotificationService>(() => NotificationService());
+  locator.registerLazySingleton<StoreService>(() => StoreService());
 }
 
 registerViewModel(){
@@ -55,4 +59,6 @@ registerViewModel(){
   locator.registerFactory<ProfileEditViewModel>(() => ProfileEditViewModel());
   locator.registerFactory<ProfileHomeViewModel>(() => ProfileHomeViewModel());
   locator.registerFactory<SettingsViewModel>(() => SettingsViewModel());
+  locator.registerFactory<AddAssetViewModel>(() => AddAssetViewModel());
+  locator.registerFactory<NotificationViewModel>(() => NotificationViewModel());
 }
