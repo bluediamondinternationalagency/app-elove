@@ -65,7 +65,7 @@ class AddAssetScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            GestureCount(count: (model.claimables?.wave??0).toString(),),
+                            GestureCount(count: (model.claimables?.claimableGestures?.wave??0).toString(),),
                             buildSvgPicture(image: AppImages.justWave, size: 29.sp),
                             const AppText("Waves")
                           ],
@@ -84,7 +84,7 @@ class AddAssetScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            GestureCount(count: (model.claimables?.heart??0).toString(),),
+                            GestureCount(count: (model.claimables?.claimableGestures?.heart??0).toString(),),
                             buildSvgPicture(image: AppImages.justHeart, size: 29.sp),
                             const AppText("Hearts")
                           ],
@@ -95,7 +95,7 @@ class AddAssetScreen extends StatelessWidget {
                   AppButton(
                     isLoading: model.isLoading,
                     text: LocaleData.claimCollectible.convertString(),
-                    onTap: model.claimOffers,
+                    onTap: model.isToday(model.claimables?.lastReplenishDate)? null: model.claimOffers,
                   )
                 ],
               ),
@@ -133,67 +133,69 @@ class AddAssetScreen extends StatelessWidget {
                     ),
                     itemCount: model.packs.length,
                     itemBuilder: (_, i){
-                      return Stack(
-                        alignment: Alignment.topCenter,
-                        children: [
-                          AppCard(
-                            margin: 8.sp.padT,
-                            onTap: (){},
-                            color: Colors.white,
-                            bordered: true,
-                            borderWidth: 0.3.sp,
-                            borderColor: secondaryColor,
-                            child: Column(
-                              children: [
-                                10.sp.sbH,
-                                Expanded(child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    buildSvgPicture(image: AppImages.justRose, size: 40.sp),
-                                    5.sp.sbH,
-                                    AppText(
-                                      "Pack of ${model.packs[i].numOfRoses??0}",
-                                      isBold: true,
-                                      size: 12.33.sp,
-                                      align: TextAlign.center,
-                                    ),
-                                    5.sp.sbH,
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        PriceWidget(
-                                          value: model.packs[i].price,
-                                          size: 12.33,
-                                        ),
-                                      ],
-                                    )
-                                  ],
-                                ))
-                              ],
-                            ),
+                      return GestureDetector(
+                        onTap: ()=> model.selectPack(model.packs[i]),
+                        child: Stack(
+                          alignment: Alignment.topCenter,
+                          children: [
+                            AppCard(
+                              margin: 8.sp.padT,
+                              color: Colors.white,
+                              bordered: true,
+                              borderWidth: 0.3.sp,
+                              borderColor: secondaryColor,
+                              child: Column(
+                                children: [
+                                  10.sp.sbH,
+                                  Expanded(child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      buildSvgPicture(image: AppImages.justRose, size: 40.sp),
+                                      5.sp.sbH,
+                                      AppText(
+                                        "Pack of ${model.packs[i].numOfRoses??0}",
+                                        isBold: true,
+                                        size: 12.33.sp,
+                                        align: TextAlign.center,
+                                      ),
+                                      5.sp.sbH,
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          PriceWidget(
+                                            value: model.packs[i].price,
+                                            size: 12.33,
+                                          ),
+                                        ],
+                                      )
+                                    ],
+                                  ))
+                                ],
+                              ),
 
-                          ),
-                          // IntrinsicWidth(
-                          //   child: Container(
-                          //     height: 21.sp,
-                          //     alignment: Alignment.center,
-                          //     decoration: BoxDecoration(
-                          //       color: primaryColor,
-                          //       borderRadius: BorderRadius.circular(11.sp)
-                          //     ),
-                          //     child: Padding(
-                          //       padding: 10.sp.padH,
-                          //       child: AppText(
-                          //         "Most Popular".toUpperCase(),
-                          //         color: Colors.white,
-                          //         size: 9.sp,
-                          //         isBold: true,
-                          //       ),
-                          //     ),
-                          //   ),
-                          // )
-                        ],
+                            ),
+                            // IntrinsicWidth(
+                            //   child: Container(
+                            //     height: 21.sp,
+                            //     alignment: Alignment.center,
+                            //     decoration: BoxDecoration(
+                            //       color: primaryColor,
+                            //       borderRadius: BorderRadius.circular(11.sp)
+                            //     ),
+                            //     child: Padding(
+                            //       padding: 10.sp.padH,
+                            //       child: AppText(
+                            //         "Most Popular".toUpperCase(),
+                            //         color: Colors.white,
+                            //         size: 9.sp,
+                            //         isBold: true,
+                            //       ),
+                            //     ),
+                            //   ),
+                            // )
+                          ],
+                        ),
                       );
                     }
                   );

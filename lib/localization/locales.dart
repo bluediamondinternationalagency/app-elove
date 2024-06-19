@@ -152,11 +152,15 @@ mixin LocaleData {
   static const String collectible = 'collectible';
   static const String claimCollectible = 'claimCollectible';
   static const String freeHeartAndWave = 'freeHeartAndWave';
+  static const String selectPaymentMethod = 'selectPaymentMethod';
+  static const String payWith = 'payWith';
   // static const String account = 'account';
 
 
   static const Map<String, dynamic> EN = {
     account: "Account",
+    payWith: "Pay With ",
+    selectPaymentMethod: "Select payment method",
     collectible: "Collectibles",
     claimCollectible: "Claim Collectibles",
     freeHeartAndWave: "Free Hearts and Waves replenish everyday but \nyou must login to to collect them",
