@@ -90,5 +90,19 @@ class StoreService {
     }
   }
 
+  Future<Either<ResModel, ResModel>> buyRose(String transactionID, int amount) async {
+    try {
+      Response response = await connect().post("store/purchase/rose-pack", data: {
+        "pack": amount,
+        "transactionId": int.tryParse(transactionID)??0
+      });
+      return Right(ResModel.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
 
 }

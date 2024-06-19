@@ -50,12 +50,35 @@ class Packs {
 
 
 class GetClaimableGesture {
+  ClaimableGestures? claimableGestures;
+  String? lastReplenishDate;
+
+  GetClaimableGesture({this.claimableGestures, this.lastReplenishDate});
+
+  GetClaimableGesture.fromJson(Map<String, dynamic> json) {
+    claimableGestures = json['claimableGestures'] != null
+        ? new ClaimableGestures.fromJson(json['claimableGestures'])
+        : null;
+    lastReplenishDate = json['lastReplenishDate'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    if (this.claimableGestures != null) {
+      data['claimableGestures'] = this.claimableGestures!.toJson();
+    }
+    data['lastReplenishDate'] = this.lastReplenishDate;
+    return data;
+  }
+}
+
+class ClaimableGestures {
   int? wave;
   int? heart;
 
-  GetClaimableGesture({this.wave, this.heart});
+  ClaimableGestures({this.wave, this.heart});
 
-  GetClaimableGesture.fromJson(Map<String, dynamic> json) {
+  ClaimableGestures.fromJson(Map<String, dynamic> json) {
     wave = json['wave'];
     heart = json['heart'];
   }

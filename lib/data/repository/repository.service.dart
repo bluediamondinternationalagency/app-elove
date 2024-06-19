@@ -212,6 +212,13 @@ class Repository {
     return _storeService.claimOffers();
   }
 
+  Future<Either<ResModel, ResModel>> buyRose({
+    required String transactionID,
+    required int amount
+  }) async {
+    return _storeService.buyRose(transactionID, amount);
+  }
+
   Future<Either<ResModel, List<Packs>>> getRoseOffers() async {
     var res = await _storeService.getRoseOffers();
     if(res.isRight()){

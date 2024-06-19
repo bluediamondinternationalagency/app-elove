@@ -9,6 +9,7 @@ class AppImages {
   static const basics = 'assets/image/basics.png';
   static const becomePremium = 'assets/image/become_premium.png';
   static const advances = 'assets/image/advances.png';
+  static const flutterwave = 'assets/image/flutterwave.png';
 
   // SVG
   static const checkMarkLarge = 'assets/svg/check_mark.svg';
