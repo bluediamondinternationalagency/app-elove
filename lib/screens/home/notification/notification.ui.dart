@@ -9,7 +9,8 @@ import '../../base.ui.dart';
 import 'notification.vm.dart';
 
 class NotificationScreen extends StatelessWidget {
-  const NotificationScreen({super.key});
+  final List<NotificationResponse> notifications;
+  const NotificationScreen({super.key, required this.notifications});
 
   @override
   Widget build(BuildContext context) {
@@ -18,30 +19,25 @@ class NotificationScreen extends StatelessWidget {
         appBar: AppBar(
           title: const Text("Notification"),
         ),
-        body: StreamBuilder(
-          stream: model.getNotifications(),
-          builder: (context, snapshot) {
-            return ListView.builder(
-              itemCount: model.notifications.length,
-              padding: EdgeInsets.only(top: 8.sp, left: 16.sp, right: 16.sp),
-              itemBuilder: (_, i){
-                // Convert the string to the enum
-                NotificationEntity? notificationEntity = notificationEntityFromString(model.notifications[i].type??"");
+        body: ListView.builder(
+          itemCount: notifications.length,
+          padding: EdgeInsets.only(top: 8.sp, left: 16.sp, right: 16.sp),
+          itemBuilder: (_, i){
+            // Convert the string to the enum
+            NotificationEntity? notificationEntity = notificationEntityFromString(notifications[i].type??"");
 
-                // Get the text value of the enum
-                String notificationText = notificationEntity?.value ?? 'Unknown Notification';
+            // Get the text value of the enum
+            String notificationText = notificationEntity?.value ?? 'Unknown Notification';
 
-                return AppCard(
-                  onTap: (){},
-                  margin: 8.sp.padV,
-                  bordered: true,
-                  borderWidth: 1,
-                  borderColor: const Color (0xFFE5DEDE),
-                  radius: 16.sp,
-                  padding: 20.sp.padA,
-                  child: AppText(notificationText),
-                );
-              }
+            return AppCard(
+              onTap: (){},
+              margin: 8.sp.padV,
+              bordered: true,
+              borderWidth: 1,
+              borderColor: const Color (0xFFE5DEDE),
+              radius: 16.sp,
+              padding: 20.sp.padA,
+              child: AppText(notificationText),
             );
           }
         ),

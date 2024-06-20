@@ -44,8 +44,8 @@ class BuyFlowerScreen extends StatelessWidget {
                         onTap: (){},
                         color: Colors.white,
                         bordered: true,
-                        borderWidth: 0.3.sp,
-                        borderColor: secondaryColor,
+                        borderWidth: pack.popular == true? 3.sp: 0.3.sp,
+                        borderColor:pack.popular == true? primaryColor: secondaryColor,
                         child: Column(
                           children: [
                             10.sp.sbH,
@@ -77,25 +77,26 @@ class BuyFlowerScreen extends StatelessWidget {
                         ),
 
                       ),
-                      // IntrinsicWidth(
-                      //   child: Container(
-                      //     height: 21.sp,
-                      //     alignment: Alignment.center,
-                      //     decoration: BoxDecoration(
-                      //       color: primaryColor,
-                      //       borderRadius: BorderRadius.circular(11.sp)
-                      //     ),
-                      //     child: Padding(
-                      //       padding: 10.sp.padH,
-                      //       child: AppText(
-                      //         "Most Popular".toUpperCase(),
-                      //         color: Colors.white,
-                      //         size: 9.sp,
-                      //         isBold: true,
-                      //       ),
-                      //     ),
-                      //   ),
-                      // )
+                      if(pack.popular == true)
+                      IntrinsicWidth(
+                        child: Container(
+                          height: 21.sp,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: primaryColor,
+                            borderRadius: BorderRadius.circular(11.sp)
+                          ),
+                          child: Padding(
+                            padding: 10.sp.padH,
+                            child: AppText(
+                              "Most Popular".toUpperCase(),
+                              color: Colors.white,
+                              size: 9.sp,
+                              isBold: true,
+                            ),
+                          ),
+                        ),
+                      )
                     ],
                   ),
                 ),

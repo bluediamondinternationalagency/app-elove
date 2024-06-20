@@ -91,7 +91,7 @@ class AuthenticationService {
   }) async {
     try {
       Response response = await connect().post("auth/verify-otp", data: {
-        "phoneNumber": phoneNumber,
+        "phoneNumber": "+234$phoneNumber",
         "otp": otp,
       });
       return Right(ResModel.fromJson(jsonDecode(response.data)));

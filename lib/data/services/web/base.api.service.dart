@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,11 @@ import 'package:get_storage/get_storage.dart';
 
 import '../../cache/config.dart';
 import '../../cache/database-keys.dart';
+import '../../model/login.model.dart';
+import '../../model/refresh-response.dart';
+import '../local/user.service.dart';
+
+String? newToken;
 
 
 connect({bool? useFormData}) {
@@ -46,9 +52,29 @@ connect({bool? useFormData}) {
           // showCustomToast("Error processing the request");
           return handler.next(e);
         }else {
+          var box = GetStorage();
           debugPrint(e.response?.statusCode.toString());
           debugPrint(e.response?.data);
           debugPrint(e.response?.statusMessage);
+
+          try{
+            if(jsonDecode(e.response!.data)["message"].toString().toUpperCase()=="unauthorized"){
+              bool hasKey = box.hasData(DbTable.REFRESH_TOKEN_TABLE_NAME);
+              if (hasKey) {
+                bool value = await refreshAuthToken();
+                print("DID IT REFRESH TOKEN === $value");
+                if (value) {
+                  return handler.resolve(await _retry(e.requestOptions));
+                }else{
+                  await userService.logout();
+                }
+              }
+            }else{
+              return handler.next(e);
+            }
+          }catch(err){
+            return handler.next(e);
+          }
 
           return handler.next(e);
         }
@@ -91,6 +117,8 @@ privateConnect({bool? useFormData}) {
       },
       onError: (DioError e, handler) async {
 
+        var box = GetStorage();
+
         if(e.response == null){
           // showCustomToast("Connect Internet to proceed");
           return handler.next(e);
@@ -98,9 +126,24 @@ privateConnect({bool? useFormData}) {
           // showCustomToast("Error processing the request");
           return handler.next(e);
         }else {
-          // debugPrint(e.response?.statusCode.toString());
-          // debugPrint(e.response?.data);
-          // debugPrint(e.response?.statusMessage);
+          try{
+            if(jsonDecode(e.response!.data)["message"].toString().toUpperCase()=="unauthorized"){
+              bool hasKey = box.hasData(DbTable.REFRESH_TOKEN_TABLE_NAME);
+              if (hasKey) {
+                bool value = await refreshAuthToken();
+                print("DID IT REFRESH TOKEN === $value");
+                if (value) {
+                  return handler.resolve(await _retry(e.requestOptions));
+                }else{
+                  await userService.logout();
+                }
+              }
+            }else{
+              return handler.next(e);
+            }
+          }catch(err){
+            return handler.next(e);
+          }
 
           return handler.next(e);
         }
@@ -115,6 +158,92 @@ bool isJson(String str) {
   try {
     json.decode(str);
     return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+
+Future _retry(RequestOptions requestOptions) async {
+
+  final options = Options(
+      method: requestOptions.method,
+      headers: {HttpHeaders.authorizationHeader: 'Bearer $newToken'});
+
+  return connect().request(requestOptions.path,
+      data: requestOptions.data,
+      queryParameters: requestOptions.queryParameters,
+      options: options);
+}
+
+refresh() {
+  BaseOptions options = BaseOptions(
+      baseUrl: Config.BASEURL,
+      connectTimeout: const Duration(milliseconds: 100000),
+      receiveTimeout: const Duration(milliseconds: 100000),
+      responseType: ResponseType.plain);
+  Dio dio = Dio(options);
+  dio.interceptors.add(
+    InterceptorsWrapper(
+      onRequest: (options, handler) async {
+        debugPrint(options.uri.path);
+        debugPrint(options.data.toString());
+        final box = GetStorage();
+        String? value = box.read(DbTable.REFRESH_TOKEN_TABLE_NAME);
+        debugPrint("REFRESH TOKEN::: $value");
+        if (value != null && value.isNotEmpty) {
+          options.headers['x-refresh-token'] = value;
+        }
+        return handler.next(options);
+      },
+      onResponse: (response, handler) async {
+        print("SERVER RESPONSE::: ${response.data}");
+        return handler.next(response);
+      },
+      onError: (DioError e, handler) async {
+        debugPrint(e.response?.statusCode.toString());
+        debugPrint(e.response?.data.toString());
+        debugPrint(e.response?.statusMessage);
+
+        if(e.response!.statusMessage.toString().toUpperCase().contains("unauthorized")){
+          await userService.logout();
+        }
+
+        return handler.next(e);
+      },
+    ),
+  );
+
+  return dio;
+}
+
+Future<bool> refreshAuthToken() async {
+  try {
+    Response response = await refresh().post('auth/refresh');
+
+    if (response.statusCode == 201 || response.statusCode == 200) {
+      print('refresh token went through');
+      print("result : ${response.data}");
+      RefreshResponse res = RefreshResponse.fromJson(jsonDecode(response.data));
+      newToken = res.accessToken;
+      LoginResponse responseData = LoginResponse(
+          refreshToken: res.refreshToken,
+          accessToken: res.accessToken
+      );
+      userService.storeToken(responseData);
+      return true;
+    } else if (response.statusCode == 401) {
+      print('refreshAuthToken');
+      return false;
+    } else {
+      final box = GetStorage();
+      print('refresh token is wrong');
+      box.remove(DbTable.REFRESH_TOKEN_TABLE_NAME);
+      box.remove(DbTable.TOKEN_TABLE_NAME);
+      userService.logout();
+
+      return false;
+    }
   } catch (e) {
     return false;
   }
