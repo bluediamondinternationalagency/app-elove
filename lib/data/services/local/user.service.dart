@@ -13,6 +13,7 @@ import 'navigation.service.dart';
 import 'storage.service.dart';
 
 StorageService storageService = locator<StorageService>();
+UserService userService = locator<UserService>();
 Repository _repository = locator<Repository>();
 
 class UserService {
@@ -22,8 +23,11 @@ class UserService {
 
   storeToken(LoginResponse? response) async {
     final box = GetStorage();
-    box.write(DbTable.TOKEN_TABLE_NAME, response?.token);
-    await storeUser(response?.user);
+    box.write(DbTable.TOKEN_TABLE_NAME, response?.accessToken);
+    box.write(DbTable.REFRESH_TOKEN_TABLE_NAME, response?.refreshToken);
+    if(response?.user != null){
+      await storeUser(response?.user);
+    }
     isUserLoggedIn = true;
   }
 

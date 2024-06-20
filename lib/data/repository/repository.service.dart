@@ -219,10 +219,10 @@ class Repository {
     return _storeService.buyRose(transactionID, amount);
   }
 
-  Future<Either<ResModel, List<Packs>>> getRoseOffers() async {
+  Future<Either<ResModel, RosePackResponse>> getRoseOffers() async {
     var res = await _storeService.getRoseOffers();
     if(res.isRight()){
-      await storeRoseOffer(RoseOfferResponse(packs: res.asRight()));
+      await storeRoseOffer(res.asRight());
     }
     return res;
   }
@@ -250,17 +250,17 @@ class Repository {
         key: DbTable.NOTIFICATION_OFFER_KEY, value: jsonEncode(response));
   }
 
-  storeRoseOffer(RoseOfferResponse response) async {
+  storeRoseOffer(RosePackResponse response) async {
     print("Store roses");
     await storageService.storeItem(
         key: DbTable.ROSE_OFFER_KEY, value: jsonEncode(response));
   }
 
-  Future<RoseOfferResponse?> getLocalRoseOffer() async {
+  Future<RosePackResponse?> getLocalRoseOffer() async {
     String? data = await storageService.readItem(key: DbTable.ROSE_OFFER_KEY);
     print(data);
     if(data!=null){
-      RoseOfferResponse dataResponse = RoseOfferResponse.fromJson(jsonDecode(data));
+      RosePackResponse dataResponse = RosePackResponse.fromJson(jsonDecode(data));
       return dataResponse;
     }else{
       return null;

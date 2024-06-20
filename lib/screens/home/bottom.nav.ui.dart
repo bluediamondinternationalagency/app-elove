@@ -8,6 +8,9 @@ import '../../data/cache/palette.dart';
 import '../../widget/apptexts.dart';
 import '../base.ui.dart';
 import 'bottom.nav.vm.dart';
+import 'explore/explore.ui.dart';
+import 'match/match.ui.dart';
+import 'notification/notification.ui.dart';
 
 class BottomNavigationScreen extends StatelessWidget {
   final int? initialIndex;
@@ -27,10 +30,18 @@ class BottomNavigationScreen extends StatelessWidget {
                 return SizedBox(
                   height: height(context),
                   width: width(context),
-                  child: IndexedStack(
-                    index: model.selectedPage,
-                    children: model.pages,
-                  )
+                  child: model.selectedPage == 0?
+                  const ExploreHomeScreen():
+                  model.selectedPage == 1?
+                  const Scaffold():
+                  model.selectedPage == 2?
+                  const MatchHomeScreen():
+                  model.selectedPage == 3?
+                  const Scaffold():
+                  model.selectedPage == 4?
+                  NotificationScreen(notifications: model.notifications,):
+                  const Placeholder()
+
                 );
               }
             ),

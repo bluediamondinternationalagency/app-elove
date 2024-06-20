@@ -35,7 +35,17 @@ class AddAssetViewModel extends BaseViewModel {
     try{
       var res = await repository.getRoseOffers();
       if(res.isRight()){
-        packs = res.asRight();
+        packs = res.asRight().packs??[];
+        // Sort the list with popular packs first
+        packs.sort((a, b) {
+          if (b.popular == a.popular) {
+            return 0;
+          } else if (b.popular == true) {
+            return 1;
+          } else {
+            return -1;
+          }
+        });
       }
       debugPrint(packs.length.toString());
       notifyListeners();
@@ -70,7 +80,6 @@ class AddAssetViewModel extends BaseViewModel {
       var res = await repository.claimOffers();
       if(res.isRight()){
         await repository.getUser();
-        await getClaimables();
         showCustomToast("Gesture assets claimed successfully", success: true);
       }
       debugPrint(packs.length.toString());
@@ -141,6 +150,18 @@ class AddAssetViewModel extends BaseViewModel {
     var res = await repository.getLocalRoseOffer();
     if(res?.packs != null){
       packs = res?.packs??[];
+
+      // Sort the list with popular packs first
+      packs.sort((a, b) {
+        if (b.popular == a.popular) {
+          return 0;
+        } else if (b.popular == true) {
+          return 1;
+        } else {
+          return -1;
+        }
+      });
+
     }
     debugPrint(packs.length.toString());
     notifyListeners();

@@ -20,6 +20,7 @@ import 'screens/base.vm.dart';
 import 'screens/home/assets/add.assets.vm.dart';
 import 'screens/home/bottom.nav.vm.dart';
 import 'screens/home/explore/explore.vm.dart';
+import 'screens/home/match/match.vm.dart';
 import 'screens/home/notification/notification.vm.dart';
 import 'screens/home/profile/edits/profile.edit.vm.dart';
 import 'screens/home/profile/profile.home.vm.dart';
@@ -61,4 +62,5 @@ registerViewModel(){
   locator.registerFactory<SettingsViewModel>(() => SettingsViewModel());
   locator.registerFactory<AddAssetViewModel>(() => AddAssetViewModel());
   locator.registerFactory<NotificationViewModel>(() => NotificationViewModel());
+  locator.registerFactory<MatchHomeViewModel>(() => MatchHomeViewModel());
 }

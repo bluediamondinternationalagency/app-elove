@@ -150,6 +150,7 @@ class ExploreHomeViewModel extends BaseViewModel {
   }
 
   sendWave(){
+    debugPrint("wave");
     if(waveCount > 0){
       sendGesture(gesture: "wave");
     }else{

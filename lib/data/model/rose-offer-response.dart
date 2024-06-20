@@ -6,12 +6,12 @@ List<Packs> getPacksDataListFromJson(String str) =>
     List<Packs>.from(
         json.decode(str).map((x) => Packs.fromJson(x)));
 
-class RoseOfferResponse {
+class RosePackResponse {
   List<Packs>? packs;
 
-  RoseOfferResponse({this.packs});
+  RosePackResponse({this.packs});
 
-  RoseOfferResponse.fromJson(Map<String, dynamic> json) {
+  RosePackResponse.fromJson(Map<String, dynamic> json) {
     if (json['packs'] != null) {
       packs = <Packs>[];
       json['packs'].forEach((v) {
@@ -32,21 +32,25 @@ class RoseOfferResponse {
 class Packs {
   int? numOfRoses;
   int? price;
+  bool? popular;
 
-  Packs({this.numOfRoses, this.price});
+  Packs({this.numOfRoses, this.price, this.popular});
 
   Packs.fromJson(Map<String, dynamic> json) {
     numOfRoses = json['numOfRoses'];
     price = json['price'];
+    popular = json['popular'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['numOfRoses'] = this.numOfRoses;
     data['price'] = this.price;
+    data['popular'] = this.popular;
     return data;
   }
 }
+
 
 
 class GetClaimableGesture {

@@ -46,10 +46,10 @@ class StoreService {
     return cleanedJson;
   }
 
-  Future<Either<ResModel, List<Packs>>> getRoseOffers() async {
+  Future<Either<ResModel, RosePackResponse>> getRoseOffers() async {
     try {
       Response response = await connect().get("store/available/rose-packs");
-      return Right(getPacksDataListFromJson(response.data));
+      return Right(RosePackResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {

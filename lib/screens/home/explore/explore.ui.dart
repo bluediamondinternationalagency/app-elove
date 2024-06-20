@@ -167,10 +167,15 @@ class ExploreHomeScreen extends StatelessWidget {
                       return model.isLoading && model.recommendations.isEmpty? AppCard(
                         heights: height(context),
                         widths: width(context),
-                        radius: 30.sp,
+                        borderRadius: BorderRadius.circular(30.sp),
                         margin: 8.sp.padH,
-                        padding: 0.0.padA,
-                        child: const ShimmerCard(),
+                        bordered: true,
+                        borderWidth: 1,
+                        borderColor: Theme.of(context).disabledColor,
+                        padding: 10.0.padA,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(20.sp),
+                          child: const ShimmerCard()),
                       )
                       : i == model.recommendations.length?
                       AppCard(
@@ -216,13 +221,13 @@ class ExploreHomeScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               GestureButton(
-                                onTap: ()=> model.sendHeart,
+                                onTap: model.sendHeart,
                                 imageOne: AppImages.love,
                                 imageTwo: AppImages.love1
                               ),
                               15.sp.sbW,
                               GestureButton(
-                                onTap: ()=> model.sendWave,
+                                onTap: model.sendWave,
                                 imageOne: AppImages.wave,
                                 imageTwo: AppImages.wave1
                               ),
