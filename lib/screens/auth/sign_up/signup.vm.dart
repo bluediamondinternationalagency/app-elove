@@ -124,7 +124,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -165,7 +165,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       isNotAvailable = false;
       stopLoader();
       notifyListeners();
@@ -196,7 +196,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       isEmailNotAvailable = false;
       stopLoader();
       notifyListeners();
@@ -242,7 +242,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -264,7 +264,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -285,7 +285,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -306,7 +306,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -336,7 +336,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -357,7 +357,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -378,7 +378,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }

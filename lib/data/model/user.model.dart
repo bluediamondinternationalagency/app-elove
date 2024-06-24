@@ -1,3 +1,5 @@
+import 'recommendation-response.dart';
+
 class User {
   String? id;
   String? email;
@@ -67,84 +69,14 @@ class User {
   }
 }
 
-class BasicDetails {
-  String? id;
-  String? userId;
-  String? profession;
-  String? dob;
-  String? state;
-  String? country;
-  double? longitude;
-  double? latitude;
-  String? preferredAgeRange;
-  int? preferredLocationRadius;
-  List<String>? uploads;
-  String? profileImage;
-  Null? profileAudio;
-  String? prospect;
-  String? religion;
-  String? takeOnReligion;
-  int? completion;
-  String? createdAt;
-  String? updatedAt;
-
-  BasicDetails({this.id, this.userId, this.profession, this.dob, this.state, this.country, this.longitude, this.latitude, this.preferredAgeRange, this.preferredLocationRadius, this.uploads, this.profileImage, this.profileAudio, this.prospect, this.religion, this.takeOnReligion, this.completion, this.createdAt, this.updatedAt});
-
-  BasicDetails.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    userId = json['userId'];
-    profession = json['profession'];
-    dob = json['dob'];
-    state = json['state'];
-    country = json['country'];
-    longitude = json['longitude'];
-    latitude = json['latitude'];
-    preferredAgeRange = json['preferredAgeRange'];
-    preferredLocationRadius = json['preferredLocationRadius'];
-    uploads = json['uploads'].cast<String>();
-    profileImage = json['profileImage'];
-    profileAudio = json['profileAudio'];
-    prospect = json['prospect'];
-    religion = json['religion'];
-    takeOnReligion = json['takeOnReligion'];
-    completion = json['completion'];
-    createdAt = json['createdAt'];
-    updatedAt = json['updatedAt'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['userId'] = this.userId;
-    data['profession'] = this.profession;
-    data['dob'] = this.dob;
-    data['state'] = this.state;
-    data['country'] = this.country;
-    data['longitude'] = this.longitude;
-    data['latitude'] = this.latitude;
-    data['preferredAgeRange'] = this.preferredAgeRange;
-    data['preferredLocationRadius'] = this.preferredLocationRadius;
-    data['uploads'] = this.uploads;
-    data['profileImage'] = this.profileImage;
-    data['profileAudio'] = this.profileAudio;
-    data['prospect'] = this.prospect;
-    data['religion'] = this.religion;
-    data['takeOnReligion'] = this.takeOnReligion;
-    data['completion'] = this.completion;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    return data;
-  }
-}
-
 class AdvancedDetails {
   String? id;
   String? userId;
-  Null? highestEducationLevel;
-  Null? school;
-  Null? drinks;
-  Null? smokes;
-  Null? likesPets;
+  String? highestEducationLevel;
+  String? school;
+  String? drinks;
+  String? smokes;
+  String? likesPets;
   int? completion;
   String? createdAt;
   String? updatedAt;

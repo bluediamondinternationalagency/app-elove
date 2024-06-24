@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,12 +15,18 @@ import 'data/services/local/navigation.service.dart';
 import 'data/services/local/notification.service.dart';
 import 'data/services/local/theme.service.dart';
 import 'data/services/local/user.service.dart';
+import 'data/services/web/chat.service.dart';
+import 'firebase_options.dart';
 import 'locator.dart';
 import 'screens/auth/on_boarding/splash.screen.ui.dart';
 
 
 Future<void> main () async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   await dotenv.load(fileName: ".env");
   await GetStorage.init();
@@ -45,6 +52,7 @@ Future<void> main () async {
   // Initialize and check login Status
   await locator<UserService>().initializer();
   await locator<LocaleService>().init();
+  ChatServices.initSocket();
   NotificationService.initialize();
 
 

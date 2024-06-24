@@ -47,7 +47,7 @@ class ActionBottomSheet extends StatelessWidget {
                       10.sp.sbH,
                       AppText(title??"", size: 20.sp, weight: FontWeight.w600, ),
                       10.sp.sbH,
-                      AppText(subTitle??"Are you sure you want to ${(title??"").toLowerCase()}?", color: const Color(0xFF6B6B6B), size: 14.sp,),
+                      AppText(subTitle??"Are you sure you want to ${(title??"").toLowerCase()}?", color: const Color(0xFF6B6B6B), size: 14.sp, align: TextAlign.center,),
                       40.sp.sbH,
                       body??Row(
                         children: [

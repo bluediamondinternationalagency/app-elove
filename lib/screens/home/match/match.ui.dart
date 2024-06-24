@@ -5,6 +5,9 @@ import 'package:r4m/utils/widget_extensions.dart';
 
 import '../../../widget/apptexts.dart';
 import '../../base.ui.dart';
+import 'components/match.view.dart';
+import 'components/recieved.match.view.dart';
+import 'components/sent.match.view.dart';
 import 'match.vm.dart';
 
 class MatchHomeScreen extends StatelessWidget {
@@ -13,7 +16,7 @@ class MatchHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseView<MatchHomeViewModel>(
-      onModelReady: (m)=> m.init(0),
+      onModelReady: (m)=> m.initialize(0),
       builder: (_, model, theme, child)=> Scaffold(
         body: SafeArea(
           top: true,
@@ -21,13 +24,14 @@ class MatchHomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              30.sp.sbH,
               Container(
-                width: 252.sp,
+                width: width(context)-32.sp,
                 height: 44.sp,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30.sp),
                   color: const Color(0xFFF0EBEB),
-                  border: Border.all(width: 1.sp, color: const Color(0xFF594D4D))
+                  border: Border.all(width: 1.sp, color: const Color(0xFF594D4D).withOpacity(0.3))
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.max,
@@ -53,9 +57,9 @@ class MatchHomeScreen extends StatelessWidget {
                                   color: Theme.of(context).cardColor,
                                   borderRadius: BorderRadius.circular(25.sp)
                                 ),
-                                child: AppText("00", size: 8.sp, weight: FontWeight.w700,),
+                                child: AppText(i == 1?"${model.sendResponses.length}":i == 0?"${model.receivedResponses.length}":"${model.matchResponses.length}", size: 8.sp, weight: FontWeight.w700,),
                               ),
-                              10.sp.sbW,
+                              5.sp.sbW,
                               AppText(
                                 model.data[i],
                                 size: 13.sp,
@@ -73,9 +77,22 @@ class MatchHomeScreen extends StatelessWidget {
               30.sp.sbH,
               Expanded(
                 child: Container(
-                  color: Colors.red,
                   width: width(context),
                   margin: EdgeInsets.symmetric(horizontal: 16.sp),
+                  child: model.initialText == "Sent"?
+                  SentMatchView(
+                    isLoading: model.isLoading,
+                    sendResponses: model.sendResponses,
+                  ): model.initialText == "Received"?
+                  ReceivedMatchView(
+                    isLoading: model.isLoading,
+                    sendResponses: model.receivedResponses,
+                    goToReceivedMatchDetail: model.goToReceivedMatchDetail,
+                  ): MatchView(
+                    isLoading: model.isLoading,
+                    matchResponses: model.matchResponses,
+                    goToMatchDetail: model.goToMatchDetail,
+                  ),
                 ),
               )
             ],

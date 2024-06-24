@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:r4m/screens/home/chat/chat.vm.dart';
 
 import 'data/repository/repository.service.dart';
 import 'data/services/local/cache.service.dart';
@@ -10,6 +11,7 @@ import 'data/services/local/storage.service.dart';
 import 'data/services/local/theme.service.dart';
 import 'data/services/local/user.service.dart';
 import 'data/services/web/authentication.service.dart';
+import 'data/services/web/chat.service.dart';
 import 'data/services/web/explore.service.dart';
 import 'data/services/web/store.service.dart';
 import 'screens/auth/auth_selector/auth.selector.vm.dart';
@@ -46,6 +48,7 @@ setUpServices(){
   locator.registerLazySingleton<AuthenticationService>(() => AuthenticationService());
   locator.registerLazySingleton<NotificationService>(() => NotificationService());
   locator.registerLazySingleton<StoreService>(() => StoreService());
+  locator.registerLazySingleton<ChatServices>(() => ChatServices());
 }
 
 registerViewModel(){
@@ -63,4 +66,5 @@ registerViewModel(){
   locator.registerFactory<AddAssetViewModel>(() => AddAssetViewModel());
   locator.registerFactory<NotificationViewModel>(() => NotificationViewModel());
   locator.registerFactory<MatchHomeViewModel>(() => MatchHomeViewModel());
+  locator.registerFactory<ChatViewModel>(() => ChatViewModel());
 }

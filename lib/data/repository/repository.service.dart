@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import 'package:r4m/data/services/local/navigation.service.dart';
 import 'package:r4m/data/services/local/navigation.service.dart';
+import 'package:r4m/data/services/web/chat.service.dart';
 import 'package:r4m/utils/dartz.x.dart';
 
 import '../../locator.dart';
@@ -10,11 +11,16 @@ import '../cache/database-keys.dart';
 import '../model/check.number.model.dart';
 import '../model/country-state-response.dart';
 import '../model/default.model.dart';
+import '../model/get-chat-response.dart';
 import '../model/image-upload-response.dart';
 import '../model/login.model.dart';
+import '../model/match-response.dart';
 import '../model/notification-response.dart';
+import '../model/recieved-match-request.dart';
 import '../model/recommendation-response.dart';
 import '../model/rose-offer-response.dart';
+import '../model/sent-match-response.dart';
+import '../model/un-match-response.dart';
 import '../model/user.model.dart';
 import '../model/verify.otp.response.dart';
 import '../services/local/storage.service.dart';
@@ -60,18 +66,29 @@ class Repository {
     return res;
   }
 
+  Future<Either<ResModel, LoginResponse>> pinLogin({
+    required String phoneNumber,
+    required String pin
+  }) async {
+    var res = await _auth.pinLogin(phoneNumber: phoneNumber, pin: pin);
+    if(res.isRight()){
+      _userService.storeToken(res.asRight());
+    }
+    return res;
+  }
+
   Future<Either<ResModel, ResModel>> verifyOtp({
     required String phoneNumber,
     required String otp
   }) async {
-    return _auth.verifyOtp(phoneNumber: phoneNumber, otp: otp);
+    return await _auth.verifyOtp(phoneNumber: phoneNumber, otp: otp);
   }
 
   Future<Either<ResModel, ResModel>> verifyEmailOtp({
     required String email,
     required String otp
   }) async {
-    return _auth.verifyEmailOtp(email: email, otp: otp);
+    return await _auth.verifyEmailOtp(email: email, otp: otp);
   }
 
   Future<Either<ResModel, ResModel>> verifyForgetPin({
@@ -82,26 +99,26 @@ class Repository {
   }
 
   Future<Either<ResModel, RecommendationResponse>> getRecommendation({int? page, int? limit}) async {
-    return _exploreService.getRecommendation(page: page, limit: limit);
+    return await _exploreService.getRecommendation(page: page, limit: limit);
   }
 
   Future<Either<ResModel, ResModel>> forgetPin({
     required String phoneNumber,
     required bool sendToEmail
   }) async {
-    return _auth.forgetPin(phoneNumber: phoneNumber, sendToEmail: sendToEmail);
+    return await _auth.forgetPin(phoneNumber: phoneNumber, sendToEmail: sendToEmail);
   }
 
   Future<Either<ResModel, ResModel>> requestOtpPhone({
     required String phoneNumber,
   }) async {
-    return _auth.requestOtpPhone(phoneNumber: phoneNumber);
+    return await _auth.requestOtpPhone(phoneNumber: phoneNumber);
   }
 
   Future<Either<ResModel, ResModel>> forgotPasswordEmail({
     required String email,
   }) async {
-    return _auth.forgotPasswordEmail(email: email);
+    return await _auth.forgotPasswordEmail(email: email);
   }
 
   Future<Either<ResModel, ResModel>> resetForgotPassword({
@@ -109,7 +126,7 @@ class Repository {
     required String password,
     required bool isEmail,
   }) async {
-    return _auth.resetForgotPassword(emailOrPhone: emailOrPhone, password: password, isEmail: isEmail);
+    return await _auth.resetForgotPassword(emailOrPhone: emailOrPhone, password: password, isEmail: isEmail);
   }
 
   Future<Either<ResModel, ResModel>> verifyForgotPassword({
@@ -117,7 +134,7 @@ class Repository {
     required String otp,
     required bool isEmail,
   }) async {
-    return _auth.verifyForgotPassword(
+    return await _auth.verifyForgotPassword(
       emailOrPhone: emailOrPhone,
       otp: otp,
       isEmail: isEmail
@@ -127,7 +144,7 @@ class Repository {
   Future<Either<ResModel, ResModel>> forgotPasswordPhone({
     required String phoneNumber,
   }) async {
-    return _auth.forgotPasswordPhone(phoneNumber: phoneNumber);
+    return await _auth.forgotPasswordPhone(phoneNumber: phoneNumber);
   }
 
   Future<Either<ResModel, ResModel>> requestOtp({
@@ -160,7 +177,7 @@ class Repository {
     String? takeOnReligion,
     List<String>? uploads,
   }) async {
-    return _auth.updateUserObject(
+    return await _auth.updateUserObject(
       name: name,
       dob: dob,
       profession: profession,
@@ -181,19 +198,19 @@ class Repository {
   Future<Either<ResModel, NumberExistsResponse>> checkPhoneNumber({
     required String phoneNumber
   }) async {
-    return _auth.checkPhoneNumber(phoneNumber: phoneNumber);
+    return await _auth.checkPhoneNumber(phoneNumber: phoneNumber);
   }
 
   Future<Either<ResModel, MultipleUploadResponse>> uploadImages({required List<String> images}) async {
-    return _auth.uploadImages(images: images);
+    return await _auth.uploadImages(images: images);
   }
 
   Future<Either<ResModel, SingleUploadResponse>> uploadImage({required String image}) async {
-    return _auth.uploadImage(image: image);
+    return await _auth.uploadImage(image: image);
   }
 
   Future<Either<ResModel, NumberExistsResponse>> checkEmail({required String email}) async {
-    return _auth.checkEmail(email: email);
+    return await _auth.checkEmail(email: email);
   }
 
   Future<Either<ResModel, List<NotificationResponse>>> getNotification() async {
@@ -205,11 +222,51 @@ class Repository {
   }
 
   Future<Either<ResModel, GetClaimableGesture>> getClaimableOffers() async {
-    return _storeService.getClaimableOffers();
+    return await _storeService.getClaimableOffers();
   }
 
   Future<Either<ResModel, ClaimedGestureResponse>> claimOffers() async {
-    return _storeService.claimOffers();
+    return await _storeService.claimOffers();
+  }
+
+  Future<Either<ResModel, List<SentMatchResponse>>> getSentMatchResponse() async {
+    return await _exploreService.sentMatchResponse();
+  }
+
+  Future<Either<ResModel, List<MatchResponse>>> getMatchResponse() async {
+    var res = await _exploreService.matchResponse();
+    if(res.isRight()){
+      storeMatch(res.asRight());
+    }
+    return res;
+  }
+
+  storeMatch(List<MatchResponse> response) async {
+    print("Store match");
+    await storageService.storeItem(
+        key: DbTable.USER_MATCH, value: getMatchResponseDataListToJson(response));
+  }
+
+  Future<List<MatchResponse>?> getLocalMatch() async {
+    String? data = await storageService.readItem(key: DbTable.USER_MATCH);
+    if(data!=null){
+      List<MatchResponse> dataResponse =getMatchDataListFromJson(data);
+      return dataResponse;
+    }else{
+      return null;
+    }
+  }
+
+  Future<Either<ResModel, UnMatchResponse>> unMatch({required String matchId}) async {
+    return await _exploreService.unMatch(matchId: matchId);
+  }
+
+  Future<Either<ResModel, List<ReceivedMatchResponse>>> getReceivedMatchResponse() async {
+    return await _exploreService.receivedMatchResponse();
+  }
+
+  Future<Either<ResModel, ResModel>> rejectMatchRequest({required String recipientId}) async {
+    return await _exploreService.rejectMatchRequest(recipientId: recipientId);
   }
 
   Future<Either<ResModel, ResModel>> buyRose({
@@ -254,6 +311,83 @@ class Repository {
     print("Store roses");
     await storageService.storeItem(
         key: DbTable.ROSE_OFFER_KEY, value: jsonEncode(response));
+  }
+
+  List<GetChatResponse> mergeAndSortChats(
+      List<GetChatResponse> chats,
+      List<GetChatResponse> responseChat,
+      ) {
+    final messageMap = <String, GetChatResponse>{};
+
+    // Add existing chats to the map with keys for both sId and tempID
+    for (var chat in chats) {
+      if (chat.sId != null) {
+        messageMap[chat.sId!] = chat;
+      }
+      if (chat.tempId != null) {
+        messageMap[chat.tempId!] = chat;
+      }
+    }
+
+    // Process response messages, updating or adding messages based on sId or tempID
+    for (var newChat in responseChat) {
+      if (newChat.sId != null && messageMap.containsKey(newChat.sId!)) {
+        // Update existing message with same sId
+        messageMap[newChat.sId!] = newChat;
+      } else if (newChat.tempId != null && messageMap.containsKey(newChat.tempId!)) {
+        // Update existing message with same tempID
+        messageMap[newChat.tempId!] = newChat;
+      } else if (newChat.sId != null) {
+        // Add new message with sId
+        messageMap[newChat.sId!] = newChat;
+      } else if (newChat.tempId != null) {
+        // Add new message with tempID
+        messageMap[newChat.tempId!] = newChat;
+      }
+    }
+
+    // Convert map back to a sorted list
+    final mergedChats = messageMap.values.toList();
+    mergedChats.sort((a, b) => a.timestamp!.compareTo(b.timestamp!));
+
+    return mergedChats;
+  }
+
+
+  storeChats({required List<GetChatResponse> response, required String matchID}) async {
+    print("Store chats for match");
+
+    List<GetChatResponse> chats = await getLocalChatsForMatch(matchID: matchID) ?? [];
+
+    List<GetChatResponse> finalChats = mergeAndSortChats(chats ,response);
+
+    print("FINAL LENGTH:::  ${chats.length}");
+
+    await storageService.storeItem(
+        key: DbTable.CHAT_RESPONSE_USER+matchID,
+        value: getChatResponseDataListToJson(finalChats)
+    );
+  }
+
+  Future<Either<ResModel, List<GetChatResponse>>> getChat({required String matchId}) async {
+    var res = await  ChatServices.getChat(matchId: matchId);
+    if(res.isRight()){
+      await storageService.storeItem(
+          key: DbTable.CHAT_RESPONSE_USER+matchId,
+          value: getChatResponseDataListToJson(res.asRight())
+      );
+    }
+    return res;
+  }
+
+  Future<List<GetChatResponse>?> getLocalChatsForMatch({required String matchID}) async {
+    String? data = await storageService.readItem(key: DbTable.CHAT_RESPONSE_USER+matchID);
+    if(data!=null){
+      List<GetChatResponse> dataResponse =getGetChatResponseDataListFromJson(data);
+      return dataResponse;
+    }else{
+      return null;
+    }
   }
 
   Future<RosePackResponse?> getLocalRoseOffer() async {

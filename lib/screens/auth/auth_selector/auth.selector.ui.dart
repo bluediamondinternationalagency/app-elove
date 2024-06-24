@@ -69,7 +69,7 @@ class AuthSelectorScreen extends StatelessWidget {
                       isLoading: false,
                       text: LocaleData.iHaveAccount.convertString(),
                       onTap: model.navigateToLogin,
-                      backGroundColor: Colors.white,
+                      backGroundColor: Theme.of(context).cardColor,
                       textColor: primaryColor,
                     ),
                     16.sp.sbH,

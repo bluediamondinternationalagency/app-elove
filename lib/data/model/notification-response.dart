@@ -72,16 +72,19 @@ class NotificationResponse {
 
 class Data {
   String? userId;
+  String? type;
 
   Data({this.userId});
 
   Data.fromJson(Map<String, dynamic> json) {
     userId = json['userId'];
+    type = json['type'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['userId'] = this.userId;
+    data['type'] = this.type;
     return data;
   }
 }

@@ -129,7 +129,7 @@ class ProfileEditViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -173,7 +173,7 @@ class ProfileEditViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -224,7 +224,7 @@ class ProfileEditViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -493,7 +493,7 @@ class ProfileEditViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -533,16 +533,25 @@ class ProfileEditViewModel extends BaseViewModel {
     if(hasLocationPermission){
       startLoader();
       position =  await locator<LocationViewModel>().getCurrentPosition();
-      if(position?.longitude != null){
+      if(userService.user.basicDetails?.longitude != null){
+        center = LatLng(userService.user.basicDetails?.latitude??0, userService.user.basicDetails?.longitude??0);
+      }else if(position?.longitude != null){
         center = LatLng(position!.latitude, position!.longitude);
       }
+
       if(userService.user.basicDetails?.preferredAgeRange != null){
         currentLowerValue = double.parse((userService.user.basicDetails?.preferredAgeRange??"").split("-").first);
         currentUpperValue = double.parse((userService.user.basicDetails?.preferredAgeRange??"").split("-").last);
       }
+
       if(userService.user.basicDetails?.preferredLocationRadius != null){
         radius = (userService.user.basicDetails?.preferredLocationRadius??1000).toDouble();
       }
+
+      if(userService.user.basicDetails?.preferredLocationRadius != null){
+        radius = (userService.user.basicDetails?.preferredLocationRadius??1000).toDouble();
+      }
+
       stopLoader();
     }
     notifyListeners();

@@ -1,6 +1,7 @@
 import UIKit
 import Flutter
 import GoogleMaps
+import FirebaseCore
 import flutter_local_notifications
 
 @UIApplicationMain
@@ -9,8 +10,10 @@ import flutter_local_notifications
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+  FirebaseApp.configure()
+
   GMSServices.provideAPIKey("AIzaSyA43d-GqtStG6UtRLU8kxz_wnbl9hkE70M")
-//   FirebaseApp.configure()
+
   FlutterLocalNotificationsPlugin.setPluginRegistrantCallback { (registry) in
        GeneratedPluginRegistrant.register(with: registry)
 

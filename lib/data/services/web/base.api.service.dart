@@ -58,7 +58,7 @@ connect({bool? useFormData}) {
           debugPrint(e.response?.statusMessage);
 
           try{
-            if(jsonDecode(e.response!.data)["message"].toString().toUpperCase()=="unauthorized"){
+            if(jsonDecode(e.response!.data)["message"].toString().toLowerCase()=="expired token"){
               bool hasKey = box.hasData(DbTable.REFRESH_TOKEN_TABLE_NAME);
               if (hasKey) {
                 bool value = await refreshAuthToken();
@@ -127,7 +127,7 @@ privateConnect({bool? useFormData}) {
           return handler.next(e);
         }else {
           try{
-            if(jsonDecode(e.response!.data)["message"].toString().toUpperCase()=="unauthorized"){
+            if(jsonDecode(e.response!.data)["message"].toString().toLowerCase()=="expired token"){
               bool hasKey = box.hasData(DbTable.REFRESH_TOKEN_TABLE_NAME);
               if (hasKey) {
                 bool value = await refreshAuthToken();

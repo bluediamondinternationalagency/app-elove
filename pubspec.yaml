@@ -71,6 +71,9 @@ dependencies:
   connectivity: ^3.0.6
   flutterwave_standard: ^1.0.8
   uuid: ^4.4.0
+  firebase_core: ^3.1.0
+  firebase_messaging: ^15.0.1
+  socket_io_client: ^2.0.3+1
 
 dev_dependencies:
   flutter_test:

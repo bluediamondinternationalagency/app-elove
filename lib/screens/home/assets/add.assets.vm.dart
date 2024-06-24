@@ -51,7 +51,7 @@ class AddAssetViewModel extends BaseViewModel {
       notifyListeners();
       stopLoader();
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
     }
   }
@@ -69,7 +69,7 @@ class AddAssetViewModel extends BaseViewModel {
       notifyListeners();
       stopLoader();
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
     }
   }
@@ -81,6 +81,8 @@ class AddAssetViewModel extends BaseViewModel {
       if(res.isRight()){
         await repository.getUser();
         showCustomToast("Gesture assets claimed successfully", success: true);
+      }else{
+        showCustomToast("Error claiming Gesture assets, try again later");
       }
       debugPrint(packs.length.toString());
       notifyListeners();

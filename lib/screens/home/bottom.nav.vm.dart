@@ -3,6 +3,7 @@ import 'package:r4m/screens/home/notification/notification.ui.dart';
 import 'package:r4m/utils/dartz.x.dart';
 
 import '../../data/model/notification-response.dart';
+import '../../data/services/web/chat.service.dart';
 import '../base.vm.dart';
 import 'explore/explore.ui.dart';
 import 'match/match.ui.dart';

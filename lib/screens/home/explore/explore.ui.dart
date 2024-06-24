@@ -145,13 +145,14 @@ class ExploreHomeScreen extends StatelessWidget {
                         width: 59.sp,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
+                          color: Colors.red,
                           border: Border.all(color: i<4? primaryColor : Colors.transparent, width: i<4? 3: 0),
-                          image: DecorationImage(
-                            image: CachedNetworkImageProvider(
-                              i % 3 == 0? AppImages.pic1: AppImages.pic2,
-                            ),
-                            fit: BoxFit.fill
-                          )
+                          // image: DecorationImage(
+                          //   image: CachedNetworkImageProvider(
+                          //     i % 3 == 0? AppImages.pic1: AppImages.pic2,
+                          //   ),
+                          //   fit: BoxFit.fill
+                          // )
                         ),
                       );
                     }

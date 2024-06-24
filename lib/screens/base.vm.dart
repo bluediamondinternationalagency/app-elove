@@ -3,6 +3,7 @@ import 'package:cupertino_modal_sheet/cupertino_modal_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:r4m/data/cache/app-images.dart';
 import 'package:r4m/data/services/local/location.service.dart';
 import 'package:r4m/data/services/local/location.service.dart';
 import 'package:r4m/utils/string-extensions.dart';
@@ -103,7 +104,7 @@ class BaseViewModel extends ChangeNotifier {
     try{
       await repository.getUser();
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
     }
     stopLoader();
     notifyListeners();
@@ -264,6 +265,15 @@ class BaseViewModel extends ChangeNotifier {
   Future<bool> isConnectedToNetwork() async {
     var connectivityResult = await (Connectivity().checkConnectivity());
     return connectivityResult != ConnectivityResult.none;
+  }
+
+  String notificationImage(String val){
+    switch(val){
+      case "heart": return AppImages.justHeart;
+      case "wave": return AppImages.justWave;
+      case "rose": return AppImages.justRose;
+      default: return "";
+    }
   }
 
 }
