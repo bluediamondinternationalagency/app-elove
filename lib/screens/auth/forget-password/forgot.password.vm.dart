@@ -81,7 +81,7 @@ class ForgotPasswordViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -102,7 +102,7 @@ class ForgotPasswordViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -123,7 +123,7 @@ class ForgotPasswordViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -144,7 +144,7 @@ class ForgotPasswordViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -165,7 +165,7 @@ class ForgotPasswordViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -190,7 +190,7 @@ class ForgotPasswordViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }

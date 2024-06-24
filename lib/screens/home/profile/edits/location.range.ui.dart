@@ -103,8 +103,9 @@ class LocationRangeScreen extends StatelessWidget {
                                 ? const Center(child: SmallLoader())
                                 : GoogleMap(
                                   onMapCreated: model.onMapControllerChange,
+                                  // onTap: ,
                                   initialCameraPosition: CameraPosition(
-                                    target: LatLng(
+                                    target: model.center?? LatLng(
                                       model.position?.latitude ?? 0.0, // Default to 0.0 if null
                                       model.position?.longitude ?? 0.0, // Default to 0.0 if null
                                     ),
@@ -124,9 +125,9 @@ class LocationRangeScreen extends StatelessWidget {
                                     if (model.position != null) // Only add circle if position is available
                                       Circle(
                                         circleId: const CircleId('radius'),
-                                        center: LatLng(
-                                          model.position!.latitude,
-                                          model.position!.longitude,
+                                        center: model.center?? LatLng(
+                                          model.position?.latitude ?? 0.0, // Default to 0.0 if null
+                                          model.position?.longitude ?? 0.0, // Default to 0.0 if null
                                         ),
                                         radius: model.radius,
                                         fillColor: Colors.blue.withOpacity(0.3),

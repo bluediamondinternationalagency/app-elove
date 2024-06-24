@@ -85,6 +85,23 @@ class AuthenticationService {
     }
   }
 
+  Future<Either<ResModel, LoginResponse>> pinLogin({
+    required String phoneNumber,
+    required String pin
+  }) async {
+    try {
+      Response response = await connect().post("auth/login/pin", data: {
+        "phoneNumber": phoneNumber,
+        "pin": pin,
+      });
+      return Right(LoginResponse.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
   Future<Either<ResModel, ResModel>> verifyOtp({
     required String phoneNumber,
     required String otp

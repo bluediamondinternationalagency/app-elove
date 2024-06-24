@@ -1,6 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:r4m/utils/string-extensions.dart';
 import 'package:r4m/utils/widget_extensions.dart';
 
@@ -30,26 +33,132 @@ class LoginScreen extends StatelessWidget {
                 Expanded(
                   child: ListView(
                     children: [
-                      AppText(
-                        LocaleData.loginToContinue.convertString(),
-                        size: 16.sp,
-                        weight: FontWeight.w700,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          AppText(
+                            LocaleData.loginToContinue.convertString(),
+                            size: 16.sp,
+                            weight: FontWeight.w700,
+                          ),
+                          InkWell(
+                            onTap: model.changeLoginType,
+                            child: Padding(
+                              padding: 9.sp.padV,
+                              child: AppText(
+                                model.useEmail? "Use Phone" : "Use Email",
+                                size: 13.sp,
+                                color: primaryColor,
+                                weight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       20.sp.sbH,
-                      AppTextField(
-                        labelText: LocaleData.enterEmail.convertString(),
-                        validator: emailValidator,
-                        controller: model.phoneController,
-                        onChanged: model.onChanged,
-                      ),
-                      30.sp.sbH,
-                      AppTextField(
-                        controller: model.pinController,
-                        isPassword: true,
-                        onChanged: model.onChanged,
-                        maxLines: 1,
-                        labelText: LocaleData.enterPassword.convertString(),
-                        validator: passwordValidator,
+                      model.useEmail? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppTextField(
+                            labelText: LocaleData.enterEmail.convertString(),
+                            validator: emailValidator,
+                            controller: model.emailController,
+                            onChanged: model.onChanged,
+                          ),
+                          30.sp.sbH,
+                          AppTextField(
+                            controller: model.passwordController,
+                            isPassword: true,
+                            onChanged: model.onChanged,
+                            maxLines: 1,
+                            labelText: LocaleData.enterPassword.convertString(),
+                            validator: passwordValidator,
+                          )
+                        ],
+                      ):
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const AppText("Phone Number"),
+                          8.sp.sbH,
+                          CustomPhoneNumberInput(
+                            controller: model.phoneController,
+                            onInputChanged: (val){
+                              model.getCountryCode(val.dialCode);
+                              model.onPhoneChange(val.phoneNumber);
+                            },
+                            validator: (val){
+                              String value = transformPhoneNumber(model.phoneController.text.trim().trimSpaces()??"");
+                              if(value.length != 10){
+                                return "Invalid Phone Number";
+                              }
+                              return null;
+                            },
+                          ),
+                          20.sp.sbH,
+                          const AppText("Pin"),
+                          8.sp.sbH,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: PinCodeTextField(
+                                  length: 4,
+                                  pastedTextStyle: TextStyle(fontSize: 15.sp, color: primaryColor),
+                                  textStyle:  Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 25),
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  obscureText: model.obscure,
+                                  readOnly: false,
+                                  autoFocus: false,
+                                  animationType: AnimationType.fade,
+                                  keyboardType: TextInputType.number,
+                                  pinTheme: PinTheme(
+                                    shape: PinCodeFieldShape.box,
+                                    borderRadius: BorderRadius.circular(5),
+                                    fieldHeight: (width(context)-80)/6,
+                                    fieldWidth: (width(context)-80)/6,
+                                    inactiveFillColor: Colors.transparent,
+                                    fieldOuterPadding: 10.0.padR,
+                                    inactiveColor: Theme.of(context).disabledColor.withOpacity(0.3),
+                                    selectedFillColor: Colors.transparent,
+                                    selectedColor: successColor,
+                                    activeColor: primaryColor,
+                                    activeFillColor: secondaryColor.withOpacity(0.1),
+                                  ),
+                                  animationDuration: const Duration(milliseconds: 300),
+                                  backgroundColor: Colors.transparent,
+                                  textInputAction: TextInputAction.next,
+                                  inputFormatters: <TextInputFormatter>[
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                  // controller: model.pinController,
+                                  enableActiveFill: true,
+                                  validator: (val){
+                                    if(model.pin.isEmpty){
+                                      return "";
+                                    }else if(model.pin.length!=4){
+                                      return  "";
+                                    }
+                                    return null;
+                                  },
+                                  onChanged: model.onPinChange,
+                                  appContext: context,
+                                ),
+                              ),
+                              25.sp.sbW,
+                              InkWell(
+                                onTap: model.changeObscure,
+                                child: Padding(
+                                  padding: 8.sp.padV,
+                                  child: Icon(
+                                    Icons.visibility_outlined,
+                                    size: 26.sp,
+                                    color: secondaryColor.withOpacity(0.5),
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                        ]
                       ),
                       50.sp.sbH,
                       Row(
@@ -70,7 +179,10 @@ class LoginScreen extends StatelessWidget {
                 ),
                 AppButton(
                   isLoading: model.isLoading,
-                  onTap: model.formKey.currentState?.validate()==true? model.login : null,
+                  onTap:
+                    model.useEmail && model.formKey.currentState?.validate()==true? model.login :
+                    !model.useEmail && model.validPhone && model.pin.length==4? model.pinLogin:
+                    null,
                   text: LocaleData.continues.convertString(),
                 ),
                 16.sp.sbH,

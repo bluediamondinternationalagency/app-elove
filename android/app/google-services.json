@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "979528191699",
+    "project_id": "ready4marriage-b0a86",
+    "storage_bucket": "ready4marriage-b0a86.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:979528191699:android:6e904cf3172c41a2be8e26",
+        "android_client_info": {
+          "package_name": "com.phantomwolf.r4m"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2BPLkCUQCot0eYKi9FSSHITt_RojLVJY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:979528191699:android:d06120d474b997f5be8e26",
+        "android_client_info": {
+          "package_name": "io.r4m.r4m"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2BPLkCUQCot0eYKi9FSSHITt_RojLVJY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

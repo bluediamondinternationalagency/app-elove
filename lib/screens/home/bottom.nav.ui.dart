@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:r4m/data/services/web/chat.service.dart';
 import 'package:r4m/utils/widget_extensions.dart';
 
 import '../../data/cache/app-images.dart';
@@ -20,6 +21,7 @@ class BottomNavigationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseView<BottomNavigationViewModel>(
       onModelReady: (m)=> m.init(initialIndex: initialIndex),
+      // onDisposeModel: (m)=> ChatServices.closeSocket(),
       builder: (_, model, theme, child)=> Scaffold(
         body: Stack(
           alignment: Alignment.bottomRight,

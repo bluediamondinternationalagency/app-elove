@@ -31,7 +31,7 @@ class Recommendations {
   String? name;
   String? gender;
   BasicDetails? basicDetails;
-  Null? advancedDetails;
+  AdvancedDetails? advancedDetails;
   MaterialPoints? materialPoints;
 
   Recommendations({this.id, this.name, this.gender, this.basicDetails, this.advancedDetails, this.materialPoints});
@@ -41,7 +41,7 @@ class Recommendations {
     name = json['name'];
     gender = json['gender'];
     basicDetails = json['basicDetails'] != null ? new BasicDetails.fromJson(json['basicDetails']) : null;
-    advancedDetails = json['advancedDetails'];
+    advancedDetails = json['advancedDetails'] != null ? new AdvancedDetails.fromJson(json['advancedDetails']) : null;
     materialPoints = json['materialPoints'] != null ? new MaterialPoints.fromJson(json['materialPoints']) : null;
   }
 
@@ -53,7 +53,9 @@ class Recommendations {
     if (this.basicDetails != null) {
       data['basicDetails'] = this.basicDetails!.toJson();
     }
-    data['advancedDetails'] = this.advancedDetails;
+    if (this.advancedDetails != null) {
+      data['advancedDetails'] = this.advancedDetails!.toJson();
+    }
     if (this.materialPoints != null) {
       data['materialPoints'] = this.materialPoints!.toJson();
     }
@@ -71,14 +73,14 @@ class BasicDetails {
   double? longitude;
   double? latitude;
   String? preferredAgeRange;
-  int? preferredLocationRadius;
+  num? preferredLocationRadius;
   List<String>? uploads;
   String? profileImage;
   String? profileAudio;
   String? prospect;
   String? religion;
   String? takeOnReligion;
-  int? completion;
+  num? completion;
   String? createdAt;
   String? updatedAt;
 
@@ -131,11 +133,54 @@ class BasicDetails {
   }
 }
 
+class AdvancedDetails {
+  String? id;
+  String? userId;
+  String? highestEducationLevel;
+  String? school;
+  String? drinks;
+  String? smokes;
+  String? likesPets;
+  num? completion;
+  String? createdAt;
+  String? updatedAt;
+
+  AdvancedDetails({this.id, this.userId, this.highestEducationLevel, this.school, this.drinks, this.smokes, this.likesPets, this.completion, this.createdAt, this.updatedAt});
+
+  AdvancedDetails.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['userId'];
+    highestEducationLevel = json['highestEducationLevel'];
+    school = json['school'];
+    drinks = json['drinks'];
+    smokes = json['smokes'];
+    likesPets = json['likesPets'];
+    completion = json['completion'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['userId'] = this.userId;
+    data['highestEducationLevel'] = this.highestEducationLevel;
+    data['school'] = this.school;
+    data['drinks'] = this.drinks;
+    data['smokes'] = this.smokes;
+    data['likesPets'] = this.likesPets;
+    data['completion'] = this.completion;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    return data;
+  }
+}
+
 class MaterialPoints {
   String? id;
   String? userId;
   Breakdown? breakdown;
-  int? total;
+  num? total;
   String? createdAt;
   String? updatedAt;
 
@@ -165,11 +210,11 @@ class MaterialPoints {
 }
 
 class Meta {
-  int? count;
-  int? total;
-  int? totalPages;
-  int? page;
-  int? limit;
+  num? count;
+  num? total;
+  num? totalPages;
+  num? page;
+  num? limit;
 
   Meta({this.count, this.total, this.totalPages, this.page, this.limit});
 

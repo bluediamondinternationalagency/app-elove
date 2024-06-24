@@ -125,72 +125,75 @@ class _AppTextFieldState extends State<AppTextField> {
               bottom: BorderSide(width: widget.borderWidth ?? 1.sp, color: borderColor),
             ),
           ),
-          child: TextFormField(
-            focusNode: _focusNode,
-            textAlign: TextAlign.start,
-            validator: _validate, // Use private validation method
-            autofillHints: widget.autofillHints,
-            onEditingComplete: widget.onEditingComplete,
-            autovalidateMode: widget.autovalidateMode,
-            onFieldSubmitted: widget.onFieldSubmitted,
-            maxLines: widget.maxLines,
-            maxLength: widget.maxLength,
-            onChanged: (value) {
-              setState(() {
-                _validationError = _validate(value);
-              });
-              _onFocusChange();
-              widget.onChanged?.call(value);
-            },
-            onTap: widget.onTap,
-            readOnly: widget.readOnly,
-            enabled: widget.enabled ?? true,
-            obscureText: widget.isPassword ? !isVisible : false,
-            textInputAction: widget.textInputAction ?? TextInputAction.next,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
-            controller: widget.controller,
-            inputFormatters: widget.inputFormatters,
-            decoration: InputDecoration(
-              filled: true,
-              counter: null,
-              counterText: "",
-              hintText: widget.hintText,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(widget.radius ?? 12.sp),
+            child: TextFormField(
+              focusNode: _focusNode,
+              textAlign: TextAlign.start,
+              validator: _validate, // Use private validation method
+              autofillHints: widget.autofillHints,
+              onEditingComplete: widget.onEditingComplete,
+              autovalidateMode: widget.autovalidateMode,
+              onFieldSubmitted: widget.onFieldSubmitted,
+              maxLines: widget.maxLines,
+              maxLength: widget.maxLength,
+              onChanged: (value) {
+                setState(() {
+                  _validationError = _validate(value);
+                });
+                _onFocusChange();
+                widget.onChanged?.call(value);
+              },
+              onTap: widget.onTap,
+              readOnly: widget.readOnly,
               enabled: widget.enabled ?? true,
-              fillColor: widget.enabled == false
-                  ? Theme.of(context).disabledColor
-                  : (widget.fillColor ?? Colors.transparent),
-              prefixIcon: widget.prefixIcon,
-              suffixIcon: widget.suffixIcon ??
-                  (widget.isPassword
-                      ? IconButton(
-                      onPressed: () {
-                        setState(() {
-                          isVisible = !isVisible;
-                        });
-                      },
-                      icon: widget.suffixIcon ??
-                          Icon(
-                            isVisible ? Iconsax.eye_slash : Iconsax.eye,
-                            size: 20,
-                            color: Theme.of(context).unselectedWidgetColor,
-                          ))
-                      : widget.suffixIcon),
-              label: widget.label,
-              labelText: widget.labelText,
-              labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: textFieldBorderColor),
-              hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 15.sp, fontFamily: 'Aileron'),
-              helperStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
-              isDense: true,
-              contentPadding:
-              widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.sp, vertical: 10.sp),
-              focusedBorder: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              errorBorder: InputBorder.none,
-              focusedErrorBorder: InputBorder.none,
-              disabledBorder: InputBorder.none,
-              errorStyle: TextStyle(fontSize: 0.sp)
+              obscureText: widget.isPassword ? !isVisible : false,
+              textInputAction: widget.textInputAction ?? TextInputAction.next,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+              controller: widget.controller,
+              inputFormatters: widget.inputFormatters,
+              decoration: InputDecoration(
+                filled: true,
+                counter: null,
+                counterText: "",
+                hintText: widget.hintText,
+                enabled: widget.enabled ?? true,
+                fillColor: widget.enabled == false
+                    ? Theme.of(context).disabledColor
+                    : (widget.fillColor ?? Colors.transparent),
+                prefixIcon: widget.prefixIcon,
+                suffixIcon: widget.suffixIcon ??
+                    (widget.isPassword
+                        ? IconButton(
+                        onPressed: () {
+                          setState(() {
+                            isVisible = !isVisible;
+                          });
+                        },
+                        icon: widget.suffixIcon ??
+                            Icon(
+                              isVisible ? Iconsax.eye_slash : Iconsax.eye,
+                              size: 20,
+                              color: Theme.of(context).unselectedWidgetColor,
+                            ))
+                        : widget.suffixIcon),
+                label: widget.label,
+                labelText: widget.labelText,
+                labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: textFieldBorderColor),
+                hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 15.sp, fontFamily: 'Aileron'),
+                helperStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+                isDense: true,
+                contentPadding:
+                widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.sp, vertical: 10.sp),
+                focusedBorder: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                focusedErrorBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                errorStyle: TextStyle(fontSize: 0.sp)
+              ),
+              keyboardType: widget.keyboardType,
             ),
-            keyboardType: widget.keyboardType,
           ),
         ),
         if (widget.showValidation && _validationError != null) ...[

@@ -86,7 +86,7 @@ class ExploreHomeViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -211,7 +211,7 @@ class ExploreHomeViewModel extends BaseViewModel {
         stopLoader();
         notifyListeners();
       }catch(err){
-        print(err);
+        debugPrint(err.toString());
         stopLoader();
         notifyListeners();
       }
