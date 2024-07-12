@@ -3,11 +3,13 @@ import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:r4m/data/model/user.model.dart';
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
 
 import '../../model/check.number.model.dart';
+import '../../model/country-res.dart';
 import '../../model/country-state-response.dart';
 import '../../model/default.model.dart';
 import '../../model/image-upload-response.dart';
@@ -119,6 +121,19 @@ class AuthenticationService {
     }
   }
 
+  Future<Either<ResModel, ResModel>> sendToken({
+    required String fcmToken
+  }) async {
+    try {
+      Response response = await connect().post("notifications/subscribe?fcmToken=$fcmToken");
+      return Right(ResModel.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
   Future<Either<ResModel, ResModel>> verifyEmailOtp({
     required String email,
     required String otp
@@ -147,6 +162,51 @@ class AuthenticationService {
         "otp": otp,
       });
       return Right(ResModel.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, StateLgaResponse>> getCountries() async {
+    try {
+      Dio dio = Dio();
+      dio.interceptors.add(PrettyDioLogger());
+      Response response = await dio.get("https://vapi.verifyme.ng/v1/countries");
+      return Right(StateLgaResponse.fromJson(jsonDecode(jsonEncode(response.data))));
+    } on DioError catch (e) {
+      debugPrint(e.response.toString());
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      debugPrint(e.toString());
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, StateLgaResponse>> getStates({
+    required String countryCode
+  }) async {
+    try {
+      Dio dio = Dio();
+      dio.interceptors.add(PrettyDioLogger());
+      Response response = await dio.get("https://vapi.verifyme.ng/v1/countries/$countryCode/states");
+      return Right(StateLgaResponse.fromJson(jsonDecode(jsonEncode(response.data))));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, StateLgaResponse>> getLGAs({
+    required String stateCode
+  }) async {
+    try {
+      Dio dio = Dio();
+      dio.interceptors.add(PrettyDioLogger());
+      Response response = await dio.get("https://vapi.verifyme.ng/v1/states/$stateCode/lgas");
+      return Right(StateLgaResponse.fromJson(jsonDecode(jsonEncode(response.data))));
     } on DioError catch (e) {
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
@@ -350,6 +410,53 @@ class AuthenticationService {
     }
   }
 
+  Future<Either<ResModel, User>> updateAdvanceProfile({
+    List<String>? traits,
+    List<String>? languagesSpoken,
+    String? hairColor,
+    String? eyeColor,
+    String? bodyType,
+    num? height,
+    num? weight,
+    String? genotype,
+    String? bloodGroup,
+    String? skinTone,
+    String? countryOfOrigin,
+    String? stateOfOrigin,
+    String? localGovArea,
+    String? maritalStatus,
+    num? numChildren,
+  }) async {
+    try {
+      var data = {
+        "personalCharacteristics": traits,
+        "height": height,
+        "weight": weight,
+        "hairColor": hairColor,
+        "eyeColor": eyeColor,
+        "bodyType": bodyType,
+        "genotype": genotype,
+        "bloodGroup": bloodGroup,
+        "skinTone": skinTone,
+        "countryOfOrigin": countryOfOrigin,
+        "stateOfOrigin": stateOfOrigin,
+        "localGovArea": localGovArea,
+        "languagesSpoken": languagesSpoken,
+        "maritalStatus": maritalStatus,
+        "numChildren": numChildren
+      };
+
+      var nonNullBody = removeNullValues(data);
+
+      Response response = await connect().patch("users/advanced", data: nonNullBody);
+      return Right(User.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
   Future<CountryStateData?> getCountriesAndState() async {
     try {
       Dio dio = Dio();
@@ -392,13 +499,29 @@ class AuthenticationService {
     }
   }
 
-  Future<Either<ResModel, SingleUploadResponse>> uploadImage({required String image}) async {
+  Future<Either<ResModel, SingleUploadResponse>> uploadImage({required String image, bool isAudio = false}) async {
     try {
+      print(image);
+
       var formData = FormData();
-      formData.files.addAll([
-        MapEntry("image", await MultipartFile.fromFile(image, contentType: MediaType('image', 'jpeg'))),
-      ]);
-      Response response = await connect(useFormData: true).post("upload/image", data: formData);
+
+      if(isAudio){
+        formData = FormData.fromMap({
+          "audio": await MultipartFile.fromFile(
+            image,
+            contentType: MediaType('audio', 'wav'),
+          ),
+        });
+        formData.files.add(MapEntry("audio", await MultipartFile.fromFile(image, contentType: MediaType('audio', 'wav'))));
+
+      }else{
+        formData.files.addAll([
+          // isAudio? MapEntry("audio", await MultipartFile.fromFile(image, contentType: MediaType('audio', 'wav'))):
+          MapEntry("image", await MultipartFile.fromFile(image, contentType: MediaType('image', 'jpeg'))),
+        ]);
+      }
+
+      Response response = await connect(useFormData: true).post(isAudio? "upload/audio":"upload/image", data: formData);
       return Right(SingleUploadResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
       return Left(resModelFromJson(e.response?.data));

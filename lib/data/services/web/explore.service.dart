@@ -18,19 +18,23 @@ class ExploreService {
       Response response = await connect().get("recommendations?limit=${limit??50}&page=${page??1}");
       return Right(RecommendationResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
+      print(e.response.toString());
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
+      print(e.toString());
       return Left(ResModel(message: e.toString()));
     }
   }
 
   Future<Either<ResModel, ResModel>> sendGesture({String? message, required String recipientId, required String type}) async {
     try {
-      Response response = await connect().post("gestures", data:{
+      var data = type == "heart" || type == "wave"?{
         "recipientId": recipientId,
-        "type": type,
+      }: {
+        "recipientId": recipientId,
         "message": message
-      });
+      };
+      Response response = await connect().post("gestures/$type", data: data);
       return Right(ResModel.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
       return Left(resModelFromJson(e.response?.data));

@@ -13,6 +13,7 @@ import '../../../data/cache/app-images.dart';
 import '../../../data/cache/palette.dart';
 import '../../../data/model/get-chat-response.dart';
 import '../../../data/model/match-response.dart';
+import '../../../locator.dart';
 import '../../../utils/utils.dart';
 import '../../../widget/apptexts.dart';
 import '../../../widget/text_field.dart';
@@ -27,6 +28,7 @@ class ChatScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseView<ChatViewModel>(
       onModelReady: (m)=> m.init(match),
+      onDisposeModel: (m)=> locator<ChatServices>().changeUserInChatToFalse(),
       builder: (_, model, theme, child) => Scaffold(
         appBar: AppBar(
           title: Row(
@@ -60,7 +62,7 @@ class ChatScreen extends StatelessWidget {
                         stream: model.isUserTyping(),
                         builder: (context, snapshot) {
                           return AppText(
-                            model.isMatchTyping?"Typing":"None",
+                            model.isMatchTyping?"Typing": model.onlineStatus,
                             size: 10.sp,
                             color: const Color(0xFF626C7B),
                           );
@@ -78,38 +80,26 @@ class ChatScreen extends StatelessWidget {
           child: Column(
             children: [
               Expanded(
-                child: model.chatResponse.isEmpty && !model.isLoading?
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    10.sp.sbH,
-                    AppText(
-                      "No Chat",
-                      size: 13.sp,
-                      weight: FontWeight.w400,
-                      align: TextAlign.center,
-                    ),
-                  ],
-                ):
+                child:
                 StreamBuilder<List<GetChatResponse>?>(
-                  stream: model.getLocalChats(),
+                  stream: model.chatService.messageStream.stream,
                   builder: (context, snapshot) {
-                    if (!snapshot.hasData || snapshot.data == null) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
+
+                    List<GetChatResponse> chatResponse = snapshot.data??model.chatResponse;
+
+                    model.updateChat(chatResponse);
 
                     // Sort the chatResponse list by timestamp
-                    model.chatResponse.sort((a, b) {
-                      DateTime dateA = DateTime.parse(a.timestamp ?? "");
-                      DateTime dateB = DateTime.parse(b.timestamp ?? "");
+                    chatResponse.sort((a, b) {
+                      DateTime dateA = Utils.utcTimestampToDateTime(a.timestamp??0);
+                      DateTime dateB = Utils.utcTimestampToDateTime(b.timestamp??0);
                       return dateA.compareTo(dateB);
                     });
 
                     // Group the messages by date
                     Map<String, List<GetChatResponse>> groupedMessages = {};
-                    for (var chat in model.chatResponse) {
-                      String dateKey = Utils.formatDate(DateTime.parse(chat.timestamp ?? ""));
+                    for (var chat in chatResponse) {
+                      String dateKey = model.formatDateString(Utils.utcTimestampToDateTime(chat.timestamp??0).toString());
                       if (groupedMessages[dateKey] == null) {
                         groupedMessages[dateKey] = [];
                       }
@@ -145,7 +135,20 @@ class ChatScreen extends StatelessWidget {
                       }
                     });
 
-                    return ListView.builder(
+                    return model.chatResponse.isEmpty && !model.isLoading?
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        10.sp.sbH,
+                        AppText(
+                          "No Chat",
+                          size: 13.sp,
+                          weight: FontWeight.w400,
+                          align: TextAlign.center,
+                        ),
+                      ],
+                    ):  ListView.builder(
                       itemCount: messageWidgets.length,
                       controller: model.controller,
                       itemBuilder: (_, i) {
@@ -183,7 +186,7 @@ class ChatScreen extends StatelessWidget {
                         keyboardType: TextInputType.multiline,
                         contentPadding: 14.sp.padA,
                         radius: 25.sp,
-                        suffixIcon: model.isLoading? null :
+                        suffixIcon: model.isLoading && model.chatResponse.isEmpty? null :
                         InkWell(
                           borderRadius: BorderRadius.circular(100.sp),
                           onTap: model.textController.text.trim().isEmpty? model.selectImage: model.sendChat,
@@ -222,6 +225,7 @@ class ChatScreen extends StatelessWidget {
 
 
   // Function to build chat message widget
+
   Widget buildChatMessage(BuildContext context, GetChatResponse chat, String userID, bool isLastFromUser) {
     return Align(
       alignment: userID == chat.senderId ? Alignment.bottomRight : Alignment.bottomLeft,
@@ -233,44 +237,45 @@ class ChatScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: userID == chat.senderId ? MainAxisAlignment.end : MainAxisAlignment.start,
               children: [
-                userID == chat.senderId
-                    ? Container(
-                  padding: 5.sp.padA,
-                  child: chat.matchId != null && (chat.received == true || chat.received == true)
-                      ? buildPicture(
-                    image: AppImages.doubleTicks,
-                    size: 12.sp,
-                    color: chat.viewed == true ? successColor : const Color(0xFF626C7B),
-                  )
-                      : buildSvgPicture(
-                    image: chat.tempId != null
-                        ? AppImages.loading
-                        : chat.matchId != null && chat.received == false
-                        ? AppImages.tick
-                        : chat.matchId != null && chat.received == true
-                        ? AppImages.doubleTick
-                        : AppImages.doubleTick,
-                    size: 8.sp,
-                    color: const Color(0xFF626C7B),
-                  ),
-                )
-                    : 0.0.sbH,
-                Container(
-                  padding: 13.sp.padA,
-                  margin: 5.sp.padB,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(8.sp),
-                      bottomRight: Radius.circular(8.sp),
-                      topLeft: Radius.circular(userID == chat.senderId ? 8.sp : 0.sp),
-                      topRight: Radius.circular(userID == chat.senderId ? 0.sp : 8.sp),
+                if (userID == chat.senderId)
+                  Container(
+                    padding: 5.sp.padA,
+                    child: chat.matchId != null && (chat.received == true || chat.received == true)
+                        ? buildPicture(
+                      image: AppImages.doubleTicks,
+                      size: 12.sp,
+                      color: chat.viewed == true ? successColor : const Color(0xFF626C7B),
+                    )
+                        : buildSvgPicture(
+                      image: chat.tempId != null
+                          ? AppImages.loading
+                          : chat.matchId != null && chat.received == false
+                          ? AppImages.tick
+                          : chat.matchId != null && chat.received == true
+                          ? AppImages.doubleTick
+                          : AppImages.doubleTick,
+                      size: 8.sp,
+                      color: const Color(0xFF626C7B),
                     ),
-                    color: userID != chat.senderId ? primaryColor : const Color(0xFF626C7B),
                   ),
-                  child: AppText(
-                    chat.content?.message ?? "",
-                    color: Colors.white,
-                    size: 13.sp,
+                Flexible(
+                  child: Container(
+                    padding: 13.sp.padA,
+                    margin: 5.sp.padB,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(8.sp),
+                        bottomRight: Radius.circular(8.sp),
+                        topLeft: Radius.circular(userID == chat.senderId ? 8.sp : 0.sp),
+                        topRight: Radius.circular(userID == chat.senderId ? 0.sp : 8.sp),
+                      ),
+                      color: userID != chat.senderId ? primaryColor : const Color(0xFF626C7B),
+                    ),
+                    child: AppText(
+                      chat.content?.message ?? "",
+                      color: Colors.white,
+                      size: 13.sp,
+                    ),
                   ),
                 ),
               ],
@@ -278,7 +283,7 @@ class ChatScreen extends StatelessWidget {
             if (isLastFromUser) ...[
               5.sp.sbH,
               AppText(
-                Utils.toTime(DateTime.parse(chat.timestamp ?? "")),
+                Utils.toTime(Utils.utcTimestampToDateTime(chat.timestamp??0)),
                 size: 12.sp,
                 color: Theme.of(context).disabledColor,
               ),

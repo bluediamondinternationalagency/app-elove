@@ -21,9 +21,11 @@ import 'screens/auth/sign_up/signup.vm.dart';
 import 'screens/base.vm.dart';
 import 'screens/home/assets/add.assets.vm.dart';
 import 'screens/home/bottom.nav.vm.dart';
+import 'screens/home/chat/chat-home-vm.dart';
 import 'screens/home/explore/explore.vm.dart';
 import 'screens/home/match/match.vm.dart';
 import 'screens/home/notification/notification.vm.dart';
+import 'screens/home/profile/advance-profile/advance.profile.home.vm.dart';
 import 'screens/home/profile/edits/profile.edit.vm.dart';
 import 'screens/home/profile/profile.home.vm.dart';
 import 'screens/home/profile/setting/setting.vm.dart';
@@ -67,4 +69,6 @@ registerViewModel(){
   locator.registerFactory<NotificationViewModel>(() => NotificationViewModel());
   locator.registerFactory<MatchHomeViewModel>(() => MatchHomeViewModel());
   locator.registerFactory<ChatViewModel>(() => ChatViewModel());
+  locator.registerFactory<ChatHomeViewModel>(() => ChatHomeViewModel());
+  locator.registerFactory<AdvanceProfileViewModel>(() => AdvanceProfileViewModel());
 }

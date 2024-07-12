@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:r4m/data/cache/app-images.dart';
 import 'package:r4m/data/cache/palette.dart';
+import 'package:r4m/data/repository/repository.service.dart';
 import 'package:r4m/localization/locales.dart';
 import 'package:r4m/utils/string-extensions.dart';
 import 'package:r4m/utils/widget_extensions.dart';
@@ -14,6 +15,8 @@ import 'package:r4m/widget/apptexts.dart';
 import 'package:r4m/widget/default-profile-pic.dart';
 
 import '../../base.ui.dart';
+import 'advance-profile/advance.profile.home.ui.dart';
+import 'edits/basic.profule.edit.ui.dart';
 import 'profile.home.vm.dart';
 
 class ProfileHomeScreen extends StatelessWidget {
@@ -101,6 +104,7 @@ class ProfileHomeScreen extends StatelessWidget {
                 weight: FontWeight.w700,
               ),
               30.sp.sbH,
+              //ProfileEditScreen
               AppCard(
                 padding: 16.sp.padV,
                 bordered: true,
@@ -111,118 +115,33 @@ class ProfileHomeScreen extends StatelessWidget {
                   children: [
                     Padding(
                       padding: 16.sp.padH,
-                      child: SizedBox(
-                        height: 59.sp,
-                        child: Row(
-                          children: [
-                            Image.asset(
-                              AppImages.basicCard, height: 59.sp, width: 45.45.sp,
-                            ),
-                            16.sp.sbW,
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  AppText(
-                                    LocaleData.basicProfile.convertString(),
-                                    size: 13.sp,
-                                    isBold: true,
-                                  ),
-                                  AppText(
-                                    LocaleData.addBasicInfo.convertString(),
-                                    size: 10.sp,
-                                  ),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Stack(
-                                          alignment: Alignment.center,
-                                          children: [
-                                            LayoutBuilder(
-                                              builder: (_, constraints){
-                                                double width = constraints.maxWidth;
-                                                return SizedBox(
-                                                  height: 14.sp,
-                                                  child: Stack(
-                                                    alignment: Alignment.centerLeft,
-                                                    children: [
-                                                      AppCard(
-                                                        heights: 14.sp,
-                                                        widths: width,
-                                                        color: const Color(0xFFF0EBEB),
-                                                      ),
-                                                      AppCard(
-                                                        heights: 14.sp,
-                                                        widths: width * ((model.userService.user.basicDetails?.completion??0)/100),
-                                                        color: const Color(0xFFB194DD),
-                                                      )
-                                                    ],
-                                                  ),
-                                                );
-                                              },
-                                            ),
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                14.sp.sbW,
-                                                AppText(
-                                                  "${model.userService.user.basicDetails?.completion}%",
-                                                  color: Colors.white,
-                                                  isBold: true,
-                                                  size: 10.sp,
-                                                ),
-                                                Image.asset(
-                                                  AppImages.basics,
-                                                  height: 14.sp,
-                                                  width: 14.sp,
-                                                )
-                                              ],
-                                            )
-                                          ],
-                                        )
-                                      )
-                                    ],
-                                  )
-
-                                ],
+                      child: InkWell(
+                        onTap: model.navigateToBasic,
+                        child: SizedBox(
+                          height: 59.sp,
+                          child: Row(
+                            children: [
+                              Image.asset(
+                                AppImages.basicCard, height: 59.sp, width: 45.45.sp,
                               ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                    10.sp.sbH,
-                    const Divider(),
-                    10.sp.sbH,
-                    Padding(
-                      padding: 16.sp.padH,
-                      child: SizedBox(
-                        height: 59.sp,
-                        child: Row(
-                          children: [
-                            Image.asset(
-                              AppImages.advanced, height: 59.sp, width: 45.45.sp,
-                            ),
-                            16.sp.sbW,
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  AppText(
-                                    LocaleData.advanceProfile.convertString(),
-                                    size: 13.sp,
-                                    isBold: true,
-                                  ),
-                                  AppText(
-                                    LocaleData.standOutFromTheCrowd.convertString(),
-                                    size: 10.sp,
-                                  ),
-                                  Row(
-                                    children: [
-                                      Expanded(
+                              16.sp.sbW,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    AppText(
+                                      LocaleData.basicProfile.convertString(),
+                                      size: 13.sp,
+                                      isBold: true,
+                                    ),
+                                    AppText(
+                                      LocaleData.addBasicInfo.convertString(),
+                                      size: 10.sp,
+                                    ),
+                                    Row(
+                                      children: [
+                                        Expanded(
                                           child: Stack(
                                             alignment: Alignment.center,
                                             children: [
@@ -241,8 +160,8 @@ class ProfileHomeScreen extends StatelessWidget {
                                                         ),
                                                         AppCard(
                                                           heights: 14.sp,
-                                                          widths: width * ((model.userService.user.advancedDetails?.completion??0)/100),
-                                                          color: const Color(0xFFC1C55C),
+                                                          widths: width * ((model.userService.user.basicDetails?.completion??0)/100),
+                                                          color: const Color(0xFFB194DD),
                                                         )
                                                       ],
                                                     ),
@@ -255,13 +174,13 @@ class ProfileHomeScreen extends StatelessWidget {
                                                 children: [
                                                   14.sp.sbW,
                                                   AppText(
-                                                    "${model.userService.user.advancedDetails?.completion}%",
-                                                    // color: Colors.white,
+                                                    "${model.userService.user.basicDetails?.completion??0}%",
+                                                    color: Colors.white,
                                                     isBold: true,
                                                     size: 10.sp,
                                                   ),
                                                   Image.asset(
-                                                    AppImages.advances,
+                                                    AppImages.basics,
                                                     height: 14.sp,
                                                     width: 14.sp,
                                                   )
@@ -269,19 +188,110 @@ class ProfileHomeScreen extends StatelessWidget {
                                               )
                                             ],
                                           )
-                                      )
-                                    ],
-                                  )
+                                        )
+                                      ],
+                                    )
 
-                                ],
-                              ),
-                            )
-                          ],
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
                         ),
                       ),
                     ),
                     10.sp.sbH,
-                    const Divider(),
+                  Divider(height: 1.sp, color: Theme.of(context).dividerColor,),
+                    10.sp.sbH,
+                    Padding(
+                      padding: 16.sp.padH,
+                      child: InkWell(
+                        onTap: model.navigateToAdvance,
+                        child: SizedBox(
+                          height: 59.sp,
+                          child: Row(
+                            children: [
+                              Image.asset(
+                                AppImages.advanced, height: 59.sp, width: 45.45.sp,
+                              ),
+                              16.sp.sbW,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    AppText(
+                                      LocaleData.advanceProfile.convertString(),
+                                      size: 13.sp,
+                                      isBold: true,
+                                    ),
+                                    AppText(
+                                      LocaleData.standOutFromTheCrowd.convertString(),
+                                      size: 10.sp,
+                                    ),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                            child: Stack(
+                                              alignment: Alignment.center,
+                                              children: [
+                                                LayoutBuilder(
+                                                  builder: (_, constraints){
+                                                    double width = constraints.maxWidth;
+                                                    return SizedBox(
+                                                      height: 14.sp,
+                                                      child: Stack(
+                                                        alignment: Alignment.centerLeft,
+                                                        children: [
+                                                          AppCard(
+                                                            heights: 14.sp,
+                                                            widths: width,
+                                                            color: const Color(0xFFF0EBEB),
+                                                          ),
+                                                          AppCard(
+                                                            heights: 14.sp,
+                                                            widths: width * ((model.userService.user.advancedDetails?.completion??0)/100),
+                                                            color: const Color(0xFFC1C55C),
+                                                          )
+                                                        ],
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                                  children: [
+                                                    14.sp.sbW,
+                                                    AppText(
+                                                      "${model.userService.user.advancedDetails?.completion??0}%",
+                                                      // color: Colors.white,
+                                                      isBold: true,
+                                                      size: 10.sp,
+                                                    ),
+                                                    Image.asset(
+                                                      AppImages.advances,
+                                                      height: 14.sp,
+                                                      width: 14.sp,
+                                                    )
+                                                  ],
+                                                )
+                                              ],
+                                            )
+                                        )
+                                      ],
+                                    )
+
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    10.sp.sbH,
+                    Divider(height: 1.sp, color: Theme.of(context).dividerColor,),
                     10.sp.sbH,
                     Padding(
                       padding: 16.sp.padH,
@@ -399,7 +409,7 @@ class ProfileHomeScreen extends StatelessWidget {
                       ),
                     ),
                     10.sp.sbH,
-                    const Divider(),
+                    Divider(height: 1.sp, color: Theme.of(context).dividerColor,),
                     10.sp.sbH,
                     Padding(
                       padding: 16.sp.padH,

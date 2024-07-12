@@ -16,7 +16,7 @@ class MatchHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseView<MatchHomeViewModel>(
-      onModelReady: (m)=> m.initialize(0),
+      onModelReady: (m)=> m.initialize(m.appCache.matchInitialIndex??0),
       builder: (_, model, theme, child)=> Scaffold(
         body: SafeArea(
           top: true,

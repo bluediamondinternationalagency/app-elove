@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'recommendation-response.dart';
+import 'user.model.dart';
 
 List<SentMatchResponse> getSentMatchDataListFromJson(String str) =>
     List<SentMatchResponse>.from(

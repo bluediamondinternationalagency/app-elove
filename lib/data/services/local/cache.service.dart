@@ -11,6 +11,7 @@ class AppCache {
   String chatID = "";
   int quantityOfItems = 0;
   int initialIndex = 0;
+  int matchInitialIndex = 0;
   bool isEdit = false;
 
 

@@ -9,7 +9,7 @@ import 'package:r4m/widget/apptexts.dart';
 import '../utils/widget_extensions.dart';
 
 
-Widget toast(String message, {bool? success, String? title}) {
+Widget toast(String message, {bool? success, String? title, String? svgPicture}) {
   return Align(
       alignment: Alignment.topCenter,
       child: SafeArea(
@@ -28,7 +28,7 @@ Widget toast(String message, {bool? success, String? title}) {
               ),
               child: Row(
                 children: [
-                  SvgPicture.asset(success? AppImages.successIcon: AppImages.errorIcon,
+                  SvgPicture.asset(svgPicture?? (success? AppImages.successIcon: AppImages.errorIcon),
                     height: 35.sp,
                     width: 35.sp,
                   ),
@@ -69,11 +69,11 @@ Widget toast(String message, {bool? success, String? title}) {
 
 // styled! ?:
 
-showCustomToast(String message, {bool success = false, num? time, String? title}) {
+showCustomToast(String message, {bool success = false, num? time, String? title, String? svgPicture}) {
 
   // toast message
   showToastWidget(
-    toast(message, success: success, title: title),
+    toast(message, success: success, title: title, svgPicture: svgPicture),
     duration: const Duration(seconds: 4),
     onDismiss: () {},
   );

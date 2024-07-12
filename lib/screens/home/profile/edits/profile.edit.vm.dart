@@ -1,8 +1,12 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_sound/flutter_sound.dart';
+import 'package:flutter_sound/public/flutter_sound_recorder.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -11,6 +15,7 @@ import 'package:location/location.dart';
 import 'package:r4m/data/services/local/location.service.dart';
 import 'package:r4m/locator.dart';
 import 'package:r4m/utils/dartz.x.dart';
+import 'package:r4m/utils/utils.dart';
 
 import '../../../../data/cache/palette.dart';
 import '../../../../data/model/country-state-response.dart';
@@ -40,6 +45,7 @@ class ProfileEditViewModel extends BaseViewModel {
   List<File> images = [];
   List<String> profileImages = [];
   DateTime? dob;
+  DateTime dateOfBirth = DateTime.now();
 
   imageInit()async{
     profileImages = userService.user.basicDetails?.uploads??[];
@@ -52,19 +58,17 @@ class ProfileEditViewModel extends BaseViewModel {
     notifyListeners();
   }
 
-  selectImage({ImageSource source = ImageSource.gallery, bool? profilePicture}) async {
+  selectImage({ImageSource source = ImageSource.gallery, bool? profilePicture, bool fromEdit = false}) async {
     final ImagePicker picker = ImagePicker();
     final image = await picker.pickImage(source: source);
-    if (image == null) {
-
-    } else {
+    if (image != null) {
       var files = File(image.path.toString(),);
-      pickCroppedImage(files, profilePicture: profilePicture);
+      await pickCroppedImage(files, profilePicture: profilePicture, fromEdit: fromEdit);
     }
     notifyListeners();
   }
 
-  pickCroppedImage(File imageFile, {bool? profilePicture}) async {
+  pickCroppedImage(File imageFile, {bool? profilePicture, bool fromEdit = false}) async {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: imageFile.path,
       aspectRatio: CropAspectRatio(ratioX: 1080, ratioY:profilePicture==true? 1080: 1920),
@@ -90,6 +94,9 @@ class ProfileEditViewModel extends BaseViewModel {
       String croppedFilePath = croppedFile.path;
       if(profilePicture == true){
         selectedProfilePicture = croppedFilePath;
+        if(fromEdit){
+          uploadPicture();
+        }
       }else{
         images.add(File(croppedFilePath));
         imagePaths.add(croppedFilePath);
@@ -179,7 +186,7 @@ class ProfileEditViewModel extends BaseViewModel {
     }
   }
 
-  updateUserObject({
+  Future<bool> updateUserObject({
     String? name,
     String? dob,
     String? profession,
@@ -220,13 +227,16 @@ class ProfileEditViewModel extends BaseViewModel {
         stopLoader();
         notifyListeners();
         goNext();
+        return true;
       }
       stopLoader();
       notifyListeners();
+      return false;
     }catch(err){
       debugPrint(err.toString());
       stopLoader();
       notifyListeners();
+      return false;
     }
   }
 
@@ -253,23 +263,46 @@ class ProfileEditViewModel extends BaseViewModel {
     }
   }
 
-  showImageChoices({bool? profilePicture}) async {
+  showImageChoices({bool? profilePicture, bool fromEdit = false}) async {
     BuildContext context = navigationService.navigatorKey.currentState!.context;
     double height = ((244/844) * MediaQuery.of(context).size.height) - 60.sp;
 
     var res = await appBottomSheet(contexts: context, ratio: 244/844, child: ImagePickerChoiceScreen(height: height));
     if(res == 0){
-      selectImage(profilePicture: profilePicture);
+      selectImage(profilePicture: profilePicture, fromEdit: fromEdit);
     }else if(res == 1){
-      selectImage(source: ImageSource.camera, profilePicture: profilePicture);
-    }else{
-
+      selectImage(source: ImageSource.camera, profilePicture: profilePicture, fromEdit: fromEdit);
     }
+  }
+
+  uploadPicture()async{
+    startLoader();
+    try{
+      var res = await repository.uploadImage(image: selectedProfilePicture??"");
+      if(res.isRight()){
+        await updateUserObject(
+            goNext: (){},
+            profileImage: res.asRight().publicUrl??""
+        );
+      }
+      stopLoader();
+      notifyListeners();
+    }catch(err){
+      debugPrint(err.toString());
+      stopLoader();
+      notifyListeners();
+    }
+  }
+
+  onChange(String val)async{
+    formKey.currentState!.validate();
+    notifyListeners();
   }
 
   String? lookingFor;
   String? takeOnReligion;
   String? religion;
+  Map<String, String>? selectedeligion;
 
   submitLookingFor(){
     updateUserObject(goNext: navigateToTakeOnReligion, prospect: lookingFor??"");
@@ -380,9 +413,161 @@ class ProfileEditViewModel extends BaseViewModel {
     notifyListeners();
   }
 
-  selectReligion(Map<String, String> val)async{
-    religion = val["value"];
+  selectReligion(Map<String, String>? val)async{
+    religion = val?["value"];
+    selectedeligion = val?? <String, String>{};
     notifyListeners();
+  }
+
+  var fullNameController = TextEditingController();
+  var dateOfBirthController = TextEditingController();
+  var jobController = TextEditingController();
+
+
+  Future<void> _initRecorder() async {
+    startLoader();
+    _recorder = FlutterSoundRecorder();
+    await _recorder!.openRecorder();
+    _isRecorderInitialized = true;
+    stopLoader();
+    notifyListeners();
+  }
+
+  Future<void> startRecording() async {
+    try{
+      Directory tempDir = await getApplicationDocumentsDirectory();
+      path = '${tempDir.path}/audio.wav';
+
+      await _recorder!.startRecorder(
+        toFile: path,
+        codec: Codec.pcm16WAV,
+      );
+
+      remainingSeconds = recordDuration;
+      _startTimer();
+      notifyListeners();
+    }catch(err){
+      print(err);
+    }
+
+  }
+
+  Future<void> stopRecording() async {
+    if (_recorder!.isRecording) {
+      await _recorder!.stopRecorder();
+    }
+  }
+
+
+  void _startTimer() {
+    timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (remainingSeconds > 0) {
+        remainingSeconds--;
+        notifyListeners();
+      } else {
+        timer.cancel();
+        _recorder?.stopRecorder();
+        notifyListeners();
+      }
+    });
+  }
+
+  updateProfileEdit()async{
+    FocusManager.instance.primaryFocus?.unfocus();
+    startLoader();
+    try{
+      // if(path != null){
+      //   var res = await repository.uploadImage(image: path??"", isAudio: true);
+      //   if(res.isRight()){
+      //     bool done = await updateUserObject(
+      //       goNext: editProfileInit,
+      //       profileAudio: res.asRight().publicUrl??"",
+      //       name: fullNameController.text.trim(),
+      //       profession: jobController.text.trim(),
+      //       religion: religion,
+      //       dob: dob == null? null : '${dob??DateTime.now()}'
+      //     );
+      //   }
+      //   stopLoader();
+      //   notifyListeners();
+      // }else{
+      //   await updateUserObject(
+      //       goNext: editProfileInit,
+      //       name: fullNameController.text.trim(),
+      //       profession: jobController.text.trim(),
+      //       religion: religion,
+      //       dob: dob == null? null : '${dob??DateTime.now()}'
+      //   );
+      // }
+      bool res = await updateUserObject(
+          goNext: (){},
+          name: fullNameController.text.trim(),
+          profession: jobController.text.trim(),
+          religion: religion,
+          dob: dob == null? null : '${dob??DateTime.now()}'
+      );
+      if(res){
+        await getUser();
+        editProfileInit();
+      }
+      stopLoader();
+      notifyListeners();
+    }catch(err){
+      debugPrint(err.toString());
+      stopLoader();
+      notifyListeners();
+    }
+  }
+
+  uploadAudio()async{
+    startLoader();
+    try{
+      var res = await repository.uploadImage(image: path??"", isAudio: true);
+      if(res.isRight()){
+        await updateUserObject(
+            goNext: (){},
+            profileImage: res.asRight().publicUrl??""
+        );
+      }
+      stopLoader();
+      notifyListeners();
+    }catch(err){
+      debugPrint(err.toString());
+      stopLoader();
+      notifyListeners();
+    }
+  }
+
+
+  FlutterSoundRecorder? _recorder;
+  bool _isRecorderInitialized = false;
+  num recordDuration = 60; // 1 minute in milliseconds
+  num remainingSeconds = 60;
+  String? path ;
+  Timer? timer;
+
+
+  editProfileInit()async{
+    fullNameController = TextEditingController(text: userService.user.name);
+    jobController = TextEditingController(text: userService.user.basicDetails?.profession);
+    dateOfBirthController = TextEditingController(text: Utils.toDate(DateTime.parse(userService.user.basicDetails?.dob??dateOfBirth.toString())));
+    dob = userService.user.basicDetails?.dob == null ? null: DateTime.parse(userService.user.basicDetails?.dob??DateTime.now().toString());
+    dateOfBirth = userService.user.basicDetails?.dob == null ? DateTime.now(): DateTime.parse(userService.user.basicDetails?.dob??DateTime.now().toString());
+    profileImages = userService.user.basicDetails?.uploads??[];
+    if(userService.user.basicDetails?.prospect != null){
+      selectLookingFor(lookingForOptions.firstWhere((element) => element['value']== userService.user.basicDetails?.prospect));
+    }
+    if(userService.user.basicDetails?.takeOnReligion != null){
+      selectTakeOnReligion(takeOnReligionOptions.firstWhere((element) => element['value']== userService.user.basicDetails?.takeOnReligion));
+    }
+    if(userService.user.basicDetails?.religion != null){
+      selectReligion(religionOptions.firstWhere((element) => element['value']== userService.user.basicDetails?.religion));
+    }
+    if(userService.user.basicDetails?.profession != null){
+      workTypeController = TextEditingController(text: userService.user.basicDetails?.profession);
+    }
+    locationInit();
+    await _initRecorder();
   }
 
   List<Map<String, String>> lookingForOptions =[
@@ -451,7 +636,7 @@ class ProfileEditViewModel extends BaseViewModel {
   locationInit()async{
     await getLocalLocation();
     if(countries.isEmpty){
-      await getLocation();
+      getLocation();
     }
   }
 
@@ -601,6 +786,66 @@ class ProfileEditViewModel extends BaseViewModel {
   goToProfile(){
     navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
     navigationService.navigateToWidget(const ProfileHomeScreen());
+  }
+
+
+  Future<DateTime?> pickDateTime(
+      DateTime initialDate, {
+        required bool pickDate,
+        required BuildContext context,
+        DateTime? firstDate,
+      }) async {
+    if (pickDate) {
+      final date = await showDatePicker(
+          context: context,
+          initialDate: DateTime.now(),
+          firstDate: DateTime(1900),
+          lastDate: DateTime.now(),
+          builder: (_, child){
+            return Theme(
+              data: ThemeData(
+                primaryColor: Colors.white,
+                colorScheme: ColorScheme.dark(
+                  primary: primaryColor,
+                  onPrimary: Colors.white, // Example color
+                  surface: Colors.white, // Example color
+                  onSurface: Colors.black, // Example color
+                ),
+              ),
+              child: child!,
+            );
+          }
+      );
+      if (date == null) return null;
+
+      final time =
+      Duration(hours: initialDate.hour, minutes: initialDate.minute);
+
+      return date.add(time);
+    } else {
+      final timeOfDay = await showTimePicker(
+          context: context, initialTime: TimeOfDay.fromDateTime(initialDate));
+      if (timeOfDay == null) return null;
+      final date =
+      DateTime(initialDate.year, initialDate.month, initialDate.day);
+      final time = Duration(hours: timeOfDay.hour, minutes: timeOfDay.minute);
+      return date.add(time);
+    }
+  }
+
+  Future pickToDateTime({required bool picDate, required BuildContext context}) async {
+    final date = await pickDateTime(
+      dateOfBirth.subtract(const Duration(days: (18 * 365))),
+      pickDate: picDate, context: context,
+      // firstDate: dateOfBirth.subtract(const Duration(days: (18 * 365)))
+    );
+    if (date == null) return null;
+    dob = date;
+    dateOfBirth = date;
+    dateOfBirthController = TextEditingController(text: Utils.toDate(dateOfBirth));
+    FocusManager.instance.primaryFocus?.unfocus();
+    formKey.currentState!.validate();
+    notifyListeners();
   }
 
 }

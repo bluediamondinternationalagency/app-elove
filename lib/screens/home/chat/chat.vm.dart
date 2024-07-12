@@ -4,8 +4,9 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
+import 'package:r4m/locator.dart';
 import 'package:r4m/utils/dartz.x.dart';
 
 import '../../../data/model/get-chat-response.dart';
@@ -40,22 +41,25 @@ class ChatViewModel extends BaseViewModel{
 
   void sendTypingStatus(bool isTyping) {
     Match? showOther = userService.user.id == match.initiatorId? match.match: match.initiator;
-    ChatServices.iAmTyping(recipientId: showOther?.id??"", isTyping: isTyping);
+    chatService.iAmTyping(recipientId: showOther?.id??"", isTyping: isTyping);
   }
 
 
   MatchResponse match = MatchResponse();
-  // List<Chats> chats = [];
 
   Match? showOther = Match();
 
   init(MatchResponse matches)async{
+    chatService.changeUserInChatToTrue();
     match = matches;
     showOther = userService.user.id == match.initiatorId? match.match: match.initiator;
-    ChatServices.checkPendingMessages(match.id??"");
-    getChatLocal();
+    getOnlineChats(matches.id??"");
+    getChatLocal(matches.id??"");
+    chatService.getUndeliveredMessages(matches.id??"");
+    getOnlineStatus();
+    getOfflineStatus();
+    checkUserOnline();
     notifyListeners();
-    getOnlineChats();
   }
 
   bool isItLoading = false;
@@ -77,6 +81,13 @@ class ChatViewModel extends BaseViewModel{
     notifyListeners();
   }
 
+  checkUserOnline(){
+    Map<String, dynamic> data = {
+      "userId": showOther?.id??""
+    };
+    chatService.socket!.emit('checkUserOnline', data);
+  }
+
 
   final ScrollController controller = ScrollController();
 
@@ -84,57 +95,62 @@ class ChatViewModel extends BaseViewModel{
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.animateTo(
         controller.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 1),
+        duration: const Duration(milliseconds: 3),
         curve: Curves.easeOut,
       );
     });
     notifyListeners();
   }
 
+  String formatDateString(String dateString) {
+    DateTime date = DateTime.parse(dateString);
+    DateTime now = DateTime.now();
+
+    DateTime today = DateTime(now.year, now.month, now.day);
+    DateTime yesterday = today.subtract(Duration(days: 1));
+    DateTime oneWeekAgo = today.subtract(Duration(days: 7));
+
+    final difference = now.difference(date).inDays;
+
+    if (difference == 0) {
+      return 'Today';
+    } else if (difference == 1) {
+      return 'Yesterday';
+    } else if (date.isAfter(oneWeekAgo) && date.isBefore(today)) {
+      // If the date is within the past week but not today or yesterday
+      return DateFormat('EEEE').format(date);
+    } else {
+      // If the date is older than a week
+      return DateFormat('d MMM, yyyy').format(date);
+    }
+  }
+
   List<GetChatResponse> chatResponse = [];
 
-  getChatLocal()async{
-    var res = await repository.getLocalChatsForMatch(matchID: match.id??"");
-    if(res != null){
-      chatResponse = res;
-      List<GetChatResponse> otherList = chatResponse.where((element) => element.senderId != userService.user.id).toList();
-      List<GetChatResponse> unViewedChat = otherList.where((element) => element.viewed != true).toList();
-      List<String> unread = unViewedChat.map((e) => e.sId??"").toList();
-      ChatServices.markMessagesViewed(messageIds: unread);
+  updateChat (List<GetChatResponse> res)async{
+    chatResponse = res;
+    List<GetChatResponse> otherList = chatResponse.where((element) => element.senderId != userService.user.id).toList();
+    List<GetChatResponse> unViewedChat = otherList.where((element) => element.viewed != true).toList();
+    List<String> unread = unViewedChat.map((e) => e.sId??"").toList();
+    chatService.markMessagesViewed(messageIds: unread);
+  }
+
+  getChatLocal(String matchID)async{
+    bool res = await chatService.getChatLocal(matchID);
+    if(res){
       await _scrollDown();
     }
     notifyListeners();
   }
 
-  Stream<List<GetChatResponse>> getLocalChats()async*{
-    var res = await repository.getLocalChatsForMatch(matchID: match.id??"");
-    if(res != null){
-      chatResponse = res;
-      List<GetChatResponse> otherList = chatResponse.where((element) => element.senderId != userService.user.id).toList();
-      List<GetChatResponse> unViewedChat = otherList.where((element) => element.viewed != true).toList();
-      List<String> unread = unViewedChat.map((e) => e.sId??"").toList();
-      ChatServices.markMessagesViewed(messageIds: unread);
+  getOnlineChats(String matchID)async{
+    startLoader();
+    bool res = await chatService.getOnlineChats(matchID);
+    stopLoader();
+    if(res){
+      await _scrollDown();
     }
     notifyListeners();
-    yield chatResponse;
-    await Future.delayed(const Duration(seconds: 3));
-  }
-
-  getOnlineChats()async{
-    startLoader();
-    try{
-      var res = await repository.getChat(matchId: match.id??"");
-      if(res.isRight()){
-        chatResponse = res.asRight();
-        _scrollDown();
-      }
-      stopLoader();
-      notifyListeners();
-    }catch(err){
-      debugPrint(err.toString());
-      stopLoader();
-      notifyListeners();
-    }
   }
 
 
@@ -186,10 +202,7 @@ class ChatViewModel extends BaseViewModel{
       return;
     }
 
-
-    Match? showOther = userService.user.id == match.initiatorId? match.match: match.initiator;
-
-    await ChatServices.sendMessageChange(
+    await chatService.sendMessageChange(
       message: textController.text.trim(),
       recipientId: showOther?.id??"",
       tempId: generateRandomChatId(),
@@ -221,7 +234,7 @@ class ChatViewModel extends BaseViewModel{
         }
       };
 
-      ChatServices.socket!.emit('sendMessage', datas);
+      chatService.socket!.emit('sendMessage', datas);
 
       _scrollDown();
 
@@ -230,10 +243,30 @@ class ChatViewModel extends BaseViewModel{
     }
   }
 
+  String onlineStatus = "";
+  
+  getOnlineStatus()async{
+    chatService.socket!.on(
+      "userOnline", (data) {
+        showOther?.id == data.toString()? onlineStatus = "Online":"";
+        notifyListeners();
+      }
+    );
+  }
+
+  getOfflineStatus()async{
+    chatService.socket!.on(
+      "userOffline", (data) {
+        showOther?.id == data.toString()? onlineStatus = "Offline":"";
+        notifyListeners();
+      }
+    );
+  }
+
   bool isMatchTyping = false;
 
   Stream<bool> isUserTyping ()async*{
-    ChatServices.socket!.on('typing', (data)async{
+    chatService.socket!.on('typing', (data)async{
       isMatchTyping = data["typing"];
       notifyListeners();
     });

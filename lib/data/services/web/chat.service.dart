@@ -3,8 +3,12 @@ import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:r4m/data/cache/database-keys.dart';
+import 'package:r4m/data/services/local/notification.service.dart';
 import 'package:r4m/data/services/local/user.service.dart';
+import 'package:r4m/utils/dartz.x.dart';
+import 'package:r4m/utils/utils.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:get_storage/get_storage.dart';
 
@@ -17,13 +21,179 @@ import 'base.api.service.dart';
 
 Repository _repository = locator<Repository>();
 
-class ChatServices {
+class ChatServices extends ChangeNotifier {
 
-  static var messageStream = StreamController<List<GetChatResponse>>.broadcast();
+  String matchId= "";
 
-  static IO.Socket? socket;
+  bool inUserInChat = false;
 
-  static initSocket() {
+  changeUserInChatToTrue(){
+    inUserInChat = true;
+    notifyListeners();
+  }
+
+  changeUserInChatToFalse(){
+    inUserInChat = false;
+    notifyListeners();
+  }
+
+  var messageStream = StreamController<List<GetChatResponse>>.broadcast();
+
+  addToSocket(List<GetChatResponse> chat)async{
+    messageStream.sink.add(chat);
+    notifyListeners();
+  }
+
+  Future<bool> getChatLocal(String matchID)async{
+    matchId = matchID;
+    var res = await _repository.getLocalChatsForMatch(matchID: matchID);
+    if(res != null){
+      List<GetChatResponse> chatResponse = res;
+      addToSocket(chatResponse);
+      List<GetChatResponse> otherList = chatResponse.where((element) => element.senderId != userService.user.id).toList();
+      List<GetChatResponse> unViewedChat = otherList.where((element) => element.viewed != true).toList();
+      List<String> unread = unViewedChat.map((e) => e.sId??"").toList();
+      locator<ChatServices>().markMessagesViewed(messageIds: unread);
+      notifyListeners();
+
+      List<ChatResponse> allChats = await _repository.getAllLocalChats()??[];
+
+      if(allChats.any((element) => element.matchId == matchID)){
+        int index = allChats.indexOf(allChats.firstWhere((element) => element.matchId == matchID));
+        allChats[index] = ChatResponse(
+            matchId: matchID,
+            chats: chatResponse
+        );
+      }else{
+        allChats.add(ChatResponse(
+            matchId: matchID,
+            chats: chatResponse
+        ));
+      }
+
+      await _repository.storeAllChats(response: allChats);
+
+      return true;
+    }else{
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<void> getUndeliveredMessages(String matchID) async {
+    List<GetChatResponse> chat = [];
+
+    var res = await _repository.getLocalChatsForMatch(matchID: matchID);
+    if (res != null) {
+      chat = res;
+    }
+
+    if (chat.isEmpty) return;
+
+    List<GetChatResponse> unsent = chat.where((element) => element.tempId != null && element.sId == null).toList();
+    Map<String, int> tempIdMap = {};
+
+    for (var chit in unsent) {
+      if (chit.tempId != null) {
+        if (!tempIdMap.containsKey(chit.tempId)) {
+          tempIdMap[chit.tempId!] = chat.indexOf(chit);
+        } else {
+          int existingIndex = tempIdMap[chit.tempId!]!;
+          chat.removeAt(chat.indexOf(chit));  // Remove duplicate entries
+          unsent.remove(chit);  // Also remove from unsent list
+        }
+      }
+    }
+
+    for (var chit in unsent) {
+      int index = chat.indexOf(chit);
+
+      if (chit.content?.message != null && chit.recipientId != null && chit.tempId != null && chit.matchId != null) {
+        try {
+          await locator<ChatServices>().sendMessageChange(
+            message: chit.content!.message!,
+            recipientId: chit.recipientId!,
+            tempId: chit.tempId!,
+            matchID: chit.matchId!,
+            index: index,
+          );
+        } catch (e) {
+          print('Failed to send message: $e');
+        }
+      } else {
+        print('Missing required fields for message with tempId: ${chit.tempId}');
+      }
+    }
+  }
+
+
+  Future<bool> getOnlineChats(String matchID)async{
+    matchId = matchID;
+    try{
+      var res = await _repository.getChat(matchId: matchID);
+      if(res.isRight()){
+
+        List<GetChatResponse> finalList  = [];
+
+        List<GetChatResponse> chatResponse = res.asRight();
+
+        List<GetChatResponse> response = await _repository.getLocalChatsForMatch(matchID: matchID)??[];
+
+        // Create a set of existing IDs to check for existence efficiently
+        Set<String?> responseIds = response.map((item) => item.sId).toSet();
+
+        // Add items from the response list to the finalList
+        finalList.addAll(response);
+
+        // Iterate through chatResponse and add items that are not in the response list
+        for (var chatItem in chatResponse) {
+          if (!responseIds.contains(chatItem.sId)) {
+            finalList.add(chatItem);
+          }
+        }
+
+        // Sort the finalList by the timestamp
+        finalList.sort((a, b) => a.timestamp?.compareTo(b.timestamp ?? 0) ?? 0);
+
+
+        addToSocket(finalList);
+
+        List<ChatResponse> allChats = await _repository.getAllLocalChats()??[];
+
+        if(allChats.any((element) => element.matchId == matchID)){
+          int index = allChats.indexOf(allChats.firstWhere((element) => element.matchId == matchID));
+          allChats[index] = ChatResponse(
+            matchId: matchID,
+            chats: finalList
+          );
+        }else{
+          allChats.add(ChatResponse(
+            matchId: matchID,
+            chats: finalList
+          ));
+        }
+
+        await _repository.storeAllChats(response: allChats);
+
+        await storageService.storeItem(
+            key: "${DbTable.CHAT_RESPONSE_USER}$matchID",
+            value: getChatResponseDataListToJson(finalList)
+        );
+
+        notifyListeners();
+        return true;
+      }
+      return false;
+    }catch(err){
+      debugPrint(err.toString());
+      notifyListeners();
+      return false;
+    }
+  }
+
+  IO.Socket? socket;
+
+  initSocket() {
     final box = GetStorage();
     String? value = box.read(DbTable.TOKEN_TABLE_NAME); // Replace with your actual token table name
 
@@ -56,6 +226,9 @@ class ChatServices {
 
     socket!.onConnect((_) async {
       print("CONNECTION SUCCESSFUL");
+      if(matchId.isNotEmpty){
+        getUndeliveredMessages(matchId);
+      }
       // await getAllMessagesSocket();
     });
 
@@ -73,6 +246,7 @@ class ChatServices {
             sId: _sentMessageResponse.messageId,
             senderId: userService.user.id,
             viewed: old.viewed,
+            tempId: null,
             type: old.type,
             matchId: old.matchId,
             timestamp: old.timestamp,
@@ -84,10 +258,29 @@ class ChatServices {
 
           messageStream.sink.add(chats);
 
+          List<ChatResponse> allChats = await _repository.getAllLocalChats()??[];
+
+          if(allChats.any((element) => element.matchId == old.matchId)){
+            int index = allChats.indexOf(allChats.firstWhere((element) => element.matchId == old.matchId));
+            allChats[index] = ChatResponse(
+                matchId: old.matchId,
+                chats: chats
+            );
+          }else{
+            allChats.add(ChatResponse(
+                matchId: old.matchId,
+                chats: chats
+            ));
+          }
+
+          await _repository.storeAllChats(response: allChats);
+
           await storageService.storeItem(
               key: "${DbTable.CHAT_RESPONSE_USER}${_sentMessageResponse.matchId}",
               value: getChatResponseDataListToJson(chats)
           );
+
+          notifyListeners();
 
         }
       }
@@ -101,7 +294,28 @@ class ChatServices {
         chats.add(chat);
         messageStream.sink.add(chats);
         await _repository.storeChats(response: chats, matchID: chat.matchId??"");
+
+        List<ChatResponse> allChats = await _repository.getAllLocalChats()??[];
+
+        if(allChats.any((element) => element.matchId == chat.matchId)){
+          int index = allChats.indexOf(allChats.firstWhere((element) => element.matchId == chat.matchId));
+          allChats[index] = ChatResponse(
+              matchId: chat.matchId,
+              chats: chats
+          );
+        }else{
+          allChats.add(ChatResponse(
+              matchId: chat.matchId,
+              chats: chats
+          ));
+        }
+
+        await _repository.storeAllChats(response: allChats);
+
         print('messageReceived: $data');
+        if(!inUserInChat){
+          NotificationService.showBigTextNotification(title: "New Message", body: chat.content?.message??"");
+        }
       }
     });
 
@@ -135,6 +349,25 @@ class ChatServices {
             value: getChatResponseDataListToJson(chats)
         );
 
+        List<ChatResponse> allChats = await _repository.getAllLocalChats()??[];
+
+        if(allChats.any((element) => element.matchId == old.matchId)){
+          int index = allChats.indexOf(allChats.firstWhere((element) => element.matchId == old.matchId));
+          allChats[index] = ChatResponse(
+              matchId: old.matchId,
+              chats: chats
+          );
+        }else{
+          allChats.add(ChatResponse(
+              matchId: old.matchId,
+              chats: chats
+          ));
+        }
+
+        await _repository.storeAllChats(response: allChats);
+
+        notifyListeners();
+
       }
     });
 
@@ -162,10 +395,29 @@ class ChatServices {
 
         messageStream.sink.add(chats);
 
+        List<ChatResponse> allChats = await _repository.getAllLocalChats()??[];
+
+        if(allChats.any((element) => element.matchId == old.matchId)){
+          int index = allChats.indexOf(allChats.firstWhere((element) => element.matchId == old.matchId));
+          allChats[index] = ChatResponse(
+              matchId: old.matchId,
+              chats: chats
+          );
+        }else{
+          allChats.add(ChatResponse(
+              matchId: old.matchId,
+              chats: chats
+          ));
+        }
+
+        await _repository.storeAllChats(response: allChats);
+
         await storageService.storeItem(
             key: "${DbTable.CHAT_RESPONSE_USER}${_sentMessageResponse.matchId}",
             value: getChatResponseDataListToJson(chats)
         );
+
+        notifyListeners();
       }
     });
 
@@ -178,39 +430,23 @@ class ChatServices {
     });
   }
 
-  static closeSocket() {
+  closeSocket() {
     socket?.close();
   }
 
-  static checkPendingMessages (String matchID) async {
-    List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: matchID)??[];
-    for(var chat in chats){
-      if(chat.tempId != null && chat.sId == null){
-        GetChatResponse oldMessage = chat;
-
-        int index = chats.indexOf(chat);
-
-        chats.removeAt(index);
-
-        _repository.getLocalChatsForMatch(matchID: matchID);
-
-        sendMessageChange(
-          message: chat.content?.message??"",
-          matchID: matchID,
-          recipientId: chat.recipientId??"",
-          tempId: chat.tempId??"",
-          index: index
-        );
-      }
-    }
-  }
-
-  static sendMessageChange({required String message, required String matchID, required String recipientId, required String tempId, String? type, String? url, int? index }) async {
-
+  Future<void> sendMessageChange({
+    required String message,
+    required String matchID,
+    required String recipientId,
+    required String tempId,
+    String? type,
+    String? url,
+    int? index
+  }) async {
     Map<String, dynamic> datas = {
       "tempId": tempId,
       "recipientId": recipientId,
-      "type": type??"text",
+      "type": type ?? "text",
       "content": {
         "message": message
       }
@@ -219,40 +455,63 @@ class ChatServices {
     socket!.emit('sendMessage', datas);
 
     GetChatResponse res = GetChatResponse(
-      content: Content(message: message),
-      recipientId: recipientId,
-      tempId: tempId,
-      senderId: userService.user.id,
-      viewed: false,
-      type: type??"text",
-      matchId: matchID,
-      timestamp: DateTime.now().toString(),
-      received: false
+        content: Content(message: message),
+        recipientId: recipientId,
+        tempId: tempId,
+        senderId: userService.user.id,
+        viewed: false,
+        type: type ?? "text",
+        matchId: matchID,
+        timestamp: Utils.dateTimeToUtcTimestamp(DateTime.now()),
+        received: false
     );
 
-    List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: matchID)??[];
+    List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: matchID) ?? [];
 
-    if(index !=null){
-      chats.insert(index, res);
+    if (index != null) {
+      chats[index] = res;  // Replace the item at the given index
       await storageService.storeItem(
           key: "${DbTable.CHAT_RESPONSE_USER}$matchID",
           value: getChatResponseDataListToJson(chats)
       );
-    }else{
-      _repository.storeChats(response: [res], matchID: matchID);
+    } else {
+      await _repository.storeChats(response: [res], matchID: matchID);
     }
 
+    List<GetChatResponse> updatedChat = await _repository.getLocalChatsForMatch(matchID: matchID) ?? [];
+    messageStream.sink.add(updatedChat);
 
+    List<ChatResponse> allChats = await _repository.getAllLocalChats()??[];
+
+    if(allChats.any((element) => element.matchId == matchID)){
+      int index = allChats.indexOf(allChats.firstWhere((element) => element.matchId == matchID));
+      allChats[index] = ChatResponse(
+          matchId: matchID,
+          chats: chats
+      );
+    }else{
+      allChats.add(ChatResponse(
+          matchId: matchID,
+          chats: chats
+      ));
+    }
+
+    await _repository.storeAllChats(response: allChats);
+
+    FocusManager.instance.primaryFocus?.unfocus();
+
+    notifyListeners();
   }
 
 
-  static markMessagesViewed({required List<String> messageIds}) async {
+
+  markMessagesViewed({required List<String> messageIds}) async {
     if(messageIds.isNotEmpty){
       socket!.emit('markMessagesViewed', messageIds);
     }
   }
 
-  static iAmTyping({required String recipientId, required bool isTyping}) async {
+  iAmTyping({required String recipientId, required bool isTyping}) async {
     Map<String, dynamic> datas = {
       "typing": isTyping,
       "recipientId": recipientId

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
+import 'package:flutter/material.dart';
 import 'package:r4m/data/services/local/navigation.service.dart';
 import 'package:r4m/data/services/local/navigation.service.dart';
 import 'package:r4m/data/services/web/chat.service.dart';
@@ -9,6 +10,7 @@ import 'package:r4m/utils/dartz.x.dart';
 import '../../locator.dart';
 import '../cache/database-keys.dart';
 import '../model/check.number.model.dart';
+import '../model/country-res.dart';
 import '../model/country-state-response.dart';
 import '../model/default.model.dart';
 import '../model/get-chat-response.dart';
@@ -82,6 +84,12 @@ class Repository {
     required String otp
   }) async {
     return await _auth.verifyOtp(phoneNumber: phoneNumber, otp: otp);
+  }
+
+  Future<Either<ResModel, ResModel>> sendToken({
+    required String fcmToken
+  }) async {
+    return await _auth.sendToken(fcmToken: fcmToken);
   }
 
   Future<Either<ResModel, ResModel>> verifyEmailOtp({
@@ -195,6 +203,42 @@ class Repository {
     );
   }
 
+  Future<Either<ResModel, User>> updateAdvanceProfile({
+    List<String>? traits,
+    List<String>? languagesSpoken,
+    String? hairColor,
+    String? eyeColor,
+    String? bodyType,
+    num? height,
+    num? weight,
+    String? genotype,
+    String? bloodGroup,
+    String? skinTone,
+    String? countryOfOrigin,
+    String? stateOfOrigin,
+    String? localGovArea,
+    String? maritalStatus,
+    num? numChildren,
+  }) async {
+    return await _auth.updateAdvanceProfile(
+      traits: traits,
+      languagesSpoken: languagesSpoken,
+      hairColor: hairColor,
+      eyeColor: eyeColor,
+      bodyType: bodyType,
+      height: height,
+      weight: weight,
+      genotype: genotype,
+      bloodGroup: bloodGroup,
+      skinTone: skinTone,
+      countryOfOrigin: countryOfOrigin,
+      stateOfOrigin: stateOfOrigin,
+      localGovArea: localGovArea,
+      maritalStatus: maritalStatus,
+      numChildren: numChildren
+    );
+  }
+
   Future<Either<ResModel, NumberExistsResponse>> checkPhoneNumber({
     required String phoneNumber
   }) async {
@@ -205,8 +249,8 @@ class Repository {
     return await _auth.uploadImages(images: images);
   }
 
-  Future<Either<ResModel, SingleUploadResponse>> uploadImage({required String image}) async {
-    return await _auth.uploadImage(image: image);
+  Future<Either<ResModel, SingleUploadResponse>> uploadImage({required String image, bool isAudio = false}) async {
+    return await _auth.uploadImage(image: image, isAudio: isAudio);
   }
 
   Future<Either<ResModel, NumberExistsResponse>> checkEmail({required String email}) async {
@@ -284,6 +328,30 @@ class Repository {
     return res;
   }
 
+  Future<Either<ResModel, StateLgaResponse>> getCountries() async {
+    var res = await _auth.getCountries();
+    if(res.isRight()){
+      await storeCountries(res.asRight());
+    }
+    return res;
+  }
+
+  Future<Either<ResModel, StateLgaResponse>> getStates({required String countryCode}) async {
+    var res = await _auth.getStates(countryCode: countryCode);
+    if(res.isRight()){
+      await storeStates(res.asRight(), countryCode);
+    }
+    return res;
+  }
+
+  Future<Either<ResModel, StateLgaResponse>> getLGAs({required String stateCode}) async {
+    var res = await _auth.getLGAs(stateCode: stateCode);
+    if(res.isRight()){
+      await storeLGAs(res.asRight(), stateCode);
+    }
+    return res;
+  }
+
   Future<Either<ResModel, ResModel>> sendGesture({String? message, required String recipientId, required String type}) async {
     return _exploreService.sendGesture(recipientId: recipientId, type: type, message: message);
   }
@@ -308,9 +376,57 @@ class Repository {
   }
 
   storeRoseOffer(RosePackResponse response) async {
-    print("Store roses");
+    debugPrint("Store roses");
     await storageService.storeItem(
         key: DbTable.ROSE_OFFER_KEY, value: jsonEncode(response));
+  }
+
+  storeCountries(StateLgaResponse response) async {
+    debugPrint("Store countries");
+    await storageService.storeItem(
+        key: "COUNTRIES", value: jsonEncode(response));
+  }
+
+  Future<StateLgaResponse?> getAllLocalCountries() async {
+    String? data = await storageService.readItem(key: "COUNTRIES");
+    if(data!=null){
+      StateLgaResponse dataResponse = StateLgaResponse.fromJson(jsonDecode(data));
+      return dataResponse;
+    }else{
+      return null;
+    }
+  }
+
+  storeStates(StateLgaResponse response, String country) async {
+    debugPrint("Store roses");
+    await storageService.storeItem(
+        key: "COUNTRIES/$country", value: jsonEncode(response));
+  }
+
+  Future<StateLgaResponse?> getAllLocalStates({required String country}) async {
+    String? data = await storageService.readItem(key: "COUNTRIES/$country");
+    if(data!=null){
+      StateLgaResponse dataResponse = StateLgaResponse.fromJson(jsonDecode(data));
+      return dataResponse;
+    }else{
+      return null;
+    }
+  }
+
+  storeLGAs(StateLgaResponse response, String state) async {
+    debugPrint("Store roses");
+    await storageService.storeItem(
+        key: "STATES/$state", value: jsonEncode(response));
+  }
+
+  Future<StateLgaResponse?> getAllLocalLGAs({required String state}) async {
+    String? data = await storageService.readItem(key: "STATES/$state");
+    if(data!=null){
+      StateLgaResponse dataResponse = StateLgaResponse.fromJson(jsonDecode(data));
+      return dataResponse;
+    }else{
+      return null;
+    }
   }
 
   List<GetChatResponse> mergeAndSortChats(
@@ -369,15 +485,29 @@ class Repository {
     );
   }
 
+  storeAllChats({required List<ChatResponse> response}) async {
+    print("Store All user chats ::: &  Length = ${response.length}");
+
+    await storageService.storeItem(
+        key: DbTable.ALL_USER_CHAT_RESPONSE_USER,
+        value: getAllChatResponseDataListToJson(response)
+    );
+
+  }
+
   Future<Either<ResModel, List<GetChatResponse>>> getChat({required String matchId}) async {
     var res = await  ChatServices.getChat(matchId: matchId);
-    if(res.isRight()){
-      await storageService.storeItem(
-          key: DbTable.CHAT_RESPONSE_USER+matchId,
-          value: getChatResponseDataListToJson(res.asRight())
-      );
-    }
     return res;
+  }
+
+  Future<List<ChatResponse>?> getAllLocalChats() async {
+    String? data = await storageService.readItem(key: DbTable.ALL_USER_CHAT_RESPONSE_USER);
+    if(data!=null){
+      List<ChatResponse> dataResponse =getAllChatResponseDataListFromJson(data);
+      return dataResponse;
+    }else{
+      return null;
+    }
   }
 
   Future<List<GetChatResponse>?> getLocalChatsForMatch({required String matchID}) async {

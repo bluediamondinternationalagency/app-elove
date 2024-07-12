@@ -35,7 +35,7 @@ class MatchDetailView extends StatelessWidget {
               Container(
                 width: width(context),
                 height: (380/844)*height(context),
-                color: Colors.blue,
+                // color: Colors.blue,
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
