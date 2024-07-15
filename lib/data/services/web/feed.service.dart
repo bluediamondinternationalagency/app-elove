@@ -40,6 +40,17 @@ class FeedServices {
     }
   }
 
+  Future<Either<ResModel, ResModel>> claimChallenge({required String id}) async {
+    try {
+      Response response = await connect().post("challenges/daily/claim/$id");
+      return Right(ResModel.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
   Future<Either<ResModel, CreateAnswerResponse>> createAnswerToFeed({required String id, required String content}) async {
     try {
       Map<String, dynamic> data = {

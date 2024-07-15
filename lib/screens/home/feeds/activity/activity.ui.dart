@@ -186,7 +186,7 @@ class ActivityScreen extends StatelessWidget {
                                         ),
                                         AppCard(
                                           expandable: true,
-                                          onTap: (){},
+                                          onTap: ()=> model.claimChallenges(model.challenges[i].id??""),
                                           radius: 6.sp,
                                           backgroundColor: primaryColor,
                                           heights: 20.sp,
@@ -383,7 +383,13 @@ class ActivityScreen extends StatelessWidget {
                   onPressed: model.goToCreate,
                 ),
               ),
-            )
+            ),
+            model.isNowLoading? Container(
+              height: height(context),
+              width: width(context),
+              color: Theme.of(context).cardColor.withOpacity(0.3),
+              child: const SmallLoader(),
+            ): 0.0.sbH
           ],
         ),
       ),

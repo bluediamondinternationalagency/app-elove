@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:r4m/utils/dartz.x.dart';
+import 'package:r4m/utils/snack_message.dart';
 
 import '../../../../data/model/get-chellenges-responses.dart';
 import '../../../../data/model/get-feed-response.dart';
@@ -19,6 +20,37 @@ class ActivityViewModel extends BaseViewModel {
   getTotalPoint() {
     totalMaterialPoint = challenges.fold(0, (sum, item) => sum + num.parse(item.reward??"0"));
     notifyListeners();
+  }
+
+  bool isNowLoading = false;
+
+  startNewLoader()async{
+    isNowLoading = true;
+    notifyListeners();
+  }
+
+  stopNewLoader()async{
+    isNowLoading = false;
+    notifyListeners();
+  }
+
+  claimChallenges(String id)async{
+    startNewLoader();
+    try{
+      var res = await repository.claimChallenge(id: id);
+      if(res.isRight()){
+        await getChallenges();
+        showCustomToast(res.asRight().message??"", success: true);
+      }else{
+        showCustomToast(res.asLeft().message??"");
+      }
+      stopNewLoader();
+      notifyListeners();
+    }catch(err){
+      print(err);
+      stopNewLoader();
+      notifyListeners();
+    }
   }
 
   init()async{

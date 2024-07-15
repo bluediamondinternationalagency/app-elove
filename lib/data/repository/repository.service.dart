@@ -351,6 +351,10 @@ class Repository {
     return await _exploreService.rejectMatchRequest(recipientId: recipientId);
   }
 
+  Future<Either<ResModel, ResModel>> claimChallenge({required String id}) async {
+    return await _feedService.claimChallenge(id: id);
+  }
+
   Future<Either<ResModel, CreatePostResponse>> createFeedPost({required String content}) async {
     return await _feedService.createFeedPost(content: content);
   }
