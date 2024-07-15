@@ -66,7 +66,7 @@ class AppButton extends StatelessWidget {
                 borderRadius: BorderRadius.circular(borderRadius??12.sp),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 10),
-                  height: model.height,
+                  height: noHeight!= null? null: model.height,
                   alignment: Alignment.topCenter,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(borderRadius??12.sp),

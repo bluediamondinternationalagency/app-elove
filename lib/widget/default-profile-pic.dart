@@ -1,12 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../data/cache/app-images.dart';
 import '../data/cache/palette.dart';
 import '../data/model/user.model.dart';
 import 'apptexts.dart';
 
 class DefaultProfilePic extends StatelessWidget {
-  final User user;
+  final User? user;
   final double? size;
   final double? textSize;
   const DefaultProfilePic({
@@ -22,15 +23,19 @@ class DefaultProfilePic extends StatelessWidget {
       decoration: BoxDecoration(
         color: disablePrimaryColor,
         shape: BoxShape.circle,
-        image: user.basicDetails?.profileImage == null? null: DecorationImage(
+        image: user == null? const DecorationImage(
+            image: AssetImage(
+                AppImages.appLogo
+            )
+        ): user?.basicDetails?.profileImage == null? null: DecorationImage(
           image: CachedNetworkImageProvider(
-            user.basicDetails?.profileImage??""
+            user?.basicDetails?.profileImage??""
           )
         ),
       ),
-      child: (user.basicDetails?.uploads??[]).isEmpty?
+      child: user == null? null: (user?.basicDetails?.uploads??[]).isEmpty?
       AppText(
-        "${((user.name??"").split(" ")[0])[0]}${((user.name??"").split(" ")[1])[0]}",
+        "${((user?.name??"").split(" ")[0])[0]}${((user?.name??"").split(" ")[1])[0]}",
         size: textSize?? 16, weight: FontWeight.w700,
         color: secondaryColor,
       ) :

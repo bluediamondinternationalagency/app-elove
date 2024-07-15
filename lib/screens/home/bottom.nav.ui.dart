@@ -13,6 +13,7 @@ import '../base.ui.dart';
 import 'bottom.nav.vm.dart';
 import 'chat/chat-home-ui.dart';
 import 'explore/explore.ui.dart';
+import 'feeds/feed-home.ui.dart';
 import 'match/match.ui.dart';
 import 'notification/notification.ui.dart';
 
@@ -44,7 +45,7 @@ class BottomNavigationScreen extends StatelessWidget {
                   child: model.selectedPage == 0?
                   const ExploreHomeScreen():
                   model.selectedPage == 1?
-                  const Scaffold():
+                  const FeedHomeScreen():
                   model.selectedPage == 2?
                   const MatchHomeScreen():
                   model.selectedPage == 3?

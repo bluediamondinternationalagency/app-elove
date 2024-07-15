@@ -36,6 +36,7 @@ class AppTextField extends StatefulWidget {
   final Widget? errorWidget;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final Widget? suffix;
   final Widget? label;
   final Color? fillColor;
   final Color? hintColor;
@@ -71,7 +72,7 @@ class AppTextField extends StatefulWidget {
     this.label,
     this.contentPadding,
     this.keyboardType,
-    this.fillColor, this.hint, this.hintColor, this.spacing = 20
+    this.fillColor, this.hint, this.hintColor, this.spacing = 20, this.suffix
   });
 
   @override
@@ -198,6 +199,7 @@ class _AppTextFieldState extends State<AppTextField> {
                             ))
                         : widget.suffixIcon),
                 label: widget.label,
+                suffix: widget.suffix,
                 labelText: widget.labelText,
                 labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: textFieldBorderColor),
                 hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 15.sp, color: widget.hintColor),
@@ -518,13 +520,17 @@ class TextArea extends StatelessWidget {
   final InputBorder? border;
   final InputBorder? enabledBorder;
   final InputBorder? focusedBorder;
+  final EdgeInsetsGeometry? contentPadding;
   final bool? show;
+  final bool noBoarder;
+  final bool autoFocus;
   final Color? fillColor;
   final Color? hintColor;
   final bool? showCursor;
   final bool readOnly;
   final Widget? labelRightItem;
   final TextStyle? labelStyle;
+  final TextStyle? style;
   final int? minLines;
   final int? maxLines;
 
@@ -560,6 +566,9 @@ class TextArea extends StatelessWidget {
     this.readOnly = false,
     this.labelRightItem,
     this.labelStyle, this.show,
+    this.noBoarder = false,
+    this.autoFocus = false,
+    this.contentPadding, this.style,
   });
 
   @override
@@ -582,30 +591,32 @@ class TextArea extends StatelessWidget {
           onTap: onTap,
           minLines: minLines,
           validator: validationCallback,
-          maxLines: 5,
+          maxLines: maxLines,
+          autofocus: autoFocus,
           focusNode: focusnode,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
+          style: style?? Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.sp, fontFamily: 'Aileron'),
           controller: controller,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             // fillColor: show==null?Theme.of(context).dividerColor.withOpacity(0.07):Colors.transparent,
             counterText: '',
-            hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 15.sp),
+            hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 15.sp, color: hintColor),
             isDense: true,
+            contentPadding: contentPadding,
             hintText: hintText,
             errorText: formError,
-            focusedBorder: OutlineInputBorder(
+            focusedBorder: noBoarder? InputBorder.none: OutlineInputBorder(
                 borderSide:
                 BorderSide(color: successColor, width: 0.8),
                 borderRadius: BorderRadius.circular(8)),
-            enabledBorder: OutlineInputBorder(
+            enabledBorder: noBoarder? InputBorder.none:  OutlineInputBorder(
                 borderSide: BorderSide(width: 0.8, color: Theme.of(context).disabledColor.withOpacity(0.5)),
                 borderRadius: BorderRadius.circular(8)),
-            errorBorder: OutlineInputBorder(
+            errorBorder: noBoarder? InputBorder.none:  OutlineInputBorder(
                 borderSide: BorderSide(color:  appBorderColor, width: 0.8),
                 borderRadius: BorderRadius.circular(8)),
             errorStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
-            focusedErrorBorder: OutlineInputBorder(
+            focusedErrorBorder: noBoarder? InputBorder.none:  OutlineInputBorder(
               borderSide: BorderSide(color: primaryColor),
             ),
             suffixIcon: suffixIcon,

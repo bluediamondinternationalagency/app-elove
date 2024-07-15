@@ -13,6 +13,7 @@ import 'data/services/local/user.service.dart';
 import 'data/services/web/authentication.service.dart';
 import 'data/services/web/chat.service.dart';
 import 'data/services/web/explore.service.dart';
+import 'data/services/web/feed.service.dart';
 import 'data/services/web/store.service.dart';
 import 'screens/auth/auth_selector/auth.selector.vm.dart';
 import 'screens/auth/forget-password/forgot.password.vm.dart';
@@ -23,6 +24,10 @@ import 'screens/home/assets/add.assets.vm.dart';
 import 'screens/home/bottom.nav.vm.dart';
 import 'screens/home/chat/chat-home-vm.dart';
 import 'screens/home/explore/explore.vm.dart';
+import 'screens/home/feeds/activity/activity.vm.dart';
+import 'screens/home/feeds/activity/create-feed/create-feed.vm.dart';
+import 'screens/home/feeds/activity/feed-details/feed-details.vm.dart';
+import 'screens/home/feeds/feed-home.vm.dart';
 import 'screens/home/match/match.vm.dart';
 import 'screens/home/notification/notification.vm.dart';
 import 'screens/home/profile/advance-profile/advance.profile.home.vm.dart';
@@ -51,6 +56,7 @@ setUpServices(){
   locator.registerLazySingleton<NotificationService>(() => NotificationService());
   locator.registerLazySingleton<StoreService>(() => StoreService());
   locator.registerLazySingleton<ChatServices>(() => ChatServices());
+  locator.registerLazySingleton<FeedServices>(() => FeedServices());
 }
 
 registerViewModel(){
@@ -71,4 +77,8 @@ registerViewModel(){
   locator.registerFactory<ChatViewModel>(() => ChatViewModel());
   locator.registerFactory<ChatHomeViewModel>(() => ChatHomeViewModel());
   locator.registerFactory<AdvanceProfileViewModel>(() => AdvanceProfileViewModel());
+  locator.registerFactory<FeedHomeViewModel>(() => FeedHomeViewModel());
+  locator.registerFactory<ActivityViewModel>(() => ActivityViewModel());
+  locator.registerFactory<FeedDetailViewModel>(() => FeedDetailViewModel());
+  locator.registerFactory<CreateFeedViewModel>(() => CreateFeedViewModel());
 }

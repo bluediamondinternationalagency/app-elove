@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:r4m/data/services/local/navigation.service.dart';
 import 'package:r4m/data/services/local/navigation.service.dart';
 import 'package:r4m/data/services/web/chat.service.dart';
@@ -12,8 +13,13 @@ import '../cache/database-keys.dart';
 import '../model/check.number.model.dart';
 import '../model/country-res.dart';
 import '../model/country-state-response.dart';
+import '../model/create-answer-response.dart';
+import '../model/create-post-response.dart';
 import '../model/default.model.dart';
+import '../model/get-answer-response.dart';
 import '../model/get-chat-response.dart';
+import '../model/get-chellenges-responses.dart';
+import '../model/get-feed-response.dart';
 import '../model/image-upload-response.dart';
 import '../model/login.model.dart';
 import '../model/match-response.dart';
@@ -29,12 +35,14 @@ import '../services/local/storage.service.dart';
 import '../services/local/user.service.dart';
 import '../services/web/authentication.service.dart';
 import '../services/web/explore.service.dart';
+import '../services/web/feed.service.dart';
 import '../services/web/store.service.dart';
 
 UserService _userService = locator<UserService>();
 AuthenticationService _auth = locator<AuthenticationService>();
 StoreService _storeService = locator<StoreService>();
 ExploreService _exploreService = locator<ExploreService>();
+FeedServices _feedService = locator<FeedServices>();
 NavigationService navigationService = locator<NavigationService>();
 
 class Repository {
@@ -309,8 +317,42 @@ class Repository {
     return await _exploreService.receivedMatchResponse();
   }
 
+  Future<Either<ResModel, CreateAnswerResponse>> createAnswerToFeed({required String id, required String content}) async {
+    return await _feedService.createAnswerToFeed(id: id, content: content);
+  }
+
+  storeViewedFeed(String data) async {
+    List<String> ids = await getViewedFeed();
+
+    if(ids.isEmpty){
+      ids.add(data);
+
+    }else{
+      if(ids.contains(data)){
+        return;
+      }else{
+        ids.add(data);
+      }
+    }
+    await storageService.storeItem(key: "FeedIds", value: jsonEncode(SaveListResponse(views: ids)));
+  }
+
+  Future<List<String>> getViewedFeed() async {
+    String? data = await storageService.readItem(key: "FeedIds");
+    if(data != null){
+      SaveListResponse res = SaveListResponse.fromJson(jsonDecode(data));
+      return res.views??[];
+    }else{
+      return [];
+    }
+  }
+
   Future<Either<ResModel, ResModel>> rejectMatchRequest({required String recipientId}) async {
     return await _exploreService.rejectMatchRequest(recipientId: recipientId);
+  }
+
+  Future<Either<ResModel, CreatePostResponse>> createFeedPost({required String content}) async {
+    return await _feedService.createFeedPost(content: content);
   }
 
   Future<Either<ResModel, ResModel>> buyRose({
@@ -318,6 +360,38 @@ class Repository {
     required int amount
   }) async {
     return _storeService.buyRose(transactionID, amount);
+  }
+
+  Future<Either<ResModel, GetFeedResponse>> getAllFeeds({int? page, int? limit}) async {
+    return await _feedService.getAllFeeds(page: page, limit: limit);
+  }
+
+  Future<Either<ResModel, GetAnswerResponse>> getAnswersForFeed(String id, {int? page, int? limit}) async {
+    var res = await _feedService.getAnswersForFeed(id, page: page, limit: limit);
+    if(res.isRight()){
+      await storeAnswersForFeed(res.asRight(), id);
+    }
+    return res;
+  }
+
+  storeAnswersForFeed(GetAnswerResponse response, String id) async {
+    debugPrint("Store Answers For Feed");
+    await storageService.storeItem(
+        key: "ANSWERS/$id", value: jsonEncode(response));
+  }
+
+  Future<GetAnswerResponse?> getLocalAnswersForFeed({required String id}) async {
+    String? data = await storageService.readItem(key: "ANSWERS/$id");
+    if(data!=null){
+      GetAnswerResponse dataResponse = GetAnswerResponse.fromJson(jsonDecode(data));
+      return dataResponse;
+    }else{
+      return null;
+    }
+  }
+
+  Future<Either<ResModel, List<GetChallengesResponse>>> getAllDailyChallenges() async {
+    return await _feedService.getAllDailyChallenges();
   }
 
   Future<Either<ResModel, RosePackResponse>> getRoseOffers() async {
@@ -554,4 +628,20 @@ class Repository {
   }
 
 
+}
+
+class SaveListResponse {
+  List<String>? views;
+
+  SaveListResponse({this.views});
+
+  SaveListResponse.fromJson(Map<String, dynamic> json) {
+    views = json['views'].cast<String>();
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['views'] = this.views;
+    return data;
+  }
 }

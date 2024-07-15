@@ -19,6 +19,9 @@ class AppImages {
   static const handShake = 'assets/svg/handshake.svg';
   static const successIcon = 'assets/svg/success_icon.svg';
   static const chat = 'assets/svg/chat.svg';
+  static const underReview = 'assets/svg/under-review.svg';
+  static const send = 'assets/svg/send.svg';
+  static const sendGreen = 'assets/svg/send_green.svg';
   static const chatActive = 'assets/svg/chat_a.svg';
   static const verificationBadge = 'assets/svg/verify.svg';
   static const verificationAccount = 'assets/svg/verify_account.svg';
@@ -27,8 +30,8 @@ class AppImages {
   static const explore = 'assets/svg/explore_inactive.svg';
   static const logOut = 'assets/svg/logout.svg';
   static const exploreActive = 'assets/svg/explore_a.svg';
-  static const feed = 'assets/svg/feed.svg';
-  static const feedActive = 'assets/svg/feed_a.svg';
+  static const feed = 'assets/svg/feeds.svg';
+  static const feedActive = 'assets/svg/feeds_ac.svg';
   static const wave = 'assets/svg/wave.svg';
   static const justHeart = 'assets/svg/just_heart.svg';
   static const justRose = 'assets/svg/just_rose.svg';

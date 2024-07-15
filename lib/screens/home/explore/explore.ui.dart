@@ -65,8 +65,8 @@ class ExploreHomeScreen extends StatelessWidget {
                               children: [
                                 SvgPicture.asset(
                                   AppImages.materialPoint,
-                                  width: 13.09,
-                                  height: 16.36,
+                                  width: 13.09.sp,
+                                  height: 16.36.sp,
                                   fit: BoxFit.cover,
                                 ),
                                 2.sp.sbW,
@@ -134,24 +134,45 @@ class ExploreHomeScreen extends StatelessWidget {
                 SizedBox(
                   height: 59.sp,
                   width: width(context),
-                  child: ListView.builder(
-                    itemCount: 22,
+                  child: model.isLoading && model.questions.isEmpty?
+                  ListView.builder(
+                      itemCount: 7,
+                      scrollDirection: Axis.horizontal,
+                      itemBuilder: (_, i){
+                        return Container(
+                          margin: 8.sp.padR,
+                          height: 59.sp,
+                          width: 59.sp,
+                          alignment: Alignment.center,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(59.sp/2),
+                            child: const ShimmerCard()
+                          ),
+                        );
+                      }
+                  ):
+                  ListView.builder(
+                    itemCount: model.questions.length,
                     scrollDirection: Axis.horizontal,
                     itemBuilder: (_, i){
                       return Container(
                         margin: 8.sp.padR,
                         height: 59.sp,
                         width: 59.sp,
+                        alignment: Alignment.center,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.red.withOpacity(0.1),
-                          border: Border.all(color: i<4? primaryColor : Colors.transparent, width: i<4? 3: 0),
-                          // image: DecorationImage(
-                          //   image: CachedNetworkImageProvider(
-                          //     i % 3 == 0? AppImages.pic1: AppImages.pic2,
-                          //   ),
-                          //   fit: BoxFit.fill
-                          // )
+                          color: primaryColor,
+                        ),
+                        child: InkWell(
+                          onTap: ()=> model.goToDetails(model.questions[i]),
+                          child: Hero(
+                            tag: model.questions[i].id??"",
+                            child: DefaultProfilePic(
+                              user: model.questions[i].author,
+                              size: model.ids.contains(model.questions[i].id??"")? 59.sp: 54.sp,
+                            ),
+                          ),
                         ),
                       );
                     }

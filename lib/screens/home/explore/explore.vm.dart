@@ -6,12 +6,14 @@ import 'package:r4m/utils/dartz.x.dart';
 import 'package:r4m/utils/snack_message.dart';
 
 import '../../../data/cache/app-images.dart';
+import '../../../data/model/get-feed-response.dart';
 import '../../../data/model/recommendation-response.dart';
 import '../../../data/model/user.model.dart';
 import '../../../utils/widget_extensions.dart';
 import '../../../widget/drawer-appbar.dart';
 import '../../base.vm.dart';
 import '../assets/add.assets.ui.dart';
+import '../feeds/activity/feed-details/feed-details.ui.dart';
 import '../profile/profile.home.ui.dart';
 import '../profile/setting/setting.ui.dart';
 import 'explore.ui.dart';
@@ -23,6 +25,27 @@ class ExploreHomeViewModel extends BaseViewModel {
   var pageController = PageController(initialPage: 0, viewportFraction: 0.8);
 
   var flowerTextController = TextEditingController();
+
+  getFeeds()async{
+    try{
+      var res = await repository.getAllFeeds();
+      if(res.isRight()){
+        List<Questions> questionaire = res.asRight().questions??[];
+        questions = questionaire.where((q) => q.state == "APPROVED" || (q.state == "SUBMITTED" && q.author?.id == userService.user.id)).toList();
+        await getViewedFeed();
+      }
+      notifyListeners();
+    }catch(err){
+      print(err);
+      notifyListeners();
+    }
+  }
+
+  List<Questions> questions = [];
+
+  goToDetails(Questions question)async{
+    navigationService.navigateToWidget(FeedDetailScreen(question: question,)).whenComplete(getViewedFeed);
+  }
 
   num waveCount = 0;
   num heartCount = 0;
@@ -50,7 +73,16 @@ class ExploreHomeViewModel extends BaseViewModel {
     heartCount = breakdown.heart??0;
     flowerCount = breakdown.rose??0;
     checkCompletion();
+    getFeeds();
     await getRecommendation(page: 1, limit: 500);
+  }
+
+  List<String> ids = [];
+
+  getViewedFeed() async{
+    ids = await repository.getViewedFeed();
+    print(ids);
+    notifyListeners();
   }
 
 
