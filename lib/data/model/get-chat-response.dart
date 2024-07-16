@@ -7,6 +7,41 @@ List<GetChatResponse> getGetChatResponseDataListFromJson(String str) =>
 String getChatResponseDataListToJson(List<GetChatResponse> data) =>
     json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
+List<ChatResponse> getAllChatResponseDataListFromJson(String str) =>
+    List<ChatResponse>.from(
+        json.decode(str).map((x) => ChatResponse.fromJson(x)));
+
+String getAllChatResponseDataListToJson(List<ChatResponse> data) =>
+    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+
+class ChatResponse {
+  List<GetChatResponse>? chats;
+  String? matchId;
+
+  ChatResponse(
+      {
+        this.chats,
+        this.matchId,
+      });
+
+  ChatResponse.fromJson(Map<String, dynamic> json) {
+    if (json['chats'] != null) {
+      chats = <GetChatResponse>[];
+      json['chats'].forEach((v) { chats!.add(GetChatResponse.fromJson(v)); });
+    }
+    matchId = json['matchId'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    if (this.chats != null) {
+      data['chats'] = this.chats!.map((v) => v.toJson()).toList();
+    }
+    data['matchId'] = this.matchId;
+    return data;
+  }
+}
+
 class GetChatResponse {
   Content? content;
   String? tempId;
@@ -17,7 +52,7 @@ class GetChatResponse {
   String? recipientId;
   String? chatId;
   String? matchId;
-  String? timestamp;
+  num? timestamp;
   String? type;
   int? iV;
 

@@ -8,7 +8,9 @@ import 'app-card.dart';
 
 class SoundPlayer extends StatefulWidget {
   final String? url;
-  const SoundPlayer({super.key, this.url});
+  final bool? fromFile;
+  final bool? blackText;
+  const SoundPlayer({super.key, this.url, this.fromFile, this.blackText});
 
   @override
   State<SoundPlayer> createState() => _SoundPlayerState();
@@ -21,7 +23,11 @@ class _SoundPlayerState extends State<SoundPlayer> {
   bool _isPlaying = false;
 
   Future<void> _playSound() async {
-    await _audioPlayer.play(UrlSource(widget.url ?? ""));
+    if(widget.fromFile == true){
+      await _audioPlayer.play(DeviceFileSource(widget.url ?? "", mimeType: 'audio/wav'));
+    }else{
+      await _audioPlayer.play(UrlSource(widget.url ?? ""));
+    }
   }
 
   Future<void> _stopSound() async {
@@ -117,7 +123,7 @@ class _SoundPlayerState extends State<SoundPlayer> {
         AppText(
           "${_isPlaying ? "${_formatDuration(_position)} / " : ""}${_formatDuration(_duration)}",
           isBold: true,
-          color: Colors.white,
+          color: widget.blackText == true? null : Colors.white,
           size: 10.sp,
         ),
       ],

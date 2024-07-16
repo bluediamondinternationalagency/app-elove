@@ -3,6 +3,7 @@ import 'package:cupertino_modal_sheet/cupertino_modal_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:r4m/data/cache/app-images.dart';
 import 'package:r4m/data/services/local/location.service.dart';
 import 'package:r4m/data/services/local/location.service.dart';
@@ -17,6 +18,7 @@ import '../data/services/local/locale.service.dart';
 import '../data/services/local/navigation.service.dart';
 import '../data/services/local/storage.service.dart';
 import '../data/services/local/user.service.dart';
+import '../data/services/web/chat.service.dart';
 import '../localization/locales.dart';
 import '../locator.dart';
 import '../widget/action-widget.dart';
@@ -29,6 +31,7 @@ class BaseViewModel extends ChangeNotifier {
   // AuthenticationApiService auth = locator<AuthenticationApiService>();
   UserService userService = locator<UserService>();
   AppCache appCache = locator<AppCache>();
+  ChatServices chatService = locator<ChatServices>();
   StorageService storageService = locator<StorageService>();
   Repository repository = locator<Repository>();
   // LocalAuthentication localAuth = LocalAuthentication();
@@ -37,6 +40,14 @@ class BaseViewModel extends ChangeNotifier {
 
   final formKey = GlobalKey<FormState>();
   final GlobalKey repaintKey = GlobalKey();
+
+  Future<void> requestMicrophonePermission() async {
+    var status = await Permission.microphone.status;
+    print("MicroPhone Permission Status $status");
+    if (status == PermissionStatus.denied) {
+      await Permission.microphone.request();
+    }
+  }
 
   changeLanguage(){
     localeService.saveLocale(localeService.language=="en"? "ha-NG": "en");

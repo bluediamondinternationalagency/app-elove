@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:r4m/data/model/default.model.dart';
 
 import '../../cache/config.dart';
 import '../../cache/database-keys.dart';
@@ -58,7 +59,7 @@ connect({bool? useFormData}) {
           debugPrint(e.response?.statusMessage);
 
           try{
-            if(jsonDecode(e.response!.data)["message"].toString().toLowerCase()=="expired token"){
+            if(ResModel.fromJson(jsonDecode(e.response?.data)).message == "Malformed or expired token provided"){
               bool hasKey = box.hasData(DbTable.REFRESH_TOKEN_TABLE_NAME);
               if (hasKey) {
                 bool value = await refreshAuthToken();
@@ -68,6 +69,8 @@ connect({bool? useFormData}) {
                 }else{
                   await userService.logout();
                 }
+              }else{
+                await userService.logout();
               }
             }else{
               return handler.next(e);
@@ -127,7 +130,7 @@ privateConnect({bool? useFormData}) {
           return handler.next(e);
         }else {
           try{
-            if(jsonDecode(e.response!.data)["message"].toString().toLowerCase()=="expired token"){
+            if(ResModel.fromJson(jsonDecode(e.response?.data)).message == "Malformed or expired token provided"){
               bool hasKey = box.hasData(DbTable.REFRESH_TOKEN_TABLE_NAME);
               if (hasKey) {
                 bool value = await refreshAuthToken();
@@ -137,6 +140,8 @@ privateConnect({bool? useFormData}) {
                 }else{
                   await userService.logout();
                 }
+              }else{
+                await userService.logout();
               }
             }else{
               return handler.next(e);

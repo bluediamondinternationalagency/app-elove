@@ -10,6 +10,8 @@ import 'package:r4m/utils/snack_message.dart';
 import 'package:r4m/utils/string-extensions.dart';
 import 'package:r4m/widget/success-screen.dart';
 
+import '../../../data/services/web/chat.service.dart';
+import '../../../locator.dart';
 import '../../base.vm.dart';
 import '../../home/bottom.nav.ui.dart';
 import 'create.pin.signup.ui.dart';
@@ -115,6 +117,7 @@ class SignUpViewModel extends BaseViewModel {
       if(res.isRight()){
         await repository.getUser();
         showCustomToast("Login Successful", success: true);
+        locator<ChatServices>().initSocket();
         navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
         stopLoader();
         notifyListeners();

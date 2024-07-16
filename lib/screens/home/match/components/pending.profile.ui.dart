@@ -1,7 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:r4m/data/cache/app-images.dart';
@@ -200,7 +198,7 @@ class PendingProfileView extends StatelessWidget {
                           onTap: ()=> model.popDialog(
                             context: context,
                             title: "Accept ${(receivedResponse.sender?.name??"").toTitleCase()} Request",
-                            onTap: ()=> model.sendHeart(receivedResponse.id??"")
+                            onTap: ()=> model.sendHeart(receivedResponse.senderId??"", model.initialSelection)
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,

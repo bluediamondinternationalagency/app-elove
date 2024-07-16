@@ -52,7 +52,7 @@ Future<void> main () async {
   // Initialize and check login Status
   await locator<UserService>().initializer();
   await locator<LocaleService>().init();
-  ChatServices.initSocket();
+  locator<ChatServices>().initSocket();
   NotificationService.initialize();
 
 

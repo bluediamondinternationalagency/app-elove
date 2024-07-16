@@ -136,25 +136,65 @@ class BasicDetails {
 class AdvancedDetails {
   String? id;
   String? userId;
-  String? highestEducationLevel;
-  String? school;
-  String? drinks;
-  String? smokes;
-  String? likesPets;
+  List<String>? personalCharacteristics;
+  num? height;
+  num? weight;
+  String? hairColor;
+  String? eyeColor;
+  String? bodyType;
+  String? genotype;
+  String? bloodGroup;
+  String? skinTone;
+  String? countryOfOrigin;
+  String? stateOfOrigin;
+  String? localGovArea;
+  List<String>? languagesSpoken;
+  String? maritalStatus;
+  num? numChildren;
   num? completion;
   String? createdAt;
   String? updatedAt;
 
-  AdvancedDetails({this.id, this.userId, this.highestEducationLevel, this.school, this.drinks, this.smokes, this.likesPets, this.completion, this.createdAt, this.updatedAt});
+  AdvancedDetails(
+      {this.id,
+        this.userId,
+        this.personalCharacteristics,
+        this.height,
+        this.weight,
+        this.hairColor,
+        this.eyeColor,
+        this.bodyType,
+        this.genotype,
+        this.bloodGroup,
+        this.skinTone,
+        this.countryOfOrigin,
+        this.stateOfOrigin,
+        this.localGovArea,
+        this.languagesSpoken,
+        this.maritalStatus,
+        this.numChildren,
+        this.completion,
+        this.createdAt,
+        this.updatedAt});
 
   AdvancedDetails.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['userId'];
-    highestEducationLevel = json['highestEducationLevel'];
-    school = json['school'];
-    drinks = json['drinks'];
-    smokes = json['smokes'];
-    likesPets = json['likesPets'];
+    personalCharacteristics = json['personalCharacteristics'].cast<String>();
+    height = json['height'];
+    weight = json['weight'];
+    hairColor = json['hairColor'];
+    eyeColor = json['eyeColor'];
+    bodyType = json['bodyType'];
+    genotype = json['genotype'];
+    bloodGroup = json['bloodGroup'];
+    skinTone = json['skinTone'];
+    countryOfOrigin = json['countryOfOrigin'];
+    stateOfOrigin = json['stateOfOrigin'];
+    localGovArea = json['localGovArea'];
+    languagesSpoken = json['languagesSpoken'].cast<String>();
+    maritalStatus = json['maritalStatus'];
+    numChildren = json['numChildren'];
     completion = json['completion'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
@@ -164,11 +204,21 @@ class AdvancedDetails {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['userId'] = this.userId;
-    data['highestEducationLevel'] = this.highestEducationLevel;
-    data['school'] = this.school;
-    data['drinks'] = this.drinks;
-    data['smokes'] = this.smokes;
-    data['likesPets'] = this.likesPets;
+    data['personalCharacteristics'] = this.personalCharacteristics;
+    data['height'] = this.height;
+    data['weight'] = this.weight;
+    data['hairColor'] = this.hairColor;
+    data['eyeColor'] = this.eyeColor;
+    data['bodyType'] = this.bodyType;
+    data['genotype'] = this.genotype;
+    data['bloodGroup'] = this.bloodGroup;
+    data['skinTone'] = this.skinTone;
+    data['countryOfOrigin'] = this.countryOfOrigin;
+    data['stateOfOrigin'] = this.stateOfOrigin;
+    data['localGovArea'] = this.localGovArea;
+    data['languagesSpoken'] = this.languagesSpoken;
+    data['maritalStatus'] = this.maritalStatus;
+    data['numChildren'] = this.numChildren;
     data['completion'] = this.completion;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
@@ -176,38 +226,6 @@ class AdvancedDetails {
   }
 }
 
-class MaterialPoints {
-  String? id;
-  String? userId;
-  Breakdown? breakdown;
-  num? total;
-  String? createdAt;
-  String? updatedAt;
-
-  MaterialPoints({this.id, this.userId, this.breakdown, this.total, this.createdAt, this.updatedAt});
-
-  MaterialPoints.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    userId = json['userId'];
-    breakdown = json['breakdown'] != null ? new Breakdown.fromJson(json['breakdown']) : null;
-    total = json['total'];
-    createdAt = json['createdAt'];
-    updatedAt = json['updatedAt'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['userId'] = this.userId;
-    if (this.breakdown != null) {
-      data['breakdown'] = this.breakdown!.toJson();
-    }
-    data['total'] = this.total;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    return data;
-  }
-}
 
 class Meta {
   num? count;

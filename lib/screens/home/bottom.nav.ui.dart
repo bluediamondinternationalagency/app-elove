@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:r4m/data/services/web/chat.service.dart';
+import 'package:r4m/locator.dart';
 import 'package:r4m/utils/widget_extensions.dart';
+import 'package:r4m/widget/text_field.dart';
 
 import '../../data/cache/app-images.dart';
 import '../../data/cache/palette.dart';
 import '../../widget/apptexts.dart';
 import '../base.ui.dart';
 import 'bottom.nav.vm.dart';
+import 'chat/chat-home-ui.dart';
 import 'explore/explore.ui.dart';
+import 'feeds/feed-home.ui.dart';
 import 'match/match.ui.dart';
 import 'notification/notification.ui.dart';
 
@@ -21,8 +25,14 @@ class BottomNavigationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseView<BottomNavigationViewModel>(
       onModelReady: (m)=> m.init(initialIndex: initialIndex),
-      // onDisposeModel: (m)=> ChatServices.closeSocket(),
+      onDisposeModel: (m)=> locator<ChatServices>().closeSocket(),
       builder: (_, model, theme, child)=> Scaffold(
+        // appBar: AppBar(
+        //   title: AppTextField(
+        //     controller: model.tokenController,
+        //     maxLines: 1,
+        //   ),
+        // ),
         body: Stack(
           alignment: Alignment.bottomRight,
           children: [
@@ -35,11 +45,11 @@ class BottomNavigationScreen extends StatelessWidget {
                   child: model.selectedPage == 0?
                   const ExploreHomeScreen():
                   model.selectedPage == 1?
-                  const Scaffold():
+                  const FeedHomeScreen():
                   model.selectedPage == 2?
                   const MatchHomeScreen():
                   model.selectedPage == 3?
-                  const Scaffold():
+                  const ChatHome():
                   model.selectedPage == 4?
                   NotificationScreen(notifications: model.notifications,):
                   const Placeholder()

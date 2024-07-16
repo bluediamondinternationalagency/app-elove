@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:r4m/data/model/user.model.dart';
+
 import 'recommendation-response.dart';
 
 List<ReceivedMatchResponse> getReceivedMatchDataListFromJson(String str) =>

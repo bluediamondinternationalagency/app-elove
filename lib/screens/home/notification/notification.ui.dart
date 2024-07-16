@@ -2,13 +2,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:r4m/data/cache/app-images.dart';
+import 'package:r4m/data/repository/repository.service.dart';
 import 'package:r4m/utils/widget_extensions.dart';
 import 'package:r4m/widget/app-card.dart';
+import 'package:r4m/widget/default-profile-pic.dart';
 import 'package:r4m/widget/svg_builder.dart';
 
 import '../../../data/model/notification-response.dart';
+import '../../../data/model/user.model.dart';
 import '../../../widget/apptexts.dart';
 import '../../base.ui.dart';
+import '../bottom.nav.ui.dart';
 import 'notification.vm.dart';
 
 class NotificationScreen extends StatelessWidget {
@@ -22,7 +26,9 @@ class NotificationScreen extends StatelessWidget {
         appBar: AppBar(
           title: const Text("Notification"),
         ),
-        body: ListView.builder(
+        body: notifications.isEmpty? Center(
+          child: Text("No notification"),
+        ): ListView.builder(
           itemCount: notifications.length,
           padding: EdgeInsets.only(top: 8.sp, left: 16.sp, right: 16.sp),
           itemBuilder: (_, i){
@@ -33,7 +39,26 @@ class NotificationScreen extends StatelessWidget {
             String notificationText = notificationEntity?.value ?? 'Unknown Notification';
 
             return AppCard(
-              onTap: (){},
+              onTap:
+              notificationEntity == NotificationEntity.sent_match_request?
+              (){
+                model.appCache.matchInitialIndex = 1;
+                navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 2,));
+              }:
+              notificationEntity == NotificationEntity.match?
+              (){
+                model.appCache.matchInitialIndex = 2;
+                navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 2,));
+              }:
+              notificationEntity == NotificationEntity.received_gesture && notifications[i].data?.type == 'wave'?
+              ()=> model.navigateToSenderWave(notifications[i].data?.sender??User(), 'wave'):
+              notificationEntity == NotificationEntity.received_gesture && notifications[i].data?.type == 'heart'?
+              ()=> model.navigateToSenderWave(notifications[i].data?.sender??User(),'heart' ):
+              notificationEntity == NotificationEntity.received_match_request?
+              (){
+                model.appCache.matchInitialIndex = 0;
+                navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 2,));
+              }:(){},
               margin: 8.sp.padV,
               bordered: true,
               borderWidth: 1,
@@ -41,14 +66,10 @@ class NotificationScreen extends StatelessWidget {
               radius: 16.sp,
               padding: 20.sp.padA,
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  notifications[i].data?.type != null?
-                  buildSvgPicture(image: model.notificationImage(notifications[i].data?.type??""), size: 16.sp):
-                  notifications[i].type!.toLowerCase().contains("match_request") ?
-                  buildSvgPicture(image: AppImages.handShake, size: 16.sp):
-                  16.sp.sbW,
+                  notifications[i].data?.sender == null && notifications[i].data?.recipient == null? 0.0.sbH: DefaultProfilePic(user: notifications[i].data?.sender == null? notifications[i].data?.recipient?? User() : notifications[i].data?.sender?? User()),
                   10.sp.sbW,
                   Expanded(
                     child: Column(
@@ -66,6 +87,18 @@ class NotificationScreen extends StatelessWidget {
                         ),
                       ],
                     ),
+                  ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Container(
+                        child: notifications[i].data?.type != null?
+                        buildSvgPicture(image: model.notificationImage(notifications[i].data?.type??""), size: 16.sp):
+                        notifications[i].title!.toLowerCase().contains("match") ?
+                        buildSvgPicture(image: AppImages.handShake, size: 16.sp):
+                        16.sp.sbW,
+                      ),
+                    ],
                   )
 
                 ],

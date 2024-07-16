@@ -7,6 +7,7 @@ import '../../../data/cache/app-images.dart';
 import '../../../data/model/match-response.dart';
 import '../../../data/model/recieved-match-request.dart';
 import '../../../data/model/sent-match-response.dart';
+import '../../../data/model/user.model.dart';
 import '../../base.vm.dart';
 import '../assets/add.assets.ui.dart';
 import '../chat/chat.ui.dart';
@@ -16,12 +17,30 @@ import 'components/pending.profile.ui.dart';
 class MatchHomeViewModel extends BaseViewModel {
 
   num heartCount = 0;
+  num waveCount = 0;
 
   List<String> userList = [];
   List<String> myList = [];
 
   goToChat(MatchResponse match)async{
     navigationService.navigateToWidget(ChatScreen(match: match,));
+  }
+
+  waveInit(User user)async{
+    heartCount = userService.user.gestureOverview?.breakdown?.heart??0;
+    waveCount = userService.user.gestureOverview?.breakdown?.wave??0;
+    userList = [
+      user.basicDetails?.religion == null? "No religion set": (religionOptions.firstWhere((element) => element['value']== (user.basicDetails?.religion??""))['title']??"").toTitleCase(),
+      user.basicDetails?.profession??"No profession",
+      user.basicDetails?.state??"No location set"
+    ];
+    myList = [
+      userService.user.basicDetails?.religion == null? "No religion set": (religionOptions.firstWhere((element) => element['value']== (userService.user.basicDetails?.religion??""))['title']??"").toTitleCase(),
+      userService.user.basicDetails?.profession??"No profession",
+      userService.user.basicDetails?.state??"No location set"
+    ];
+    print(userList);
+    print(myList);
   }
 
   profileInit(ReceivedMatchResponse data){
@@ -65,6 +84,7 @@ class MatchHomeViewModel extends BaseViewModel {
     initialSelection = index;
     initialText = data[index];
     notifyListeners();
+    appCache.matchInitialIndex = 0;
   }
 
   initialize(int index){
@@ -139,28 +159,53 @@ class MatchHomeViewModel extends BaseViewModel {
 
   goToAssets()async{
     stopOutOfInteraction();
-    navigationService.navigateToWidget(const AddAssetScreen());
+    navigationService.navigateToWidget(const AddAssetScreen()).whenComplete(() {
+      heartCount = userService.user.gestureOverview?.breakdown?.heart??0;
+      notifyListeners();
+    });
   }
 
-  sendHeart(String id){
+  sendHeart(String id, int initialSelections, {bool fromWave = false, User? user}) async {
     if(heartCount > 0){
-      sendGesture(gesture: "heart", recipientId: id);
+      heartCount -=1;
+      bool? res = await sendGesture(gesture: "heart", recipientId: id, fromWave: fromWave);
+      if(res == true && fromWave == false){
+        await initialize(initialSelections);
+      }
+      notifyListeners();
     }else{
       startOutOfInteraction();
     }
   }
 
-  sendGesture({required String gesture, required String recipientId, String? message}) async {
+  sendWave(String id, int initialSelections, {bool fromWave = false, User? user}) async {
+    if(waveCount > 0){
+      waveCount -=1;
+      await sendGesture(gesture: "wave", recipientId: id, fromWave: fromWave);
+      notifyListeners();
+    }else{
+      startOutOfInteraction();
+    }
+  }
+
+  sendGesture({required String gesture, required String recipientId, String? message, bool fromWave = false, User? user}) async {
     startLoader();
     try{
       var res = await repository.sendGesture(recipientId: recipientId, type: gesture, message: message);
       if(res.isRight()){
-        showCustomToast(res.asRight().message??"", success: true,);
-        navigationService.goBack(value: true);
+        await getUser();
+        showCustomToast(res.asRight().message??"", success: true, svgPicture: gesture == 'wave'? AppImages.justWave: AppImages.justHeart);
+        if(!fromWave){
+          navigationService.goBack(value: true);
+        }
       }else{
-        heartCount +=1;
+        if(gesture == 'wave'){
+          waveCount +=1;
+        }else{
+          heartCount +=1;
+        }
         notifyListeners();
-        showCustomToast(res.asLeft().message??"");
+        showCustomToast(res.asLeft().message??"", svgPicture: gesture == 'wave'? AppImages.justWave: AppImages.justHeart);
       }
       stopLoader();
       notifyListeners();

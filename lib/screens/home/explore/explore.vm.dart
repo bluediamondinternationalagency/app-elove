@@ -5,12 +5,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:r4m/utils/dartz.x.dart';
 import 'package:r4m/utils/snack_message.dart';
 
+import '../../../data/cache/app-images.dart';
+import '../../../data/model/get-feed-response.dart';
 import '../../../data/model/recommendation-response.dart';
 import '../../../data/model/user.model.dart';
 import '../../../utils/widget_extensions.dart';
 import '../../../widget/drawer-appbar.dart';
 import '../../base.vm.dart';
 import '../assets/add.assets.ui.dart';
+import '../feeds/activity/feed-details/feed-details.ui.dart';
 import '../profile/profile.home.ui.dart';
 import '../profile/setting/setting.ui.dart';
 import 'explore.ui.dart';
@@ -23,16 +26,40 @@ class ExploreHomeViewModel extends BaseViewModel {
 
   var flowerTextController = TextEditingController();
 
-  int waveCount = 0;
-  int heartCount = 0;
-  int flowerCount = 0;
+  getFeeds()async{
+    try{
+      var res = await repository.getAllFeeds();
+      if(res.isRight()){
+        List<Questions> questionaire = res.asRight().questions??[];
+        questions = questionaire.where((q) => q.state == "APPROVED" || (q.state == "SUBMITTED" && q.author?.id == userService.user.id)).toList();
+        await getViewedFeed();
+      }
+      notifyListeners();
+    }catch(err){
+      print(err);
+      notifyListeners();
+    }
+  }
+
+  List<Questions> questions = [];
+
+  goToDetails(Questions question)async{
+    navigationService.navigateToWidget(FeedDetailScreen(question: question,)).whenComplete(getViewedFeed);
+  }
+
+  num waveCount = 0;
+  num heartCount = 0;
+  num flowerCount = 0;
 
   Breakdown breakdown = Breakdown();
 
   Recommendations? selectedRecommendations;
   GlobalKey<RecommendViewState>? currentRecommendViewKey;
 
+  int currentIndex = 0;
+
   changeRecommendation(int index){
+    currentIndex = index;
     if(index != recommendations.length){
       selectedRecommendations = recommendations[index];
       currentRecommendViewKey = recommendViewKeys[index];
@@ -46,15 +73,27 @@ class ExploreHomeViewModel extends BaseViewModel {
     heartCount = breakdown.heart??0;
     flowerCount = breakdown.rose??0;
     checkCompletion();
+    getFeeds();
     await getRecommendation(page: 1, limit: 500);
   }
 
+  List<String> ids = [];
 
-
-  refresh(int index)async{
-    getUser();
-    getRecommendation(page: 1, limit: 500, index: index);
+  getViewedFeed() async{
+    ids = await repository.getViewedFeed();
+    print(ids);
+    notifyListeners();
   }
+
+
+  refresh()async{
+    getUser();
+    breakdown = userService.user.gestureOverview?.breakdown?? breakdown;
+    waveCount = breakdown.wave??0;
+    heartCount = breakdown.heart??0;
+    flowerCount = breakdown.rose??0;
+  }
+
 
   checkCompletion() async {
     await Future.delayed(const Duration(milliseconds: 500));
@@ -139,6 +178,12 @@ class ExploreHomeViewModel extends BaseViewModel {
     notifyListeners();
   }
 
+  jumpTo(int index){
+    pageController.jumpToPage(index);
+    changeRecommendation(index);
+    notifyListeners();
+  }
+
   stopOutOfInteraction(){
     showOutOfInteraction = false;
     notifyListeners();
@@ -166,9 +211,13 @@ class ExploreHomeViewModel extends BaseViewModel {
     }
   }
 
-  goToAssets()async{
+  assetsView(int index)async{
+    navigationService.navigateToWidget(const AddAssetScreen()).whenComplete(()=>jumpTo(index)).whenComplete(refresh);
+  }
+
+  goToAssets(int index)async{
     stopOutOfInteraction();
-    navigationService.navigateToWidget(const AddAssetScreen()).whenComplete(init);
+    navigationService.navigateToWidget(const AddAssetScreen()).whenComplete(()=>jumpTo(index)).whenComplete(refresh);
   }
 
   onChange(String? val){
@@ -184,8 +233,9 @@ class ExploreHomeViewModel extends BaseViewModel {
         var res = await repository.sendGesture(recipientId: selectedRecommendations?.id??"", type: gesture, message: message);
         if(res.isRight()){
           int index = recommendations.indexWhere((element) => element.id == selectedRecommendations?.id);
-          await refresh(index+1);
-          showCustomToast(res.asRight().message??"", success: true,);
+          showCustomToast(res.asRight().message??"", success: true,
+              svgPicture: gesture == 'wave'? AppImages.justWave: gesture == 'heart'? AppImages.justHeart: AppImages.justRose
+          );
         }else{
           switch (gesture) {
             case "heart": {
@@ -206,7 +256,7 @@ class ExploreHomeViewModel extends BaseViewModel {
             default:
               showCustomToast("Not found");
           }
-          showCustomToast(res.asLeft().message??"");
+          showCustomToast(res.asLeft().message??"", svgPicture: gesture == 'wave'? AppImages.justWave: gesture == 'heart'? AppImages.justHeart: AppImages.justRose);
         }
         stopLoader();
         notifyListeners();

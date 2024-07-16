@@ -13,3 +13,12 @@ class NumberExistsResponse {
     return data;
   }
 }
+
+class AdvanceOption {
+  String? title;
+
+  AdvanceOption({
+    this.title
+  });
+}
+

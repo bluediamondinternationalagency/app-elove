@@ -121,6 +121,7 @@ class AddAssetScreen extends StatelessWidget {
                   double width = constraint.maxWidth - 16.sp;
                   return GridView.builder(
                     shrinkWrap: true,
+                    padding: 60.sp.padB,
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,

@@ -61,5 +61,10 @@
     <string>Camera permission is required for video calls.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>This will allow you to record in the chat and share it with friends</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+    </dict>
 </dict>
 </plist>

@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'user.model.dart';
+
 List<NotificationResponse> getNotificationDataListFromJson(String str) =>
     List<NotificationResponse>.from(
         json.decode(str).map((x) => NotificationResponse.fromJson(x)));
@@ -35,15 +37,9 @@ class NotificationResponse {
   Data? data;
   bool? viewed;
   String? type;
+  String? createdAt;
 
-  NotificationResponse(
-      {this.id,
-        this.recipientId,
-        this.title,
-        this.body,
-        this.data,
-        this.viewed,
-        this.type});
+  NotificationResponse({this.id, this.recipientId, this.title, this.body, this.data, this.viewed, this.type, this.createdAt});
 
   NotificationResponse.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -53,6 +49,7 @@ class NotificationResponse {
     data = json['data'] != null ? new Data.fromJson(json['data']) : null;
     viewed = json['viewed'];
     type = json['type'];
+    createdAt = json['createdAt'];
   }
 
   Map<String, dynamic> toJson() {
@@ -66,23 +63,39 @@ class NotificationResponse {
     }
     data['viewed'] = this.viewed;
     data['type'] = this.type;
+    data['createdAt'] = this.createdAt;
     return data;
   }
 }
 
 class Data {
+  User? recipient;
+  User? sender;
   String? userId;
   String? type;
 
-  Data({this.userId});
+  Data({
+    this.recipient,
+    this.userId,
+    this.type,
+    this.sender,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     userId = json['userId'];
     type = json['type'];
+    recipient = json['recipient'] != null ? new User.fromJson(json['recipient']) : null;
+    sender = json['sender'] != null ? new User.fromJson(json['sender']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    if (this.recipient != null) {
+      data['recipient'] = this.recipient!.toJson();
+    }
+    if (this.sender != null) {
+      data['sender'] = this.sender!.toJson();
+    }
     data['userId'] = this.userId;
     data['type'] = this.type;
     return data;

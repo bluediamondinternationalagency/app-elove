@@ -23,6 +23,7 @@ import '../../../widget/default-profile-pic.dart';
 import '../../../widget/interaction-build.dart';
 import '../../../widget/stateful-overlay.dart';
 import '../../base.ui.dart';
+import 'explore-picture-view.dart';
 import 'explore.vm.dart';
 
 class ExploreHomeScreen extends StatelessWidget {
@@ -64,8 +65,8 @@ class ExploreHomeScreen extends StatelessWidget {
                               children: [
                                 SvgPicture.asset(
                                   AppImages.materialPoint,
-                                  width: 13.09,
-                                  height: 16.36,
+                                  width: 13.09.sp,
+                                  height: 16.36.sp,
                                   fit: BoxFit.cover,
                                 ),
                                 2.sp.sbW,
@@ -88,9 +89,7 @@ class ExploreHomeScreen extends StatelessWidget {
                         bordered: true,
                         borderColor: Theme.of(context).textTheme.bodyMedium?.color,
                         radius: 40,
-                        onTap: (){
-                          model.getUser();
-                        },
+                        onTap:()=> model.assetsView(model.currentIndex),
                         padding: 12.0.padA,
                         expandable: true,
                         child: Row(
@@ -135,24 +134,45 @@ class ExploreHomeScreen extends StatelessWidget {
                 SizedBox(
                   height: 59.sp,
                   width: width(context),
-                  child: ListView.builder(
-                    itemCount: 22,
+                  child: model.isLoading && model.questions.isEmpty?
+                  ListView.builder(
+                      itemCount: 7,
+                      scrollDirection: Axis.horizontal,
+                      itemBuilder: (_, i){
+                        return Container(
+                          margin: 8.sp.padR,
+                          height: 59.sp,
+                          width: 59.sp,
+                          alignment: Alignment.center,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(59.sp/2),
+                            child: const ShimmerCard()
+                          ),
+                        );
+                      }
+                  ):
+                  ListView.builder(
+                    itemCount: model.questions.length,
                     scrollDirection: Axis.horizontal,
                     itemBuilder: (_, i){
                       return Container(
                         margin: 8.sp.padR,
                         height: 59.sp,
                         width: 59.sp,
+                        alignment: Alignment.center,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.red,
-                          border: Border.all(color: i<4? primaryColor : Colors.transparent, width: i<4? 3: 0),
-                          // image: DecorationImage(
-                          //   image: CachedNetworkImageProvider(
-                          //     i % 3 == 0? AppImages.pic1: AppImages.pic2,
-                          //   ),
-                          //   fit: BoxFit.fill
-                          // )
+                          color: primaryColor,
+                        ),
+                        child: InkWell(
+                          onTap: ()=> model.goToDetails(model.questions[i]),
+                          child: Hero(
+                            tag: model.questions[i].id??"",
+                            child: DefaultProfilePic(
+                              user: model.questions[i].author,
+                              size: model.ids.contains(model.questions[i].id??"")? 59.sp: 54.sp,
+                            ),
+                          ),
                         ),
                       );
                     }
@@ -259,7 +279,7 @@ class ExploreHomeScreen extends StatelessWidget {
           ): 0.0.sbH,
           model.showOutOfInteraction? OutOfInteractionOverLay(
             closeModal: model.stopOutOfInteraction,
-            goToAddInteractions: model.goToAssets,
+            goToAddInteractions: ()=> model.assetsView(model.currentIndex),
           ): 0.0.sbH,
         ],
       ),
@@ -294,143 +314,172 @@ class RecommendViewState extends State<RecommendView> with SingleTickerProviderS
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: height(context),
-      width: width(context),
-      margin: 8.sp.padH,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(30.sp),
-        image: widget.isLoading && widget.length == 0 ? null : DecorationImage(
-            image: CachedNetworkImageProvider(
-                widget.recommend?.basicDetails?.uploads?[0] ?? ""
-            ),
-            fit: BoxFit.fill
-        ),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(30.sp),
-        child: Stack(
-          children: [
-            Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                    colors: [
-                      Colors.transparent,
-                      Color(0x98DA4D1F)
-                    ],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter
+    return GestureDetector(
+      onTap:()=> navigationService.navigateToWidget(ExplorePictureView(imageUrl: widget.recommend?.basicDetails?.uploads??[],)),
+      child: Hero(
+        tag: widget.recommend?.basicDetails?.uploads?.first??"",
+        child: Container(
+          height: height(context),
+          width: width(context),
+          margin: 8.sp.padH,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(30.sp),
+            image: widget.isLoading && widget.length == 0 ? null : DecorationImage(
+                image: CachedNetworkImageProvider(
+                    widget.recommend?.basicDetails?.uploads?.first ?? ""
                 ),
-              ),
-              child: Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [
-                        Colors.transparent,
-                        Colors.black45
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter
+                fit: BoxFit.cover
+            ),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(30.sp),
+            child: Stack(
+              children: [
+                Container(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                        colors: [
+                          Colors.transparent,
+                          Color(0x98DA4D1F)
+                        ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter
+                    ),
+                  ),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                          colors: [
+                            Colors.transparent,
+                            Colors.black45
+                          ],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter
+                      ),
+                    ),
+                    child: widget.isLoading && widget.length == 0
+                        ? const ShimmerCard()
+                        : Padding(
+                      padding: 16.sp.padA,
+                      child: Column(
+                        children: [
+                          Row(
+                            children: List.generate(
+                              widget.recommend?.basicDetails?.uploads?.length??0,
+                              (index) {
+                                return Expanded(
+                                  child: Container(
+                                    height: 4.sp,
+                                    margin: EdgeInsets.symmetric(
+                                      horizontal: 1.5.sp,
+                                      vertical: 3.sp,
+                                    ),
+                                    color: index == 0? primaryColor: Colors.white,
+                                  ),
+                                );
+                              }
+                            ),
+                          ),
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppText(
+                                  "${(widget.recommend?.name ?? "").split(" ").first}, ${widget.age}",
+                                  size: 31.sp,
+                                  align: TextAlign.start,
+                                  color: Colors.white,
+                                  isBold: true,
+                                ),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    SvgPicture.asset(
+                                      AppImages.materialPoint,
+                                      width: 13.09,
+                                      height: 16.36,
+                                      fit: BoxFit.cover,
+                                    ),
+                                    2.sp.sbW,
+                                    AppText(
+                                      "${widget.recommend?.materialPoints?.total ?? 0} ${LocaleData.materialPoints.convertString()}",
+                                      size: 10.sp,
+                                      color: Colors.white,
+                                      isBold: true,
+                                    )
+                                  ],
+                                ),
+                                widget.recommend?.basicDetails?.profileAudio != null? 10.sp.sbH: 0.0.sbH,
+                                widget.recommend?.basicDetails?.profileAudio != null? Row(
+                                  children: [
+                                    Expanded(child: SoundPlayer(url: widget.recommend?.basicDetails?.profileAudio,)),
+                                  ],
+                                ): 0.0.sbH,
+                                16.sp.sbH,
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    SvgPicture.asset(
+                                      AppImages.locationRed,
+                                      height: 16.sp,
+                                      width: 16.sp,
+                                    ),
+                                    10.sp.sbW,
+                                    AppText(widget.recommend?.basicDetails?.state ?? "", size: 13.sp, isBold: true, color: Colors.white,)
+                                  ],
+                                ),
+                                8.sp.sbH,
+                                Row(
+                                  children: [
+                                    AppCard(
+                                      expandable: true,
+                                      bordered: true,
+                                      borderWidth: 1.sp,
+                                      color: Colors.white.withOpacity(0.05),
+                                      borderColor: Colors.white,
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 8.0.sp, vertical: 2.sp
+                                      ),
+                                      child: AppText(
+                                        widget.recommend?.basicDetails?.religion == null ? "" : widget.religion,
+                                        size: 10.sp,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    5.sp.sbW,
+                                    AppCard(
+                                      expandable: true,
+                                      bordered: true,
+                                      borderWidth: 1.sp,
+                                      color: Colors.white.withOpacity(0.05),
+                                      borderColor: Colors.white,
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 8.0.sp, vertical: 2.sp
+                                      ),
+                                      child: AppText(
+                                        widget.recommend?.basicDetails?.profession ?? "",
+                                        size: 10.sp,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-                child: widget.isLoading && widget.length == 0
-                    ? const ShimmerCard()
-                    : Padding(
-                  padding: 16.sp.padA,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AppText(
-                        "${(widget.recommend?.name ?? "").split(" ").first}, ${widget.age}",
-                        size: 31.sp,
-                        align: TextAlign.start,
-                        color: Colors.white,
-                        isBold: true,
-                      ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          SvgPicture.asset(
-                            AppImages.materialPoint,
-                            width: 13.09,
-                            height: 16.36,
-                            fit: BoxFit.cover,
-                          ),
-                          2.sp.sbW,
-                          AppText(
-                            "${widget.recommend?.materialPoints?.total ?? 0} ${LocaleData.materialPoints.convertString()}",
-                            size: 10.sp,
-                            color: Colors.white,
-                            isBold: true,
-                          )
-                        ],
-                      ),
-                      widget.recommend?.basicDetails?.profileAudio != null? 10.sp.sbH: 0.0.sbH,
-                      widget.recommend?.basicDetails?.profileAudio != null? Row(
-                        children: [
-                          Expanded(child: SoundPlayer(url: widget.recommend?.basicDetails?.profileAudio,)),
-                        ],
-                      ): 0.0.sbH,
-                      16.sp.sbH,
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          SvgPicture.asset(
-                            AppImages.locationRed,
-                            height: 16.sp,
-                            width: 16.sp,
-                          ),
-                          10.sp.sbW,
-                          AppText(widget.recommend?.basicDetails?.state ?? "", size: 13.sp, isBold: true, color: Colors.white,)
-                        ],
-                      ),
-                      8.sp.sbH,
-                      Row(
-                        children: [
-                          AppCard(
-                            expandable: true,
-                            bordered: true,
-                            borderWidth: 1.sp,
-                            color: Colors.white.withOpacity(0.05),
-                            borderColor: Colors.white,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 8.0.sp, vertical: 2.sp
-                            ),
-                            child: AppText(
-                              widget.recommend?.basicDetails?.religion == null ? "" : widget.religion,
-                              size: 10.sp,
-                              color: Colors.white,
-                            ),
-                          ),
-                          5.sp.sbW,
-                          AppCard(
-                            expandable: true,
-                            bordered: true,
-                            borderWidth: 1.sp,
-                            color: Colors.white.withOpacity(0.05),
-                            borderColor: Colors.white,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 8.0.sp, vertical: 2.sp
-                            ),
-                            child: AppText(
-                              widget.recommend?.basicDetails?.profession ?? "",
-                              size: 10.sp,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                ),
-              ),
+                isWaving || isFlower || isHeart
+                    ? AnimatedSvgWidget(svg: isWaving ? AppImages.justWave : isFlower ? AppImages.justRose : AppImages.justHeart,)
+                    : 0.0.sbH
+              ],
             ),
-            isWaving || isFlower || isHeart
-                ? AnimatedSvgWidget(svg: isWaving ? AppImages.justWave : isFlower ? AppImages.justRose : AppImages.justHeart,)
-                : 0.0.sbH
-          ],
+          ),
         ),
       ),
     );

@@ -118,7 +118,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                   4.sp.sbH,
-                  const Divider(),
+                  Divider(color: Theme.of(context).dividerColor,),
                   4.sp.sbH,
                   Padding(
                     padding: 16.sp.padH,
@@ -157,7 +157,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                   4.sp.sbH,
-                  const Divider(),
+                  Divider(color: Theme.of(context).dividerColor,),
                   // 4.sp.sbH,
                   // Padding(
                   //   padding: 16.sp.padH,
@@ -288,7 +288,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                   4.sp.sbH,
-                  const Divider(),
+                  Divider(color: Theme.of(context).dividerColor,),
                   4.sp.sbH,
                   Padding(
                     padding: 16.sp.padH,

@@ -6,7 +6,7 @@ class User {
   String? phoneNumber;
   String? name;
   String? gender;
-  int? profileVisibility;
+  num? profileVisibility;
   String? plan;
   bool? deleted;
   bool? phoneNumberVerified;
@@ -69,63 +69,22 @@ class User {
   }
 }
 
-class AdvancedDetails {
-  String? id;
-  String? userId;
-  String? highestEducationLevel;
-  String? school;
-  String? drinks;
-  String? smokes;
-  String? likesPets;
-  int? completion;
-  String? createdAt;
-  String? updatedAt;
-
-  AdvancedDetails({this.id, this.userId, this.highestEducationLevel, this.school, this.drinks, this.smokes, this.likesPets, this.completion, this.createdAt, this.updatedAt});
-
-  AdvancedDetails.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    userId = json['userId'];
-    highestEducationLevel = json['highestEducationLevel'];
-    school = json['school'];
-    drinks = json['drinks'];
-    smokes = json['smokes'];
-    likesPets = json['likesPets'];
-    completion = json['completion'];
-    createdAt = json['createdAt'];
-    updatedAt = json['updatedAt'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['userId'] = this.userId;
-    data['highestEducationLevel'] = this.highestEducationLevel;
-    data['school'] = this.school;
-    data['drinks'] = this.drinks;
-    data['smokes'] = this.smokes;
-    data['likesPets'] = this.likesPets;
-    data['completion'] = this.completion;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    return data;
-  }
-}
-
 class MaterialPoints {
   String? id;
   String? userId;
-  Breakdown? breakdown;
-  int? total;
+  // Breakdown? breakdown;
+  num? total;
   String? createdAt;
   String? updatedAt;
 
-  MaterialPoints({this.id, this.userId, this.breakdown, this.total, this.createdAt, this.updatedAt});
+  MaterialPoints({this.id, this.userId,
+    // this.breakdown,
+    this.total, this.createdAt, this.updatedAt});
 
   MaterialPoints.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['userId'];
-    breakdown = json['breakdown'] != null ? new Breakdown.fromJson(json['breakdown']) : null;
+    // breakdown = json['breakdown'] != null ? new Breakdown.fromJson(json['breakdown']) : null;
     total = json['total'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
@@ -135,9 +94,9 @@ class MaterialPoints {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['userId'] = this.userId;
-    if (this.breakdown != null) {
-      data['breakdown'] = this.breakdown!.toJson();
-    }
+    // if (this.breakdown != null) {
+    //   data['breakdown'] = this.breakdown!.toJson();
+    // }
     data['total'] = this.total;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
@@ -149,7 +108,7 @@ class GestureOverview {
   String? id;
   String? userId;
   Breakdown? breakdown;
-  int? total;
+  num? total;
   String? lastReplenishDate;
   String? createdAt;
   String? updatedAt;
@@ -182,16 +141,24 @@ class GestureOverview {
 }
 
 class Breakdown {
-  int? rose;
-  int? wave;
-  int? heart;
+  num? rose;
+  num? wave;
+  num? heart;
+  num? loving;
+  num? charming;
 
-  Breakdown({this.rose, this.wave, this.heart});
+  Breakdown({
+    this.rose, this.wave,
+    this.charming, this.loving,
+    this.heart
+  });
 
   Breakdown.fromJson(Map<String, dynamic> json) {
     rose = json['rose'];
     wave = json['wave'];
     heart = json['heart'];
+    charming = json['charming'];
+    loving = json['loving'];
   }
 
   Map<String, dynamic> toJson() {
@@ -199,6 +166,8 @@ class Breakdown {
     data['rose'] = this.rose;
     data['wave'] = this.wave;
     data['heart'] = this.heart;
+    data['loving'] = this.loving;
+    data['charming'] = this.charming;
     return data;
   }
 }
