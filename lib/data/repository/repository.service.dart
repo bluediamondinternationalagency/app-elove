@@ -23,6 +23,7 @@ import '../model/get-feed-response.dart';
 import '../model/image-upload-response.dart';
 import '../model/login.model.dart';
 import '../model/match-response.dart';
+import '../model/material-point-response.dart';
 import '../model/notification-response.dart';
 import '../model/recieved-match-request.dart';
 import '../model/recommendation-response.dart';
@@ -368,6 +369,30 @@ class Repository {
 
   Future<Either<ResModel, GetFeedResponse>> getAllFeeds({int? page, int? limit}) async {
     return await _feedService.getAllFeeds(page: page, limit: limit);
+  }
+
+  Future<Either<ResModel, List<MaterialPointResponse>>> getMaterialPoints() async {
+    var res = await _feedService.getMaterialPoints();
+    if(res.isRight()){
+      await storeMaterialPoints(res.asRight());
+    }
+    return res;
+  }
+
+  storeMaterialPoints(List<MaterialPointResponse> response) async {
+    debugPrint("Store Material Point");
+    await storageService.storeItem(
+        key: "MATERIALPOINTS", value: getMaterialPointResponseListToJson(response));
+  }
+
+  Future<List<MaterialPointResponse>?> getLocalMaterialPoints() async {
+    String? data = await storageService.readItem(key: "MATERIALPOINTS");
+    if(data!=null){
+      List<MaterialPointResponse> dataResponse = getMaterialPointResponseListFromJson(data);
+      return dataResponse;
+    }else{
+      return null;
+    }
   }
 
   Future<Either<ResModel, GetAnswerResponse>> getAnswersForFeed(String id, {int? page, int? limit}) async {

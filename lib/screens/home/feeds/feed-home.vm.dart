@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../base.vm.dart';
 import 'activity/activity.ui.dart';
+import 'leader-board/leader-board.ui.dart';
+import 'material-point/material-point.ui.dart';
 
 class FeedHomeViewModel extends BaseViewModel {
 
@@ -29,11 +31,7 @@ class FeedHomeViewModel extends BaseViewModel {
 
   List<Widget> screens = [
     const ActivityScreen(),
-    Scaffold(
-      backgroundColor: Colors.green,
-    ),
-    Scaffold(
-      backgroundColor: Colors.yellow,
-    ),
+    const MaterialPointHomeScreen(),
+    const LeaderBoardHomeScreen(),
   ];
 }

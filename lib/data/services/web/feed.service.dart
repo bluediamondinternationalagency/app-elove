@@ -10,6 +10,7 @@ import '../../model/default.model.dart';
 import '../../model/get-answer-response.dart';
 import '../../model/get-chellenges-responses.dart';
 import '../../model/get-feed-response.dart';
+import '../../model/material-point-response.dart';
 import 'base.api.service.dart';
 
 class FeedServices {
@@ -44,6 +45,17 @@ class FeedServices {
     try {
       Response response = await connect().post("challenges/daily/claim/$id");
       return Right(ResModel.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, List<MaterialPointResponse>>> getMaterialPoints() async {
+    try {
+      Response response = await connect().get("material-points/categories");
+      return Right(getMaterialPointResponseListFromJson(jsonEncode(jsonDecode(response.data))));
     } on DioError catch (e) {
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {

@@ -28,6 +28,8 @@ import 'screens/home/feeds/activity/activity.vm.dart';
 import 'screens/home/feeds/activity/create-feed/create-feed.vm.dart';
 import 'screens/home/feeds/activity/feed-details/feed-details.vm.dart';
 import 'screens/home/feeds/feed-home.vm.dart';
+import 'screens/home/feeds/leader-board/leader-board.vm.dart';
+import 'screens/home/feeds/material-point/material-point.vm.dart';
 import 'screens/home/match/match.vm.dart';
 import 'screens/home/notification/notification.vm.dart';
 import 'screens/home/profile/advance-profile/advance.profile.home.vm.dart';
@@ -81,4 +83,6 @@ registerViewModel(){
   locator.registerFactory<ActivityViewModel>(() => ActivityViewModel());
   locator.registerFactory<FeedDetailViewModel>(() => FeedDetailViewModel());
   locator.registerFactory<CreateFeedViewModel>(() => CreateFeedViewModel());
+  locator.registerFactory<LeaderBoardViewModel>(() => LeaderBoardViewModel());
+  locator.registerFactory<MaterialPointViewModel>(() => MaterialPointViewModel());
 }

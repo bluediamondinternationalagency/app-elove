@@ -9,8 +9,14 @@ class AppImages {
   static const basics = 'assets/image/basics.png';
   static const becomePremium = 'assets/image/become_premium.png';
   static const advances = 'assets/image/advances.png';
+  static const backgroundLeaderBoard = 'assets/image/back-lead.png';
   static const doubleTicks = 'assets/image/double-tick.png';
   static const flutterwave = 'assets/image/flutterwave.png';
+  static const romantic = 'assets/image/romantic.png';
+  static const purpose = 'assets/image/purpose.png';
+
+  //romantic.png
+  // purpose.png
 
   // SVG
   static const checkMarkLarge = 'assets/svg/check_mark.svg';
@@ -30,6 +36,10 @@ class AppImages {
   static const explore = 'assets/svg/explore_inactive.svg';
   static const logOut = 'assets/svg/logout.svg';
   static const exploreActive = 'assets/svg/explore_a.svg';
+  static const award = 'assets/svg/award.svg';
+  static const board = 'assets/svg/board.svg';
+  static const crown = 'assets/svg/crown.svg';
+  static const materialStar = 'assets/svg/material-star.svg';
   static const feed = 'assets/svg/feeds.svg';
   static const feedActive = 'assets/svg/feeds_ac.svg';
   static const wave = 'assets/svg/wave.svg';
