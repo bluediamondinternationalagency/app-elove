@@ -462,7 +462,7 @@ class ChatServices extends ChangeNotifier {
         viewed: false,
         type: type ?? "text",
         matchId: matchID,
-        timestamp: Utils.dateTimeToUtcTimestamp(DateTime.now()),
+        timestamp: Utils.dateTimeToUtcTimestamp(DateTime.now().add(const Duration(hours: 1))),
         received: false
     );
 

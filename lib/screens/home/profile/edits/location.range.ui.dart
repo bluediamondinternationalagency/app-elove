@@ -163,6 +163,7 @@ class RangeSliderWidget extends StatefulWidget {
   final double max;
   final double lowerValue;
   final double upperValue;
+  final String? text;
   final Function(double, double) onChanged;
 
   RangeSliderWidget({
@@ -170,7 +171,7 @@ class RangeSliderWidget extends StatefulWidget {
     required this.max,
     required this.lowerValue,
     required this.upperValue,
-    required this.onChanged,
+    required this.onChanged, this.text,
   });
 
   @override
@@ -193,12 +194,15 @@ class _RangeSliderWidgetState extends State<RangeSliderWidget> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            AppText("Age: ${_lowerValue.round()}", size: 12.sp, weight: FontWeight.w600),
-            AppText("To: ${_upperValue.round()}", size: 12.sp, weight: FontWeight.w600,),
-          ],
+        Padding(
+          padding: 16.sp.padH,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              AppText("${widget.text != null? "": "Age: "}${_lowerValue.round()}${widget.text??""}", size: 12.sp, weight: FontWeight.w600),
+              AppText("To: ${_upperValue.round()}", size: 12.sp, weight: FontWeight.w600,),
+            ],
+          ),
         ),
         SliderTheme(
           data: SliderThemeData(

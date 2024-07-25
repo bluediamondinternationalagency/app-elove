@@ -215,34 +215,6 @@ class ChatViewModel extends BaseViewModel{
 
   }
 
-
-  // messageSent() async {
-  //   ChatServices.socket!.on('sendMessage', (){});
-  // }
-
-  sendMessageChange({String? type, String? url }) async {
-    if(textController.text.trim().isNotEmpty){
-
-
-
-      Map<String, dynamic> datas = {
-        "tempId": "ieijmwjdnmimurhfmivifmjri",
-        "recipientId": match.id,
-        "type": "text",
-        "content": {
-          "message": textController.text.trim()
-        }
-      };
-
-      chatService.socket!.emit('sendMessage', datas);
-
-      _scrollDown();
-
-      textController.clear();
-
-    }
-  }
-
   String onlineStatus = "";
   
   getOnlineStatus()async{

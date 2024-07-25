@@ -43,7 +43,7 @@ class _ExplorePictureViewState extends State<ExplorePictureView> {
                       image: CachedNetworkImageProvider(
                           widget.imageUrl[i]
                       ),
-                      fit: BoxFit.contain
+                      fit: BoxFit.cover
                     )
                   ),
                 ),

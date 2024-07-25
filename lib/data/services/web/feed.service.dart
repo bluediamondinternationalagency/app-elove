@@ -10,6 +10,7 @@ import '../../model/default.model.dart';
 import '../../model/get-answer-response.dart';
 import '../../model/get-chellenges-responses.dart';
 import '../../model/get-feed-response.dart';
+import '../../model/get-leasderboard-response.dart';
 import '../../model/material-point-response.dart';
 import 'base.api.service.dart';
 
@@ -20,8 +21,23 @@ class FeedServices {
       Response response = await connect().get("challenges/daily");
       return Right(getChallengesListFromJson(jsonEncode(jsonDecode(response.data))));
     } on DioError catch (e) {
+      print(e);
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
+      print(e);
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, List<GetLeaderBoardResponse>>> getLeaderBoardData() async {
+    try {
+      Response response = await connect().get("challenges/leaderboard/active");
+      return Right(getGetLeaderBoardListFromJson(jsonEncode(jsonDecode(response.data))));
+    } on DioError catch (e) {
+      print(e);
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      print(e);
       return Left(ResModel(message: e.toString()));
     }
   }

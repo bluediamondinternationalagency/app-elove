@@ -106,6 +106,7 @@ class ExploreHomeScreen extends StatelessWidget {
                       10.sp.sbW,
                       AppCard(
                         bordered: true,
+                        onTap: model.goToFilter,
                         borderColor: Theme.of(context).textTheme.bodyMedium?.color,
                         radius: 40,
                         padding: 12.0.padA,
@@ -130,8 +131,8 @@ class ExploreHomeScreen extends StatelessWidget {
             body: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                20.sp.sbH,
-                SizedBox(
+                !model.isLoading && model.questions.isEmpty ? 0.0.sbH : 20.sp.sbH,
+                !model.isLoading && model.questions.isEmpty ? 0.0.sbH : SizedBox(
                   height: 59.sp,
                   width: width(context),
                   child: model.isLoading && model.questions.isEmpty?
@@ -183,9 +184,15 @@ class ExploreHomeScreen extends StatelessWidget {
                   child: PageView.builder(
                     controller: model.pageController,
                     onPageChanged: model.changeRecommendation,
-                    itemCount: model.isLoading && model.recommendations.isEmpty? 3 : model.recommendations.length + 1,
+                    itemCount: model.isLoading && model.recommendations.isEmpty? 3 : model.recommendations.length,
                     itemBuilder: (_, i){
-                      return model.isLoading && model.recommendations.isEmpty? AppCard(
+                      return !model.isLoading && model.recommendations.isEmpty? Center(
+                        child: AppText(
+                          "No Recommendation at the moment",
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ):
+                      model.isLoading && model.recommendations.isEmpty? AppCard(
                         heights: height(context),
                         widths: width(context),
                         borderRadius: BorderRadius.circular(30.sp),
@@ -198,13 +205,14 @@ class ExploreHomeScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20.sp),
                           child: const ShimmerCard()),
                       )
-                      : i == model.recommendations.length?
-                      AppCard(
-                        color: Theme.of(context).disabledColor.withOpacity(0.3),
-                        borderRadius:  BorderRadius.circular(30.sp),
-                        margin: 8.sp.padH,
-                        padding: 0.0.padA,
-                      ):
+                      :
+                      // i == model.recommendations.length?
+                      // AppCard(
+                      //   color: Theme.of(context).disabledColor.withOpacity(0.3),
+                      //   borderRadius:  BorderRadius.circular(30.sp),
+                      //   margin: 8.sp.padH,
+                      //   padding: 0.0.padA,
+                      // ):
                       RecommendView(
                         key: model.recommendViewKeys[i],
                         recommend: model.recommendations[i],

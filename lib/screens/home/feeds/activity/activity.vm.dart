@@ -23,14 +23,25 @@ class ActivityViewModel extends BaseViewModel {
   }
 
   bool isNowLoading = false;
+  bool isChallengeLoading = false;
 
   startNewLoader()async{
     isNowLoading = true;
     notifyListeners();
   }
 
+  startChallengeLoader()async{
+    isChallengeLoading = true;
+    notifyListeners();
+  }
+
   stopNewLoader()async{
     isNowLoading = false;
+    notifyListeners();
+  }
+
+  stopChallengeLoader()async{
+    isChallengeLoading = false;
     notifyListeners();
   }
 
@@ -54,10 +65,8 @@ class ActivityViewModel extends BaseViewModel {
   }
 
   init()async{
-    startLoader();
     getFeeds();
-    await getChallenges();
-    stopLoader();
+    getChallenges();
   }
 
   goToCreate()async{
@@ -69,32 +78,42 @@ class ActivityViewModel extends BaseViewModel {
   }
 
   getChallenges()async{
+    startChallengeLoader();
     try{
       var res = await repository.getAllDailyChallenges();
       if(res.isRight()){
-        challenges = res.asRight();
-        if(challenges.isEmpty){
-          await getTotalPoint();
+        List<GetChallengesResponse> challenged  = res.asRight();
+        if(challenged.isNotEmpty){
+          for(var challenge in challenged){
+            if(challenge.active == true){
+              challenges.add(challenge);
+            }
+          }
         }
       }
       notifyListeners();
+      stopChallengeLoader();
     }catch(err){
       print(err);
       notifyListeners();
+      stopChallengeLoader();
     }
   }
 
   getFeeds()async{
+    startLoader();
     try{
       var res = await repository.getAllFeeds();
       if(res.isRight()){
         List<Questions> questionaire = res.asRight().questions??[];
         questions = questionaire.where((q) => q.state == "APPROVED" || (q.state == "SUBMITTED" && q.author?.id == userService.user.id)).toList();
       }
+      stopLoader();
       notifyListeners();
     }catch(err){
       print(err);
       notifyListeners();
+      stopLoader();
     }
   }
 

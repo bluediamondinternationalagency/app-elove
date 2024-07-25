@@ -17,6 +17,7 @@ import '../feeds/activity/feed-details/feed-details.ui.dart';
 import '../profile/profile.home.ui.dart';
 import '../profile/setting/setting.ui.dart';
 import 'explore.ui.dart';
+import 'filter/filter.ui.dart';
 
 class ExploreHomeViewModel extends BaseViewModel {
   RecommendationResponse recommendationResponse = RecommendationResponse();
@@ -25,6 +26,10 @@ class ExploreHomeViewModel extends BaseViewModel {
   var pageController = PageController(initialPage: 0, viewportFraction: 0.8);
 
   var flowerTextController = TextEditingController();
+
+  goToFilter()async{
+    navigationService.navigateToWidget(const FilterScreen());
+  }
 
   getFeeds()async{
     try{

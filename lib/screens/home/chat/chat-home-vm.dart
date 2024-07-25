@@ -30,7 +30,7 @@ class ChatHomeViewModel extends BaseViewModel{
   }
 
   goToChat(MatchResponse match)async{
-    navigationService.navigateToWidget(ChatScreen(match: match,));
+    navigationService.navigateToWidget(ChatScreen(match: match,)).whenComplete(init);
   }
 
   List<MatchResponse> matchResponses = [];

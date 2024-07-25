@@ -34,7 +34,7 @@ class Questions {
   String? content;
   String? state;
   bool? postedByAdmin;
-  Null? reviewerId;
+  String? reviewerId;
   String? authorId;
   String? userId;
   String? createdAt;

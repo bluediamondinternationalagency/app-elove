@@ -63,8 +63,10 @@ class AppImages {
   static const tick = 'assets/svg/tick.svg';
   static const loading = 'assets/svg/loading.svg';
   static const isRecording = 'assets/svg/is_recording.svg';
+  static const claimed = 'assets/svg/claimed.svg';
   static const startRecording = 'assets/svg/start_recording.svg';
   static const doubleTick = 'assets/svg/double-tick.svg';
+  static const history = 'assets/svg/history.svg';
   static const notificationActive = 'assets/svg/notification_a.svg';
   static const pic1 = 'https://s3-alpha-sig.figma.com/img/d67f/54dd/870828eb512d701ecc33feb9c71d6646?Expires=1717372800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=Dgr9MXhlPeL5RyTiE4m~WcrlxmN90b1K0zZNv9MjjaKyPrq2zcpbVqwZWD1DydedCtO1iydOJlOzQRVTojWG9GMwUKxDPLVSQI-zazujIq6H~PgYw2KE0xBegNwezt36NZH0jjB1q4cvhWmfpi9EaNzzoc1exIyvzBefCNKlkzDmk15rZjr2S4k36Kr8jL1lFEFCFYMa1Z3S-hpZ~btFRRTi9OUIwfU2iXjUMCrU~-uS6DJ2CMwWniYon-FKPOI2QuNwEZcvi4D6zXBADXo11r2jf1KYf~DjNt4vBVLSgMWb5kkFNcoOLlQFVbFyYNtUcaJCxLbw7uKosHEulCSgVQ__';
   static const pic2 ='https://s3-alpha-sig.figma.com/img/9aa5/6766/fc589aef71a434e396c3b39e7b53e210?Expires=1717372800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=H3Fxgfwn43e1VsmcqsRGX6GPwxRtG8sJC60SFb-C7-yS2Ob2-i4byEbfbJ0m4ajo3-G3F0cv96CbsYuzFT69Cg1wS5SbK7Chw-j5KbW-uXl6~8LsvFziGGIn-mh0cuhxp91o0oVmQE320saohCYZx9jNStVDXMDK0mOCGa5gEhH6npSk4pndJ6M~wt8pZM0dCAq9ohlpyCeShLbec1y~MB0IZU1xspy57AnA6UDgqskZZd9uJzN6~0RW1zPd427yiiK-n~0j7lZdn3kthHybGfhZcPid~ihICogSVGNq8beEVX0WnEBH8rOKxXu2Qqqsd6Agi58YcO0vt5xdEniCvg__';

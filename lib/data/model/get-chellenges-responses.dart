@@ -4,6 +4,55 @@ List<GetChallengesResponse> getChallengesListFromJson(String str) =>
     List<GetChallengesResponse>.from(
         json.decode(str).map((x) => GetChallengesResponse.fromJson(x)));
 
+// class GetChallengesResponse {
+//   String? id;
+//   String? userId;
+//   String? challengeId;
+//   int? actionCount;
+//   bool? completed;
+//   bool? claimed;
+//   String? createdAt;
+//   Challenge? challenge;
+//
+//   GetChallengesResponse(
+//       {this.id,
+//         this.userId,
+//         this.challengeId,
+//         this.actionCount,
+//         this.completed,
+//         this.claimed,
+//         this.createdAt,
+//         this.challenge});
+//
+//   GetChallengesResponse.fromJson(Map<String, dynamic> json) {
+//     id = json['id'];
+//     userId = json['userId'];
+//     challengeId = json['challengeId'];
+//     actionCount = json['actionCount'];
+//     completed = json['completed'];
+//     claimed = json['claimed'];
+//     createdAt = json['createdAt'];
+//     challenge = json['challenge'] != null
+//         ? new Challenge.fromJson(json['challenge'])
+//         : null;
+//   }
+//
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = new Map<String, dynamic>();
+//     data['id'] = this.id;
+//     data['userId'] = this.userId;
+//     data['challengeId'] = this.challengeId;
+//     data['actionCount'] = this.actionCount;
+//     data['completed'] = this.completed;
+//     data['claimed'] = this.claimed;
+//     data['createdAt'] = this.createdAt;
+//     if (this.challenge != null) {
+//       data['challenge'] = this.challenge!.toJson();
+//     }
+//     return data;
+//   }
+// }
+
 class GetChallengesResponse {
   String? id;
   String? title;
@@ -60,3 +109,4 @@ class GetChallengesResponse {
     return data;
   }
 }
+

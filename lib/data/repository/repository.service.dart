@@ -20,6 +20,7 @@ import '../model/get-answer-response.dart';
 import '../model/get-chat-response.dart';
 import '../model/get-chellenges-responses.dart';
 import '../model/get-feed-response.dart';
+import '../model/get-leasderboard-response.dart';
 import '../model/image-upload-response.dart';
 import '../model/login.model.dart';
 import '../model/match-response.dart';
@@ -358,6 +359,10 @@ class Repository {
 
   Future<Either<ResModel, CreatePostResponse>> createFeedPost({required String content}) async {
     return await _feedService.createFeedPost(content: content);
+  }
+
+  Future<Either<ResModel, List<GetLeaderBoardResponse>>> getLeaderBoardData() async {
+    return await _feedService.getLeaderBoardData();
   }
 
   Future<Either<ResModel, ResModel>> buyRose({

@@ -25,7 +25,7 @@ class ActivityScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseView<ActivityViewModel>(
       onModelReady: (m)=> m.init(),
-      builder: (_context, model, theme, child)=> Scaffold(
+      builder: (_, model, theme, child)=> Scaffold(
         body: Stack(
           children: [
             Padding(
@@ -66,7 +66,7 @@ class ActivityScreen extends StatelessWidget {
                                   ),
                                   2.sp.sbW,
                                   AppText(
-                                    "${model.totalMaterialPoint} ${LocaleData.materialPoints.convertString()}",
+                                    "${model.userService.user.materialPoints?.total} ${LocaleData.materialPoints.convertString()}",
                                     size: 10.sp,
                                     weight: FontWeight.w700,
                                   )
@@ -96,28 +96,31 @@ class ActivityScreen extends StatelessWidget {
                                 size: 10.sp,
                               ),
                               16.sp.sbH,
-                              model.isLoading && model.challenges.isEmpty? ListView.builder(
+                              !model.isChallengeLoading && model.challenges.isEmpty?
+                              Container(
+                                padding: EdgeInsets.only(
+                                    top: 15.sp,
+                                    bottom: 10.sp
+                                ),
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    top: BorderSide(
+                                      color: const Color(0x5A535366),
+                                      width: 0.4.sp,
+                                    ),
+                                  ),
+                                ),
+                                child: const Center(
+                                  child: AppText("No challenge added for today"),
+                                ),
+                              ):
+                              model.isChallengeLoading && model.challenges.isEmpty?
+                              ListView.builder(
                                 itemCount: 3,
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
                                 itemBuilder: (_, i){
-                                  return !model.isLoading && model.challenges.isEmpty? Container(
-                                    padding: EdgeInsets.only(
-                                        top: 15.sp,
-                                        bottom: 10.sp
-                                    ),
-                                    decoration: BoxDecoration(
-                                      border: Border(
-                                        top: BorderSide(
-                                          color: Color(0x5A535366),
-                                          width: 0.4.sp,
-                                        ),
-                                      ),
-                                    ),
-                                    child: const Center(
-                                      child: AppText("No challenge yet"),
-                                    ),
-                                  ): Container(
+                                  return Container(
                                     padding: EdgeInsets.only(
                                         top: 15.sp,
                                         bottom: 10.sp
@@ -184,6 +187,8 @@ class ActivityScreen extends StatelessWidget {
                                             ],
                                           ),
                                         ),
+                                        // model.isNowLoading? AppText("loading...", size: 10.sp,): model.challenges[i].claimed==true?
+                                        // SvgPicture.asset(AppImages.claimed) : model.challenges[i].completed==true?
                                         AppCard(
                                           expandable: true,
                                           onTap: ()=> model.claimChallenges(model.challenges[i].id??""),
@@ -200,6 +205,7 @@ class ActivityScreen extends StatelessWidget {
                                             ],
                                           ),
                                         )
+                                            // :0.0.sbW
                                       ],
                                     ),
                                   );
@@ -384,12 +390,12 @@ class ActivityScreen extends StatelessWidget {
                 ),
               ),
             ),
-            model.isNowLoading? Container(
-              height: height(context),
-              width: width(context),
-              color: Theme.of(context).cardColor.withOpacity(0.3),
-              child: const SmallLoader(),
-            ): 0.0.sbH
+            // model.isNowLoading? Container(
+            //   height: height(context),
+            //   width: width(context),
+            //   color: Theme.of(context).cardColor.withOpacity(0.3),
+            //   child: const SmallLoader(),
+            // ): 0.0.sbH
           ],
         ),
       ),

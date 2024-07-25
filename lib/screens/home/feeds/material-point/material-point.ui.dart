@@ -84,7 +84,7 @@ class MaterialPointHomeScreen extends StatelessWidget {
                       ):
                       model.isLoading && model.materials.isEmpty?
                       ListView.builder(
-                          itemCount: model.materials.length,
+                          itemCount: 3,
                           // shrinkWrap: true,
                           scrollDirection: Axis.horizontal,
                           itemBuilder: (_, i){

@@ -393,7 +393,7 @@ class _CustomPhoneNumberInputState extends State<CustomPhoneNumberInput> {
 class NewDropDownSelect extends StatelessWidget {
   final String? hintText;
   final String? hint;
-  final double? height;
+  final double? heights;
   final double? textSize;
   final Color? hintColor;
   final Widget? prefix;
@@ -407,7 +407,7 @@ class NewDropDownSelect extends StatelessWidget {
     this.hint,
     this.value,
     this.items,
-    this.onChanged, this.validator, this.inputFormatters, this.height, this.textSize, this.hintColor, this.prefix})
+    this.onChanged, this.validator, this.inputFormatters, this.heights, this.textSize, this.hintColor, this.prefix})
       : super(key: key);
 
   @override
