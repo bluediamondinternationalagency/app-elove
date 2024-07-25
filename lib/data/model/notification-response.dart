@@ -106,6 +106,7 @@ enum NotificationEntity {
   sent_gesture,
   received_gesture,
   sent_match_request,
+  question_approved,
   received_match_request,
   rejected_match_request,
   purchased_rose,
@@ -123,6 +124,8 @@ extension NotificationEntityExtension on NotificationEntity {
         return 'Sent Match Request';
       case NotificationEntity.received_match_request:
         return 'Received Match Request';
+      case NotificationEntity.question_approved:
+        return 'Question Approved';
       case NotificationEntity.rejected_match_request:
         return 'Rejected Match Request';
       case NotificationEntity.purchased_rose:

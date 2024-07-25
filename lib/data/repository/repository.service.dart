@@ -21,6 +21,7 @@ import '../model/get-chat-response.dart';
 import '../model/get-chellenges-responses.dart';
 import '../model/get-feed-response.dart';
 import '../model/get-leasderboard-response.dart';
+import '../model/get-vote-response.dart';
 import '../model/image-upload-response.dart';
 import '../model/login.model.dart';
 import '../model/match-response.dart';
@@ -382,6 +383,32 @@ class Repository {
       await storeMaterialPoints(res.asRight());
     }
     return res;
+  }
+
+  Future<Either<ResModel, List<Leaderboard>>> getLeaderVotesData({required String id, int? page, int? limit}) async {
+    var res = await _feedService.getLeaderVotesData(id: id, page: page, limit: limit);
+    if(res.isRight()){
+      if(res.asRight().isNotEmpty){
+        await storeLeaderVotes(res.asRight(), id);
+      }
+    }
+    return res;
+  }
+
+  storeLeaderVotes(List<Leaderboard> response, String id) async {
+    debugPrint("Store Vote Data");
+    await storageService.storeItem(
+      key: "LEADERBOARD/VOTES/$id", value: getAllGetLeaderVoteResponseDataListToString(response));
+  }
+
+  Future<List<Leaderboard>?> getLocalLeaderVotes(String id) async {
+    String? data = await storageService.readItem(key: "LEADERBOARD/VOTES/$id");
+    if(data!=null){
+      List<Leaderboard> dataResponse = getGetLeaderVoteListFromJson(data);
+      return dataResponse;
+    }else{
+      return null;
+    }
   }
 
   storeMaterialPoints(List<MaterialPointResponse> response) async {

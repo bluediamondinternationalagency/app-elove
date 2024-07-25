@@ -187,11 +187,12 @@ class ActivityScreen extends StatelessWidget {
                                             ],
                                           ),
                                         ),
-                                        // model.isNowLoading? AppText("loading...", size: 10.sp,): model.challenges[i].claimed==true?
+                                        model.isNowLoading && model.clamingIndex == i? AppText("loading...", size: 10.sp,):
+                                        // model.challenges[i].claimed==true?
                                         // SvgPicture.asset(AppImages.claimed) : model.challenges[i].completed==true?
                                         AppCard(
                                           expandable: true,
-                                          onTap: ()=> model.claimChallenges(model.challenges[i].id??""),
+                                          onTap: ()=> model.claimChallenges(model.challenges[i].id??"", i),
                                           radius: 6.sp,
                                           backgroundColor: primaryColor,
                                           heights: 20.sp,

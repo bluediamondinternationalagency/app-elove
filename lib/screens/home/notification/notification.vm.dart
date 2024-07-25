@@ -8,8 +8,8 @@ import '../match/components/recieve-wave.ui.dart';
 
 class NotificationViewModel extends BaseViewModel {
 
-  navigateToSenderWave(User user, String type)async{
-    navigationService.navigateToWidget(ReceivedWaveScreen(sender: user, type: type,));
+  navigateToSenderWave(User user, String type, int index)async{
+    navigationService.navigateToWidget(ReceivedWaveScreen(sender: user, type: type, index: index,));
   }
 
 }

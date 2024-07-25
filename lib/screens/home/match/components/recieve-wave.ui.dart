@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,8 +22,9 @@ import 'pending.profile.ui.dart';
 
 class ReceivedWaveScreen extends StatelessWidget {
   final User sender;
+  final int index;
   final String type;
-  const ReceivedWaveScreen({super.key, required this.sender, required this.type});
+  const ReceivedWaveScreen({super.key, required this.sender, required this.type, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -44,16 +46,19 @@ class ReceivedWaveScreen extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Container(
-                                height: (172/844)*height(context),
-                                width: (146/390)*width(context),
-                                // margin: 12.sp.padA,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14.sp),
-                                    image: DecorationImage(
-                                        image: CachedNetworkImageProvider(sender.basicDetails?.profileImage??sender.basicDetails?.uploads?[0]??""),
-                                        fit: BoxFit.cover
-                                    )
+                              Hero(
+                                tag: (sender.id??"")+index.toString(),
+                                child: Container(
+                                  height: (172/844)*height(context),
+                                  width: (146/390)*width(context),
+                                  // margin: 12.sp.padA,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(14.sp),
+                                      image: DecorationImage(
+                                          image: CachedNetworkImageProvider(sender.basicDetails?.profileImage??sender.basicDetails?.uploads?[0]??""),
+                                          fit: BoxFit.cover
+                                      )
+                                  ),
                                 ),
                               ),
                               10.sp.sbH,

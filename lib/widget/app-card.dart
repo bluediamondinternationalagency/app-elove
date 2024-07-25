@@ -70,16 +70,19 @@ class AppCard extends StatelessWidget {
             : null
         ),
         margin: margin ?? 0.0.padH,
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: borderRadius?? BorderRadius.circular(radius ?? 16),
-            child: Container(
-              height: heights,
-              width: widths ?? (expandable == true ? null : width(context)),
-              padding: padding ?? 16.0.padA,
-              child: child,
+        child: ClipRRect(
+          borderRadius: borderRadius??  BorderRadius.circular(radius ?? 16),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: borderRadius?? BorderRadius.circular(radius ?? 16),
+              child: Container(
+                height: heights,
+                width: widths ?? (expandable == true ? null : width(context)),
+                padding: padding ?? 16.0.padA,
+                child: child,
+              ),
             ),
           ),
         ),

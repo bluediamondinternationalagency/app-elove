@@ -10,11 +10,12 @@ import 'package:r4m/widget/apptexts.dart';
 import 'package:r4m/widget/svg_builder.dart';
 
 import '../../../../data/cache/constants.dart';
+import '../../../../data/model/get-vote-response.dart';
 import '../../bottom.nav.ui.dart';
 
 class LeaderShareScreen extends StatelessWidget {
   final int index;
-  final Map<String, dynamic> data;
+  final Leaderboard data;
   const LeaderShareScreen({super.key, required this.index, required this.data});
 
   @override
@@ -76,13 +77,13 @@ class LeaderShareScreen extends StatelessWidget {
                             ),
                           ),
                           AppText(
-                            "${data["vote"]} votes",
+                            "${data.votes} votes",
                             size: 31.sp,
                             color: Colors.white,
                             weight: FontWeight.w700,
                           ),
                           AppText(
-                            "${data["name"]}",
+                            "${data.user?.name}",
                             size: 16.sp,
                             color: Colors.white,
                             weight: FontWeight.w700,

@@ -45,22 +45,34 @@ class ActivityViewModel extends BaseViewModel {
     notifyListeners();
   }
 
-  claimChallenges(String id)async{
+  int? clamingIndex;
+
+  statClaim(int index) {
+    clamingIndex = index;
+  }
+
+  claimChallenges(String id, int index)async{
+    statClaim(index);
     startNewLoader();
     try{
       var res = await repository.claimChallenge(id: id);
       if(res.isRight()){
         await getChallenges();
         showCustomToast(res.asRight().message??"", success: true);
+        clamingIndex = null;
       }else{
         showCustomToast(res.asLeft().message??"");
+        clamingIndex = null;
       }
+      clamingIndex = null;
       stopNewLoader();
       notifyListeners();
     }catch(err){
       print(err);
       stopNewLoader();
+      clamingIndex = null;
       notifyListeners();
+
     }
   }
 

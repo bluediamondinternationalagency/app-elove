@@ -45,15 +45,19 @@ class NotificationScreen extends StatelessWidget {
                 model.appCache.matchInitialIndex = 1;
                 navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 2,));
               }:
+              notifications[i].type == "question_approved"?
+              (){
+                navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 1,));
+              }:
               notificationEntity == NotificationEntity.match?
               (){
                 model.appCache.matchInitialIndex = 2;
                 navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 2,));
               }:
               notificationEntity == NotificationEntity.received_gesture && notifications[i].data?.type == 'wave'?
-              ()=> model.navigateToSenderWave(notifications[i].data?.sender??User(), 'wave'):
+              ()=> model.navigateToSenderWave(notifications[i].data?.sender??User(), 'wave', i):
               notificationEntity == NotificationEntity.received_gesture && notifications[i].data?.type == 'heart'?
-              ()=> model.navigateToSenderWave(notifications[i].data?.sender??User(),'heart' ):
+              ()=> model.navigateToSenderWave(notifications[i].data?.sender??User(),'heart', i):
               notificationEntity == NotificationEntity.received_match_request?
               (){
                 model.appCache.matchInitialIndex = 0;
@@ -69,7 +73,12 @@ class NotificationScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  notifications[i].data?.sender == null && notifications[i].data?.recipient == null? 0.0.sbH: DefaultProfilePic(user: notifications[i].data?.sender == null? notifications[i].data?.recipient?? User() : notifications[i].data?.sender?? User()),
+                  notifications[i].data?.sender == null && notifications[i].data?.recipient == null? 0.0.sbH: Hero(
+                    tag: (notifications[i].data?.sender == null? notifications[i].data?.recipient?.id??"":notifications[i].data?.sender?.id??"")+i.toString(),
+                    child: DefaultProfilePic(
+                        user: notifications[i].data?.sender == null? notifications[i].data?.recipient?? User() : notifications[i].data?.sender?? User()
+                    ),
+                  ),
                   10.sp.sbW,
                   Expanded(
                     child: Column(

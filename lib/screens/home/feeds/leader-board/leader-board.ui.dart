@@ -12,6 +12,7 @@ import 'package:r4m/widget/apptexts.dart';
 import 'package:r4m/widget/default-profile-pic.dart';
 
 import '../../../../data/cache/palette.dart';
+import '../../../../data/model/get-vote-response.dart';
 import '../../../../utils/utils.dart';
 import '../../../../widget/app-card.dart';
 import '../../../../widget/svg_builder.dart';
@@ -160,12 +161,14 @@ class LeaderBoardHomeScreen extends StatelessWidget {
         PageView.builder(
           controller: model.pageController,
           itemCount: model.leaderBoards.length,
+          onPageChanged: model.onPageChange,
           scrollDirection: Axis.horizontal,
           itemBuilder: (_, i){
             DateTime startDate = DateTime.tryParse(model.leaderBoards[i].createdAt??"")??DateTime.now();
             DateTime endDate = DateTime.tryParse(model.leaderBoards[i].endsBy??"")??DateTime.now();
-            int totalDuration = endDate.difference(startDate).inHours;
-            int currentDuration = endDate.difference(DateTime.now()).inHours;
+            int totalDuration = endDate.difference(startDate).inDays;
+            int currentDuration = startDate.difference(DateTime.now()).inDays;
+            List<Leaderboard> allVotes =  model.leaderBoards[i].votes?? [];
             return Stack(
               children: [
                 Padding(
@@ -188,10 +191,16 @@ class LeaderBoardHomeScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          SvgPicture.asset(
-                            AppImages.board,
-                            height: 125.sp,
-                            width: 125.sp,
+                          AppCard(
+                            heights: 125.sp,
+                            widths: 125.sp,
+                            padding: 1.0.padA,
+                            bordered: true,
+                            borderWidth: 2,
+                            child: CachedNetworkImage(
+                              imageUrl: model.leaderBoards[i].image??"",
+                              fit: BoxFit.fill,
+                            ),
                           ),
                           Material(
                             color: Colors.transparent,
@@ -270,153 +279,166 @@ class LeaderBoardHomeScreen extends StatelessWidget {
                       Expanded(
                         child: Padding(
                           padding: 16.sp.padH,
-                          // child:
-                          // ListView.builder(
-                          //   itemCount: model.data[i]["rankings"].length,
-                          //   padding: 150.sp.padB,
-                          //   itemBuilder: (_, index){
-                          //     Map<String, dynamic> body =  model.data[i]["rankings"][index];
-                          //     return AppCard(
-                          //       bordered: true,
-                          //       heights: 48.sp,
-                          //       padding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 8.sp),
-                          //       margin: 12.sp.padB,
-                          //       borderWidth: 1.sp,
-                          //       borderColor: const Color(0xFFF0EBEB),
-                          //       child: Row(
-                          //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          //         children: [
-                          //           Row(
-                          //             crossAxisAlignment: CrossAxisAlignment.center,
-                          //             children: [
-                          //               SizedBox(
-                          //                 height: 20.sp,
-                          //                 width: 20.sp,
-                          //                 child: Stack(
-                          //                   alignment: Alignment.center,
-                          //                   children: [
-                          //                     index == 0? SvgPicture.asset(
-                          //                       AppImages.crown,
-                          //                       height: 20.sp,
-                          //                       width: 20.sp,
-                          //                     ):0.0.sbH,
-                          //                     AppText(
-                          //                       "${index + 1}",
-                          //                       size: 12.sp,
-                          //                       weight: FontWeight.w700,
-                          //                       color: index == 0? Colors.white: Colors.black,
-                          //                     )
-                          //                   ],
-                          //                 ),
-                          //               ),
-                          //               10.sp.sbW,
-                          //               Container(
-                          //                 height: 32.sp,
-                          //                 width: 32.sp,
-                          //                 decoration: BoxDecoration(
-                          //                   shape: BoxShape.circle,
-                          //                   image: DecorationImage(
-                          //                     image: CachedNetworkImageProvider(
-                          //                         body["image"]
-                          //                     ),
-                          //                     fit: BoxFit.cover
-                          //                   )
-                          //                 ),
-                          //               ),
-                          //               // DefaultProfilePic(
-                          //               //   user: User(basicDetails: BasicDetails(profileImage:body["image"])),
-                          //               //   size: 32.sp,
-                          //               // ),
-                          //               16.sp.sbW,
-                          //               AppText(
-                          //                 body["name"],
-                          //                 size: 12.sp,
-                          //                 weight: FontWeight.w700,
-                          //               )
-                          //             ],
-                          //           ),
-                          //           AppText(
-                          //             "${body["vote"]} Votes",
-                          //             size: 13.sp,
-                          //             color: const Color(0xFF4F4F4F),
-                          //           )
-                          //         ],
-                          //       ),
-                          //     );
-                          //   }
-                          // ),
+                          child:
+                          !model.isChallengeLoading && (model.leaderBoards[i].votes??[]).isEmpty?
+                          Center(
+                            child: Padding(
+                              padding: 120.sp.padB,
+                              child: AppText(
+                                "No votes and no ranking yet,\nTo participate go to activity and take up some challenges",
+                                size: 15.sp,
+                                align: TextAlign.center,
+                                color: Theme.of(context).textTheme.bodyMedium!.color!.withOpacity(0.6),
+                              ),
+                            ),
+                          ):
+                          model.isChallengeLoading && (model.leaderBoards[i].votes??[]).isEmpty?
+                          ListView.builder(
+                              itemCount: 3,
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemBuilder: (_, i){
+                                return AppCard(
+                                  heights: 70.sp,
+                                  margin: 3.sp.padB,
+                                  padding: 5.sp.padA,
+                                  bordered: true,
+                                  borderWidth: 1.sp,
+                                  borderColor: Theme.of(context).dividerColor,
+                                  child: const ShimmerCard(),
+                                );
+                              }
+                          ):
+                          ListView.builder(
+                            itemCount: model.leaderBoards[i].votes?.length??0,
+                            padding: 150.sp.padB,
+                            itemBuilder: (_, index){
+                              Leaderboard votes =  model.leaderBoards[i].votes?[index]?? Leaderboard();
+                              return AppCard(
+                                bordered: true,
+                                heights: 48.sp,
+                                padding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 8.sp),
+                                margin: 12.sp.padB,
+                                borderWidth: 1.sp,
+                                borderColor: const Color(0xFFF0EBEB),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        SizedBox(
+                                          height: 20.sp,
+                                          width: 20.sp,
+                                          child: Stack(
+                                            alignment: Alignment.center,
+                                            children: [
+                                              index == 0? SvgPicture.asset(
+                                                AppImages.crown,
+                                                height: 20.sp,
+                                                width: 20.sp,
+                                              ):0.0.sbH,
+                                              AppText(
+                                                "${index + 1}",
+                                                size: 12.sp,
+                                                weight: FontWeight.w700,
+                                                color: index == 0? Colors.white: Colors.black,
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                        10.sp.sbW,
+                                        DefaultProfilePic(user: votes.user, size: 32.sp,),
+                                        16.sp.sbW,
+                                        AppText(
+                                          votes.user?.name??"",
+                                          size: 12.sp,
+                                          weight: FontWeight.w700,
+                                        )
+                                      ],
+                                    ),
+                                    AppText(
+                                      "${votes.votes} Votes",
+                                      size: 13.sp,
+                                      color: const Color(0xFF4F4F4F),
+                                    )
+                                  ],
+                                ),
+                              );
+                            }
+                          ),
                         )
                       )
                     ],
                   ),
                 ),
-                // model.data[i]["rankings"].any((element) => element["name"] == model.userService.user.name) ?
-                // Align(
-                //   alignment: Alignment.bottomRight,
-                //   child: Padding(
-                //     padding: EdgeInsets.only(bottom: 100.sp),
-                //     child: AppCard(
-                //       onTap: ()=> model.goToLeaderDetail(
-                //         model.data[i]["rankings"].indexWhere((element) => element["name"] == model.userService.user.name),
-                //         model.data[i]["rankings"][model.data[i]["rankings"].indexWhere((element) => element["name"] == model.userService.user.name)]
-                //       ),
-                //       bordered: true,
-                //       color: primaryColor,
-                //       heights: 48.sp,
-                //       padding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 8.sp),
-                //       margin: 30.sp.padH,
-                //       borderWidth: 1.sp,
-                //       borderColor: const Color(0xFFF0EBEB),
-                //       child: Row(
-                //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //         children: [
-                //           Row(
-                //             crossAxisAlignment: CrossAxisAlignment.center,
-                //             children: [
-                //               SizedBox(
-                //                 height: 20.sp,
-                //                 width: 20.sp,
-                //                 child: AppText(
-                //                   "${model.data[i]["rankings"].indexWhere((element) => element["name"] == model.userService.user.name) + 1}",
-                //                   size: 12.sp,
-                //                   weight: FontWeight.w700,
-                //                   color: Colors.white,
-                //                 ),
-                //               ),
-                //               10.sp.sbW,
-                //               Container(
-                //                 height: 32.sp,
-                //                 width: 32.sp,
-                //                 decoration: BoxDecoration(
-                //                     shape: BoxShape.circle,
-                //                     image: DecorationImage(
-                //                         image: CachedNetworkImageProvider(
-                //                             model.userService.user.basicDetails?.profileImage?? model.userService.user.basicDetails?.uploads?[0]??""
-                //                         ),
-                //                         fit: BoxFit.cover
-                //                     )
-                //                 ),
-                //               ),
-                //               16.sp.sbW,
-                //               AppText(
-                //                 "You",
-                //                 size: 12.sp,
-                //                 weight: FontWeight.w700,
-                //                 color: Colors.white,
-                //               )
-                //             ],
-                //           ),
-                //           AppText(
-                //             "${model.data[i]["rankings"][model.data[i]["rankings"].indexWhere((element) => element["name"] == model.userService.user.name)]["vote"]} Votes",
-                //             size: 16.sp,
-                //             color: Colors.white,
-                //             weight: FontWeight.w600,
-                //           )
-                //         ],
-                //       ),
-                //     ),
-                //   ),
-                // ) : 0.0.sbW,
+                allVotes.any((element) => element.user?.id == model.userService.user.id) ?
+                Align(
+                  alignment: Alignment.bottomRight,
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: 100.sp),
+                    child: AppCard(
+                      onTap: ()=> model.goToLeaderDetail(
+                        allVotes.indexWhere((element) => element.user?.id == model.userService.user.id),
+                        allVotes.firstWhere((element) => element.user?.id == model.userService.user.id)
+                      ),
+                      bordered: true,
+                      color: primaryColor,
+                      heights: 48.sp,
+                      padding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 8.sp),
+                      margin: 30.sp.padH,
+                      borderWidth: 1.sp,
+                      borderColor: const Color(0xFFF0EBEB),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              SizedBox(
+                                height: 20.sp,
+                                width: 20.sp,
+                                child: AppText(
+                                  "${allVotes.firstWhere((element) => element.user?.id == model.userService.user.id).rank}",
+                                  size: 12.sp,
+                                  weight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              10.sp.sbW,
+                              Container(
+                                height: 32.sp,
+                                width: 32.sp,
+                                decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    image: DecorationImage(
+                                        image: CachedNetworkImageProvider(
+                                            model.userService.user.basicDetails?.profileImage?? model.userService.user.basicDetails?.uploads?[0]??""
+                                        ),
+                                        fit: BoxFit.cover
+                                    )
+                                ),
+                              ),
+                              16.sp.sbW,
+                              AppText(
+                                "You",
+                                size: 12.sp,
+                                weight: FontWeight.w700,
+                                color: Colors.white,
+                              )
+                            ],
+                          ),
+                          AppText(
+                            "${allVotes.firstWhere((element) => element.user?.id == model.userService.user.id).votes} Votes",
+                            size: 16.sp,
+                            color: Colors.white,
+                            weight: FontWeight.w600,
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                ) : 0.0.sbW,
               ],
             );
           }

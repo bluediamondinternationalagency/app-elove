@@ -11,6 +11,7 @@ import '../../model/get-answer-response.dart';
 import '../../model/get-chellenges-responses.dart';
 import '../../model/get-feed-response.dart';
 import '../../model/get-leasderboard-response.dart';
+import '../../model/get-vote-response.dart';
 import '../../model/material-point-response.dart';
 import 'base.api.service.dart';
 
@@ -33,6 +34,23 @@ class FeedServices {
     try {
       Response response = await connect().get("challenges/leaderboard/active");
       return Right(getGetLeaderBoardListFromJson(jsonEncode(jsonDecode(response.data))));
+    } on DioError catch (e) {
+      print(e);
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      print(e);
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, List<Leaderboard>>> getLeaderVotesData({required String id, int? page, int? limit}) async {
+    try {
+      Map<String, dynamic> query = {
+        "page": page,
+        "limit": limit??100000000
+      };
+      Response response = await connect().get("leaderboard/$id", queryParameters: removeNullValues(query));
+      return Right(GetLeaderVoteResponse.fromJson(jsonDecode(response.data)).leaderboard??[]);
     } on DioError catch (e) {
       print(e);
       return Left(resModelFromJson(e.response?.data));

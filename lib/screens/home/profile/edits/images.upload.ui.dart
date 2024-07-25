@@ -59,56 +59,16 @@ class UploadImagesScreen extends StatelessWidget {
               Expanded(
                 child: LayoutBuilder(
                     builder: (context, constraints) {
-                      double width = constraints.maxWidth;
-                      double height = constraints.maxHeight;
+                      double widths = constraints.maxWidth;
+                      double heights = constraints.maxHeight;
                       return Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Container(
-                            width: width,
+                            width: widths,
                             alignment: Alignment.center,
                             child: Stack(
                               children: [
-                                // GridView.builder(
-                                //     itemCount: (model.userService.user.basicDetails?.uploads?.length??0) + 9,
-                                //     controller: model.scrollController,
-                                //     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                //       crossAxisCount: 3,
-                                //       crossAxisSpacing: 8.sp,
-                                //       mainAxisSpacing: 8.sp,
-                                //       childAspectRatio: 1.5,
-                                //       mainAxisExtent: (height / 3)-10,
-                                //     ),
-                                //     itemBuilder: (_,i){
-                                //       return ClipRRect(
-                                //         borderRadius: BorderRadius.circular(8.sp),
-                                //         child: Container(
-                                //           decoration: const BoxDecoration(
-                                //             color: Color(0xFFF0EBEB)
-                                //           ),
-                                //           child: Container(
-                                //             child: Column(
-                                //               crossAxisAlignment: CrossAxisAlignment.center,
-                                //               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                //               children: [
-                                //                 SvgPicture.asset(
-                                //                   AppImages.brokenImage,
-                                //                   height: 35.sp,
-                                //                   width: 35.sp,
-                                //                 ),
-                                //                 AppText(
-                                //                   LocaleData.addPhoto.convertString(),
-                                //                   isBold: true,
-                                //                   size: 13.sp,
-                                //                   color: const Color(0xFF594D4D),
-                                //                 )
-                                //               ],
-                                //             ),
-                                //           ),
-                                //         ),
-                                //       );
-                                //     }
-                                // ),
                                 GridView.builder(
                                   itemCount: (model.userService.user.basicDetails?.uploads?.length ?? 0) + (model.imagePaths.length)  + 9,
                                   controller: model.scrollController,
@@ -117,11 +77,10 @@ class UploadImagesScreen extends StatelessWidget {
                                     crossAxisSpacing: 8.sp,
                                     mainAxisSpacing: 8.sp,
                                     childAspectRatio: 1.5,
-                                    mainAxisExtent: (height / 3) - 10,
+                                    mainAxisExtent: (heights / 3) - 10,
                                   ),
                                   itemBuilder: (_, i) {
                                     List<String> images = model.userService.user.basicDetails?.uploads ?? [];
-                                    int totalLength = (model.userService.user.basicDetails?.uploads?.length ?? 0) + (model.imagePaths.length) + 1;
                                     if (i < images.length + model.imagePaths.length) {
                                       String imageUrl;
                                       bool isNetworkImage;
@@ -132,7 +91,6 @@ class UploadImagesScreen extends StatelessWidget {
                                         imageUrl = model.imagePaths[i - images.length];
                                         isNetworkImage = false;
                                       }
-
                                       return ClipRRect(
                                         borderRadius: BorderRadius.circular(8.sp),
                                         child: Container(
@@ -147,11 +105,29 @@ class UploadImagesScreen extends StatelessWidget {
                                           ),
                                           child: Material(
                                             color: Colors.transparent,
-                                            child: InkWell(
-                                              onTap: () {
-                                                // Handle image tap if needed
-                                              },
-                                              child: Container(),
+                                            child: Container(
+                                              height: height(context),
+                                              width: width(context),
+                                              alignment: Alignment.topRight,
+                                              padding: 5.sp.padA,
+                                              child: GestureDetector(
+                                                onTap: i == images.length + model.imagePaths.length?
+                                                null: images.length >= i+1? 
+                                                    ()=> model.delete(i): 
+                                                ()=> model.deleteFromPath(i - images.length),
+                                                child: Container(
+                                                  padding: 0.5.sp.padA,
+                                                  decoration: const BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: Colors.white
+                                                  ),
+                                                  child: Icon(
+                                                    Icons.cancel_sharp,
+                                                    size: 30.sp,
+                                                    color: primaryColor,
+                                                  ),
+                                                ),
+                                              ),
                                             ),
                                           ),
                                         ),

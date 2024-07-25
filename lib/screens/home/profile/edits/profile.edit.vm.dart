@@ -115,6 +115,34 @@ class ProfileEditViewModel extends BaseViewModel {
     }
   }
 
+  deleteFromPath(int index)async{
+    imagePaths.removeAt(index);
+    notifyListeners();
+  }
+
+  delete(int index)async{
+    popDialog(
+      context: navigationService.navigatorKey.currentState!.context,
+      title: "Delete Image",
+      onTap: () async {
+        startLoader();
+        try{
+          List<String> images = userService.user.basicDetails?.uploads ?? [];
+          images.removeAt(index);
+          await updateUserObject(
+            uploads: images,
+            goNext: imageInit
+          );
+          stopLoader();
+          notifyListeners();
+        }catch(err){
+          print(err);
+          stopLoader();
+        }
+      }
+    );
+  }
+
   uploadSingleImage({String? image})async{
     startLoader();
     try{

@@ -79,7 +79,7 @@ class MaterialPointHomeScreen extends StatelessWidget {
                       height: 163.21.sp,
                       width: width(context),
                       child: !model.isLoading && model.materials.isEmpty?
-                      Center(
+                      const Center(
                         child: AppText("No Material point available", align: TextAlign.center,),
                       ):
                       model.isLoading && model.materials.isEmpty?
