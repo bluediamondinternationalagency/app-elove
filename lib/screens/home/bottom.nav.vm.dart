@@ -69,15 +69,27 @@ class BottomNavigationViewModel extends BaseViewModel {
     notifyListeners();
   }
 
+  int unreadNotificationCount = 0;
+
   Stream<List<NotificationResponse>> getNotifications() async*{
     if (await isConnectedToNetwork()) {
       var response = await repository.getNotification();
       if(response.isRight()){
         notifications = response.asRight();
         notifications.reversed.toList();
+        unreadNotificationCount = notifications.length - await getNotificationLengthViewed();
       }
       notifyListeners();
       Future.delayed(const Duration(seconds: 30));
+    }
+  }
+
+  Future<int> getNotificationLengthViewed() async {
+    var res = await storageService.readItem(key: "NotificationCount");
+    if(res == null){
+      return 0;
+    }else{
+      return int.tryParse(res)??0;
     }
   }
 

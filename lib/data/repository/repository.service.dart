@@ -20,6 +20,7 @@ import '../model/get-answer-response.dart';
 import '../model/get-chat-response.dart';
 import '../model/get-chellenges-responses.dart';
 import '../model/get-feed-response.dart';
+import '../model/get-filter-response.dart';
 import '../model/get-leasderboard-response.dart';
 import '../model/get-vote-response.dart';
 import '../model/image-upload-response.dart';
@@ -148,6 +149,10 @@ class Repository {
     return await _auth.resetForgotPassword(emailOrPhone: emailOrPhone, password: password, isEmail: isEmail);
   }
 
+  Future<Either<ResModel, GetFilterResponse>> getFilters() async {
+    return await _exploreService.getFilters();
+  }
+
   Future<Either<ResModel, ResModel>> verifyForgotPassword({
     required String emailOrPhone,
     required String otp,
@@ -258,6 +263,46 @@ class Repository {
 
   Future<Either<ResModel, MultipleUploadResponse>> uploadImages({required List<String> images}) async {
     return await _auth.uploadImages(images: images);
+  }
+
+  Future<Either<ResModel, ResModel>> updateFilter( {
+    List<String>? traits,
+    String? hairColor,
+    String? eyeColor,
+    String? bodyType,
+    num? bigHeight,
+    num? smallHeight,
+    num? smallWeight,
+    num? bigWeight,
+    num? smallAge,
+    num? bigAge,
+    String? genotype,
+    String? bloodGroup,
+    String? skinTone,
+    String? stateOfOrigin,
+    String? maritalStatus,
+    num? numChildren,
+    required bool clear
+  }) async {
+    return await _exploreService.updateFilter(
+      clear,
+      traits: traits,
+      hairColor: hairColor,
+      eyeColor: eyeColor,
+      bodyType: bodyType,
+      bigAge: bigAge,
+      bigHeight: bigHeight,
+      bigWeight: bigWeight,
+      smallAge: smallAge,
+      smallHeight: smallHeight,
+      smallWeight: smallWeight,
+      genotype: genotype,
+      bloodGroup: bloodGroup,
+      skinTone: skinTone,
+      stateOfOrigin: stateOfOrigin,
+      maritalStatus: maritalStatus,
+      numChildren: numChildren
+    );
   }
 
   Future<Either<ResModel, SingleUploadResponse>> uploadImage({required String image, bool isAudio = false}) async {

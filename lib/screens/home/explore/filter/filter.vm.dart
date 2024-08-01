@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:r4m/utils/dartz.x.dart';
 
 import '../../../../data/model/country-res.dart';
+import '../../../../data/model/get-filter-response.dart';
 import '../../../../utils/snack_message.dart';
 import '../../../base.vm.dart';
 
@@ -9,8 +10,47 @@ class FilterViewModel extends BaseViewModel {
 
   init()async{
     numberOfChildren = List.generate(16, (index) => index.toString());
+    getFilters();
     country();
     notifyListeners();
+  }
+
+  updateFilter(bool clear) async {
+    startLoader();
+    try{
+      var res = await repository.updateFilter(
+        clear: clear,
+        traits: selectedTraits,
+        hairColor: selectedHairColor,
+        eyeColor: selectedEyeColor,
+        bodyType: selectedBodyType,
+        smallAge: startAge,
+        smallWeight: startWeight,
+        smallHeight: startHeight,
+        bigAge: endAge,
+        bigWeight: endWeight,
+        bigHeight: endHeight,
+        genotype: selectedGenotype,
+        bloodGroup: selectedBloodGroup,
+        skinTone: selectedSkinTone,
+        stateOfOrigin: selectedState?.name,
+        maritalStatus: selectedMaritalStatus,
+        numChildren: children == null? null : num.parse(children??"0").toInt()
+      );
+      if(res.isRight()){
+        showCustomToast("Search filter set", success: true);
+        stopLoader();
+        notifyListeners();
+      }else{
+        showCustomToast(res.asLeft().message??"");
+        stopLoader();
+        notifyListeners();
+      }
+    }catch(err){
+      print(err);
+      stopLoader();
+      notifyListeners();
+    }
   }
 
   int startAge = 18;
@@ -23,6 +63,43 @@ class FilterViewModel extends BaseViewModel {
 
   int startWeight = 20;
   int endWeight = 300;
+
+  GetFilterResponse? getFilterResponse;
+
+  getFilters() async {
+    startLoader();
+    try{
+      var res = await repository.getFilters();
+      if(res.isRight()){
+        getFilterResponse = res.asRight();
+        onAgeRangeChanged(
+          res.asRight().ageRange == null? 18 : int.tryParse((res.asRight().ageRange??"").split("-").first.trim())??0,
+          res.asRight().ageRange == null? 100 : int.tryParse((res.asRight().ageRange??"").split("-").last.trim())??0
+        );
+        onHeightRangeChanged(
+            res.asRight().heightRange == null? 50 : int.tryParse((res.asRight().heightRange??"").split("-").first.trim())??0,
+            res.asRight().heightRange == null? 250 : int.tryParse((res.asRight().heightRange??"").split("-").last.trim())??0
+        );
+        onWeightRangeChanged(
+            res.asRight().weightRange == null? 20 : int.tryParse((res.asRight().weightRange??"").split("-").first.trim())??0,
+            res.asRight().weightRange == null? 300 : int.tryParse((res.asRight().weightRange??"").split("-").last.trim())??0
+        );
+        selectTrait(res.asRight().personalityTraits??[]);
+        changeBodyType(res.asRight().bodyType);
+        changeEyeColor(res.asRight().eyeColor);
+        changeHairColor(res.asRight().hairColor);
+        changeGenotype(res.asRight().genotype);
+        changeSkinTone(res.asRight().skinTone);
+        onChangeMaritalStatus(res.asRight().maritalStatus);
+        changeNumberOfChildren(res.asRight().numChildren == null? null : "${res.asRight().numChildren}");
+      }
+      stopLoader();
+      notifyListeners();
+    }catch(err){
+      print(err);
+      stopLoader();
+    }
+  }
 
   List<LgaData> countries = [];
   List<LgaData> states = [];
@@ -38,7 +115,7 @@ class FilterViewModel extends BaseViewModel {
   String? selectedEyeColor;
   String? selectedBodyType;
 
-  onAgeRangeChanged(double lower, double upper){
+  onAgeRangeChanged(num lower, num upper){
     startAge = lower.toInt();
     endAge = upper.toInt();
     notifyListeners();
@@ -46,17 +123,16 @@ class FilterViewModel extends BaseViewModel {
 
   selectState(LgaData? val){
     selectedState = val;
-    formKey.currentState!.validate();
     notifyListeners();
   }
 
-  onHeightRangeChanged(double lower, double upper){
+  onHeightRangeChanged(num lower, num upper){
     startHeight = lower.toInt();
     endHeight = upper.toInt();
     notifyListeners();
   }
 
-  onWeightRangeChanged(double lower, double upper){
+  onWeightRangeChanged(num lower, num upper){
     startWeight = lower.toInt();
     endWeight = upper.toInt();
     notifyListeners();
@@ -64,7 +140,6 @@ class FilterViewModel extends BaseViewModel {
 
   changeBloodGroup(String? val){
     selectedBloodGroup = val;
-    formKey.currentState!.validate();
     notifyListeners();
   }
 
@@ -119,7 +194,7 @@ class FilterViewModel extends BaseViewModel {
 
   selectCountry(LgaData? val){
     selectedCountry = val;
-    formKey.currentState!.validate();
+    
     getTheState(val!.code??"");
     notifyListeners();
   }
@@ -137,6 +212,9 @@ class FilterViewModel extends BaseViewModel {
       var res = await repository.getStates(countryCode: countyID);
       if(res.isRight()){
         states = res.asRight().data??[];
+        if(getFilterResponse?.stateOfOrigin!=null){
+          await selectState(states.firstWhere((element) => (element.name??"").toLowerCase() == (getFilterResponse?.stateOfOrigin??"").toLowerCase()));
+        }
       }
       notifyListeners();
       stopLoader();
@@ -156,13 +234,11 @@ class FilterViewModel extends BaseViewModel {
 
   changeSkinTone(String? val){
     selectedSkinTone = val;
-    formKey.currentState!.validate();
     notifyListeners();
   }
 
   changeNumberOfChildren(String? val){
     children = val;
-    formKey.currentState!.validate();
     notifyListeners();
   }
 
@@ -177,7 +253,6 @@ class FilterViewModel extends BaseViewModel {
 
   changeGenotype(String? val){
     selectedGenotype = val;
-    formKey.currentState!.validate();
     notifyListeners();
   }
 
@@ -192,19 +267,16 @@ class FilterViewModel extends BaseViewModel {
 
   changeHairColor(String? val){
     selectedHairColor = val;
-    formKey.currentState!.validate();
     notifyListeners();
   }
 
   changeEyeColor(String? val){
     selectedEyeColor = val;
-    formKey.currentState!.validate();
     notifyListeners();
   }
 
   changeBodyType(String? val){
     selectedBodyType = val;
-    formKey.currentState!.validate();
     notifyListeners();
   }
 
@@ -263,7 +335,6 @@ class FilterViewModel extends BaseViewModel {
 
   selectTrait(List<String> value) async{
     selectedTraits = value;
-    formKey.currentState!.validate();
     if(value.isEmpty){
       traitsText = null;
     }else{
@@ -279,7 +350,6 @@ class FilterViewModel extends BaseViewModel {
   onLanguageChange(String? val)async{
     String input = val??"";
     languages = convertToList(input.trim(),);
-    formKey.currentState!.validate();
     notifyListeners();
   }
 

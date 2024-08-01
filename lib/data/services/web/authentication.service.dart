@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
@@ -7,6 +8,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:r4m/data/model/user.model.dart';
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
+import 'package:path/path.dart' as path;
 
 import '../../model/check.number.model.dart';
 import '../../model/country-res.dart';
@@ -503,16 +505,22 @@ class AuthenticationService {
     try {
       print(image);
 
+      // if (!File(image).existsSync()) {
+      //   throw Exception("File not found at paths: $image");
+      // }
+
       var formData = FormData();
 
       if(isAudio){
-        formData = FormData.fromMap({
-          "audio": await MultipartFile.fromFile(
-            image,
-            contentType: MediaType('audio', 'wav'),
-          ),
-        });
-        formData.files.add(MapEntry("audio", await MultipartFile.fromFile(image, contentType: MediaType('audio', 'wav'))));
+        // Normalize the file path
+
+        // formData = FormData.fromMap({
+        //   "audio": await MultipartFile.fromFile(
+        //     image,
+        //     contentType: MediaType('audio', 'm4a'),
+        //   ),
+        // });
+        formData.files.add(MapEntry("audio", await MultipartFile.fromFile(image, contentType: MediaType('audio', 'm4a'))));
 
       }else{
         formData.files.addAll([
@@ -524,8 +532,10 @@ class AuthenticationService {
       Response response = await connect(useFormData: true).post(isAudio? "upload/audio":"upload/image", data: formData);
       return Right(SingleUploadResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
+      print(e);
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
+      print(e);
       return Left(ResModel(message: e.toString()));
     }
   }

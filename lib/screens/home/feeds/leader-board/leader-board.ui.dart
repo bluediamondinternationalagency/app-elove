@@ -167,7 +167,7 @@ class LeaderBoardHomeScreen extends StatelessWidget {
             DateTime startDate = DateTime.tryParse(model.leaderBoards[i].createdAt??"")??DateTime.now();
             DateTime endDate = DateTime.tryParse(model.leaderBoards[i].endsBy??"")??DateTime.now();
             int totalDuration = endDate.difference(startDate).inDays;
-            int currentDuration = startDate.difference(DateTime.now()).inDays;
+            int currentDuration = endDate.difference(DateTime.now()).inDays < 0? endDate.difference(startDate).inDays: endDate.difference(DateTime.now()).inDays;
             List<Leaderboard> allVotes =  model.leaderBoards[i].votes?? [];
             return Stack(
               children: [

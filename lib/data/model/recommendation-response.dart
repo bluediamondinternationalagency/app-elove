@@ -136,6 +136,7 @@ class BasicDetails {
 class AdvancedDetails {
   String? id;
   String? userId;
+  num? completion;
   List<String>? personalCharacteristics;
   num? height;
   num? weight;
@@ -151,13 +152,13 @@ class AdvancedDetails {
   List<String>? languagesSpoken;
   String? maritalStatus;
   num? numChildren;
-  num? completion;
   String? createdAt;
   String? updatedAt;
 
   AdvancedDetails(
       {this.id,
         this.userId,
+        this.completion,
         this.personalCharacteristics,
         this.height,
         this.weight,
@@ -173,13 +174,13 @@ class AdvancedDetails {
         this.languagesSpoken,
         this.maritalStatus,
         this.numChildren,
-        this.completion,
         this.createdAt,
         this.updatedAt});
 
   AdvancedDetails.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['userId'];
+    completion = json['completion'];
     personalCharacteristics = json['personalCharacteristics'].cast<String>();
     height = json['height'];
     weight = json['weight'];
@@ -195,7 +196,6 @@ class AdvancedDetails {
     languagesSpoken = json['languagesSpoken'].cast<String>();
     maritalStatus = json['maritalStatus'];
     numChildren = json['numChildren'];
-    completion = json['completion'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
   }
@@ -204,6 +204,7 @@ class AdvancedDetails {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['userId'] = this.userId;
+    data['completion'] = this.completion;
     data['personalCharacteristics'] = this.personalCharacteristics;
     data['height'] = this.height;
     data['weight'] = this.weight;
@@ -219,7 +220,6 @@ class AdvancedDetails {
     data['languagesSpoken'] = this.languagesSpoken;
     data['maritalStatus'] = this.maritalStatus;
     data['numChildren'] = this.numChildren;
-    data['completion'] = this.completion;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     return data;

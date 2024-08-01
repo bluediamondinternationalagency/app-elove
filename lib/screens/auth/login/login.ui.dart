@@ -64,6 +64,7 @@ class LoginScreen extends StatelessWidget {
                             validator: emailValidator,
                             controller: model.emailController,
                             onChanged: model.onChanged,
+                            keyboardType: TextInputType.emailAddress,
                           ),
                           30.sp.sbH,
                           AppTextField(

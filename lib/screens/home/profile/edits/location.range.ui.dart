@@ -158,7 +158,7 @@ class LocationRangeScreen extends StatelessWidget {
 }
 
 
-class RangeSliderWidget extends StatefulWidget {
+class RangeSliderWidget extends StatelessWidget {
   final double min;
   final double max;
   final double lowerValue;
@@ -166,28 +166,15 @@ class RangeSliderWidget extends StatefulWidget {
   final String? text;
   final Function(double, double) onChanged;
 
-  RangeSliderWidget({
+  const RangeSliderWidget({
+    Key? key,
     required this.min,
     required this.max,
     required this.lowerValue,
     required this.upperValue,
-    required this.onChanged, this.text,
-  });
-
-  @override
-  _RangeSliderWidgetState createState() => _RangeSliderWidgetState();
-}
-
-class _RangeSliderWidgetState extends State<RangeSliderWidget> {
-  late double _lowerValue;
-  late double _upperValue;
-
-  @override
-  void initState() {
-    super.initState();
-    _lowerValue = widget.lowerValue;
-    _upperValue = widget.upperValue;
-  }
+    required this.onChanged,
+    this.text,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -195,12 +182,18 @@ class _RangeSliderWidgetState extends State<RangeSliderWidget> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Padding(
-          padding: 16.sp.padH,
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              AppText("${widget.text != null? "": "Age: "}${_lowerValue.round()}${widget.text??""}", size: 12.sp, weight: FontWeight.w600),
-              AppText("To: ${_upperValue.round()}", size: 12.sp, weight: FontWeight.w600,),
+              Text(
+                "${text != null ? "" : "Age: "}${lowerValue.round()}${text ?? ""}",
+                style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.w600),
+              ),
+              Text(
+                "To: ${upperValue.round()}",
+                style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.w600),
+              ),
             ],
           ),
         ),
@@ -210,26 +203,22 @@ class _RangeSliderWidgetState extends State<RangeSliderWidget> {
             thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8.0),
             overlayShape: const RoundSliderOverlayShape(overlayRadius: 16.0),
             minThumbSeparation: 2.0,
-            thumbColor: textFieldBorderColor, // Change the thumb color here
+            thumbColor: primaryColor, // Change the thumb color here
             activeTrackColor: primaryColor, // Optional: Change the active track color
-            inactiveTrackColor: textFieldBorderColor.withOpacity(0.4), // Optional: Change the inactive track color
+            inactiveTrackColor: secondaryColor, // Optional: Change the inactive track color
             overlayColor: Colors.red.withOpacity(0.2),
           ),
           child: RangeSlider(
-            min: widget.min,
-            max: widget.max,
-            values: RangeValues(_lowerValue, _upperValue),
+            min: min,
+            max: max,
+            values: RangeValues(lowerValue, upperValue),
             onChanged: (RangeValues values) {
-              setState(() {
-                _lowerValue = values.start;
-                _upperValue = values.end;
-              });
-              widget.onChanged(_lowerValue, _upperValue);
+              onChanged(values.start, values.end);
             },
-            inactiveColor: textFieldBorderColor.withOpacity(0.4),
+            inactiveColor: Colors.grey.withOpacity(0.4),
             labels: RangeLabels(
-              '${_lowerValue.round()} meters',
-              '${_upperValue.round()} meters',
+              '${lowerValue.round()} meters',
+              '${upperValue.round()} meters',
             ),
           ),
         ),
@@ -237,3 +226,4 @@ class _RangeSliderWidgetState extends State<RangeSliderWidget> {
     );
   }
 }
+

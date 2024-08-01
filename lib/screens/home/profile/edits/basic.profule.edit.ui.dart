@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:iconsax/iconsax.dart';
@@ -13,7 +15,6 @@ import 'package:r4m/widget/app-button.dart';
 import 'package:r4m/widget/apptexts.dart';
 import 'package:r4m/widget/text_field.dart';
 
-import '../../../../data/cache/app-images.dart';
 import '../../../../data/cache/palette.dart';
 import '../../../../widget/app-card.dart';
 import '../../../../widget/audio_player.dart';
@@ -184,78 +185,97 @@ class ProfileEditScreen extends StatelessWidget {
                   onChanged: model.onChange,
                   hint: "Job",
                 ),
-                // 30.sp.sbH,
-                // const AppText("Voice Intro", isBold: true,),
-                // 16.sp.sbH,
-                // model.userService.user.basicDetails?.profileAudio != null? Row(
-                //   children: [
-                //     Expanded(child: SoundPlayer(url: model.userService.user.basicDetails?.profileAudio, blackText: true,)),
-                //   ],
-                // ): model.path != null? AppCard(
-                //   borderColor: appBorderColor,
-                //   borderWidth: 1.sp,
-                //   bordered: true,
-                //   child: Row(
-                //     children: [
-                //       Expanded(child: SoundPlayer(url: model.path, fromFile: true, blackText: true,)),
-                //     ],
-                //   ),
-                // ): AppCard(
-                //   bordered: true,
-                //   borderColor: appBorderColor,
-                //   borderWidth: 1.sp,
-                //   child: Row(
-                //     children: [
-                //       InkWell(
-                //         onTap: model.timer?.isActive == false? model.stopRecording : model.startRecording,
-                //         child: SvgPicture.asset(
-                //           model.timer?.isActive == false? AppImages.startRecording: AppImages.isRecording,
-                //           height: 30.sp, width: 30.sp,
-                //         ),
-                //       ),
-                //       10.sp.sbW,
-                //       Expanded(
-                //         child: Stack(
-                //           alignment: Alignment.center,
-                //           children: [
-                //             LayoutBuilder(
-                //               builder: (_, constraints) {
-                //                 double width = constraints.maxWidth;
-                //                 num progress = model.recordDuration - model.remainingSeconds;
-                //                 return SizedBox(
-                //                   height: 9.sp,
-                //                   child: Stack(
-                //                     alignment: Alignment.center,
-                //                     children: [
-                //                       AppCard(
-                //                         heights: 2.5.sp,
-                //                         widths: width,
-                //                         color: const Color(0xFFF0EBEB),
-                //                       ),
-                //                       AppCard(
-                //                         heights: 9.sp,
-                //                         widths: width * progress,
-                //                         color: const Color(0xFFB194DD),
-                //                       ),
-                //                     ],
-                //                   ),
-                //                 );
-                //               },
-                //             ),
-                //           ],
-                //         ),
-                //       ),
-                //       10.sp.sbW,
-                //       AppText(
-                //         model.timer?.isActive == true? "${model.remainingSeconds} / ${model.recordDuration}" : "",
-                //         isBold: true,
-                //         color: Colors.black,
-                //         size: 10.sp,
-                //       ),
-                //     ],
-                //   ),
-                // ),
-                30.sp.sbH,
+                16.sp.sbH,
+                if(model.userService.user.basicDetails?.profileAudio!=null)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(
+                        "Play Profile Audio",
+                        color: Theme.of(context).textTheme.bodyMedium?.color,
+                        weight: FontWeight.w500,
+                      ),
+                      5.0.sbH,
+                      AppCard(
+                        bordered: true,
+                        borderWidth: 2.sp,
+                        borderColor: Theme.of(context).colorScheme.secondary,
+                        child: SoundPlayer(
+                          url: model.userService.user.basicDetails?.profileAudio,
+                          blackText: true,
+                        ),
+                      ),
+                      16.sp.sbH,
+                    ],
+              ),
+                if(model.audioPath.isNotEmpty)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText(
+                      "Play Record",
+                      color: Theme.of(context).textTheme.bodyMedium?.color,
+                      weight: FontWeight.w500,
+                    ),
+                    5.0.sbH,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: SoundPlayer(
+                            url: model.audioPath,
+                            fromFile: true,
+                            blackText: true,
+                          ),
+                        ),
+                        16.sp.sbW,
+                        InkWell(
+                          onTap: model.uploadAudio,
+                          child: Container(
+                            padding: 5.sp.padA,
+                            margin: 10.sp.padR,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              border: Border.all(width: 2.sp, color: primaryColor),
+                              shape: BoxShape.circle
+                            ),
+                            child: Icon(CupertinoIcons.check_mark, size: 20.sp, color: primaryColor,),
+                          ),
+                        ),
+                        InkWell(
+                          onTap: model.deletePath,
+                          child: Container(
+                            padding: 5.sp.padA,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              border: Border.all(width: 2.sp, color: primaryColor),
+                              shape: BoxShape.circle,
+                              color: primaryColor
+                            ),
+                            child: Icon(CupertinoIcons.clear_thick, size: 20.sp, color: Colors.white,),
+                          ),
+                        ),
+
+                      ],
+                    ),
+                    16.sp.sbH,
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText(
+                      "Record Audio",
+                      color: Theme.of(context).textTheme.bodyMedium?.color,
+                      weight: FontWeight.w500,
+                    ),
+                    5.0.sbH,
+                    AudioRecorders(
+                      getAudio: model.getAudio
+                    ),
+                    16.sp.sbH,
+                  ],
+                ),
+                16.sp.sbH,
                 AppButton(
                   isLoading: model.isLoading,
                   onTap: model.updateProfileEdit,
@@ -270,3 +290,4 @@ class ProfileEditScreen extends StatelessWidget {
     );
   }
 }
+

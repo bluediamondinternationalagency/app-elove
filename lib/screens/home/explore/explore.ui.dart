@@ -56,7 +56,7 @@ class ExploreHomeScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             AppText(
-                              model.userService.user.name??"",
+                              (model.userService.user.name??"").split(" ").first,
                               size: 15,
                               weight: FontWeight.w700,
                             ),
@@ -137,24 +137,26 @@ class ExploreHomeScreen extends StatelessWidget {
                   width: width(context),
                   child: model.isLoading && model.questions.isEmpty?
                   ListView.builder(
-                      itemCount: 7,
-                      scrollDirection: Axis.horizontal,
-                      itemBuilder: (_, i){
-                        return Container(
-                          margin: 8.sp.padR,
-                          height: 59.sp,
-                          width: 59.sp,
-                          alignment: Alignment.center,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(59.sp/2),
-                            child: const ShimmerCard()
-                          ),
-                        );
-                      }
+                    padding: 30.sp.padL,
+                    itemCount: 7,
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (_, i){
+                      return Container(
+                        margin: 8.sp.padR,
+                        height: 59.sp,
+                        width: 59.sp,
+                        alignment: Alignment.center,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(59.sp/2),
+                          child: const ShimmerCard()
+                        ),
+                      );
+                    }
                   ):
                   ListView.builder(
                     itemCount: model.questions.length,
                     scrollDirection: Axis.horizontal,
+                    padding: 30.sp.padL,
                     itemBuilder: (_, i){
                       return Container(
                         margin: 8.sp.padR,
@@ -181,17 +183,30 @@ class ExploreHomeScreen extends StatelessWidget {
                 ),
                 20.sp.sbH,
                 Expanded(
-                  child: PageView.builder(
+                  child: !model.isLoading && model.recommendations.isEmpty? AppCard(
+                    margin: 40.sp.padH,
+                    borderRadius: BorderRadius.circular(30.sp),
+                    color: disablePrimaryColor.withOpacity(0.2),
+                    bordered: true,
+                    borderWidth: 1.sp,
+                    borderColor: disablePrimaryColor,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        AppText(
+                          "No Recommendation\nat the moment",
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 20.sp, color: secondaryColor),
+                          align: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  ):PageView.builder(
                     controller: model.pageController,
                     onPageChanged: model.changeRecommendation,
                     itemCount: model.isLoading && model.recommendations.isEmpty? 3 : model.recommendations.length,
                     itemBuilder: (_, i){
-                      return !model.isLoading && model.recommendations.isEmpty? Center(
-                        child: AppText(
-                          "No Recommendation at the moment",
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ):
+                      return
                       model.isLoading && model.recommendations.isEmpty? AppCard(
                         heights: height(context),
                         widths: width(context),

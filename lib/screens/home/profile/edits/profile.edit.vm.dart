@@ -5,8 +5,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_sound/flutter_sound.dart';
-import 'package:flutter_sound/public/flutter_sound_recorder.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -452,54 +450,6 @@ class ProfileEditViewModel extends BaseViewModel {
   var jobController = TextEditingController();
 
 
-  Future<void> _initRecorder() async {
-    startLoader();
-    _recorder = FlutterSoundRecorder();
-    await _recorder!.openRecorder();
-    _isRecorderInitialized = true;
-    stopLoader();
-    notifyListeners();
-  }
-
-  Future<void> startRecording() async {
-    try{
-      Directory tempDir = await getApplicationDocumentsDirectory();
-      path = '${tempDir.path}/audio.wav';
-
-      await _recorder!.startRecorder(
-        toFile: path,
-        codec: Codec.pcm16WAV,
-      );
-
-      remainingSeconds = recordDuration;
-      _startTimer();
-      notifyListeners();
-    }catch(err){
-      print(err);
-    }
-
-  }
-
-  Future<void> stopRecording() async {
-    if (_recorder!.isRecording) {
-      await _recorder!.stopRecorder();
-    }
-  }
-
-
-  void _startTimer() {
-    timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (remainingSeconds > 0) {
-        remainingSeconds--;
-        notifyListeners();
-      } else {
-        timer.cancel();
-        _recorder?.stopRecorder();
-        notifyListeners();
-      }
-    });
-  }
-
   updateProfileEdit()async{
     FocusManager.instance.primaryFocus?.unfocus();
     startLoader();
@@ -550,11 +500,12 @@ class ProfileEditViewModel extends BaseViewModel {
   uploadAudio()async{
     startLoader();
     try{
-      var res = await repository.uploadImage(image: path??"", isAudio: true);
+      var res = await repository.uploadImage(image: audioPath, isAudio: true);
       if(res.isRight()){
+        deletePath();
         await updateUserObject(
             goNext: (){},
-            profileImage: res.asRight().publicUrl??""
+            profileAudio: res.asRight().publicUrl??""
         );
       }
       stopLoader();
@@ -566,16 +517,26 @@ class ProfileEditViewModel extends BaseViewModel {
     }
   }
 
+  deletePath(){
+    audioPath = "";
+    notifyListeners();
+  }
 
-  FlutterSoundRecorder? _recorder;
-  bool _isRecorderInitialized = false;
-  num recordDuration = 60; // 1 minute in milliseconds
-  num remainingSeconds = 60;
-  String? path ;
-  Timer? timer;
+  String audioPath ="";
+
+  getAudio(String val){
+    audioPath = val;
+    notifyListeners();
+  }
+
+  late ChatState chatState;
+  String recordingPath = "";
+
+
 
 
   editProfileInit()async{
+    chatState = ChatState.none;
     fullNameController = TextEditingController(text: userService.user.name);
     jobController = TextEditingController(text: userService.user.basicDetails?.profession);
     dateOfBirthController = TextEditingController(text: Utils.toDate(DateTime.parse(userService.user.basicDetails?.dob??dateOfBirth.toString())));
@@ -595,7 +556,6 @@ class ProfileEditViewModel extends BaseViewModel {
       workTypeController = TextEditingController(text: userService.user.basicDetails?.profession);
     }
     locationInit();
-    await _initRecorder();
   }
 
   List<Map<String, String>> lookingForOptions =[
@@ -878,3 +838,11 @@ class ProfileEditViewModel extends BaseViewModel {
 
 }
 
+enum ChatState {
+  none,
+  record,
+  stop_record,
+  play_record,
+  send_audio_record,
+  pause_record
+}

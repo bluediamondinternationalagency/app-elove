@@ -96,6 +96,7 @@ class ActivityViewModel extends BaseViewModel {
       if(res.isRight()){
         List<GetChallengesResponse> challenged  = res.asRight();
         if(challenged.isNotEmpty){
+          challenges.clear();
           for(var challenge in challenged){
             if(challenge.active == true){
               challenges.add(challenge);
@@ -117,6 +118,7 @@ class ActivityViewModel extends BaseViewModel {
     try{
       var res = await repository.getAllFeeds();
       if(res.isRight()){
+        questions.clear();
         List<Questions> questionaire = res.asRight().questions??[];
         questions = questionaire.where((q) => q.state == "APPROVED" || (q.state == "SUBMITTED" && q.author?.id == userService.user.id)).toList();
       }

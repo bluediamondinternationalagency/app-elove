@@ -22,11 +22,12 @@ class NotificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseView<NotificationViewModel>(
+      onModelReady: (m)=> m.storeNotificationLengthViewed(notifications.length),
       builder: (_, model, theme, child)=> Scaffold(
         appBar: AppBar(
           title: const Text("Notification"),
         ),
-        body: notifications.isEmpty? Center(
+        body: notifications.isEmpty? const Center(
           child: Text("No notification"),
         ): ListView.builder(
           itemCount: notifications.length,

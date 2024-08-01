@@ -12,4 +12,8 @@ class NotificationViewModel extends BaseViewModel {
     navigationService.navigateToWidget(ReceivedWaveScreen(sender: user, type: type, index: index,));
   }
 
+  storeNotificationLengthViewed(int count) async {
+    await storageService.storeItem(key: "NotificationCount", value: count.toString());
+  }
+
 }
