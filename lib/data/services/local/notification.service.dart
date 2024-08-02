@@ -1,10 +1,20 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_background_service/flutter_background_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:r4m/data/cache/constants.dart';
+import 'package:r4m/data/model/notification-response.dart' as Not;
+
+import '../../../screens/home/bottom.nav.ui.dart';
+import '../../../screens/home/match/components/recieve-wave.ui.dart';
+import '../../model/notification-response.dart';
+import '../../model/user.model.dart';
+import '../../repository/repository.service.dart';
 
 Future<void> handleBackgroundMessage(RemoteMessage message) async{
 
@@ -19,7 +29,14 @@ class NotificationService{
   FlutterLocalNotificationsPlugin();
 
   static Future initialize() async {
-    await flutterLocalNotificationsPlugin
+    PermissionStatus status = await Permission.notification.request();
+    if(!status.isGranted){
+      if(Platform.isIOS && kDebugMode){}else{
+        await openAppSettings();
+      }
+    }
+
+    bool isAllowed =  await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
         IOSFlutterLocalNotificationsPlugin>()
         ?.requestPermissions(
@@ -28,7 +45,9 @@ class NotificationService{
         sound: true,
         provisional: false,
         critical: false
-    );
+    )?? false;
+    print("Is notification allowed::: $isAllowed");
+
     var androidInitialize = const AndroidInitializationSettings('mipmap/ic_launcher');
     var iOSInitialize = DarwinInitializationSettings(
         requestAlertPermission: true,
@@ -48,12 +67,48 @@ class NotificationService{
     await flutterLocalNotificationsPlugin.initialize(initializationsSettings);
 
     FirebaseMessaging.onMessage.listen(handleMessage);
-    Platform.isIOS? FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage): (){};
+    FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
     await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
       alert: true, // Required to display a heads up notification
       badge: true,
       sound: true,
     );
+
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
+      print("Tapped");
+      Not.NotificationResponse response = Not.NotificationResponse.fromJson(jsonDecode(message.data["extraData"]));
+
+      NotificationEntity? notificationEntity = notificationEntityFromString(response.type??"");
+
+      navigateToSenderWave(User user, String type, int index)async{
+        navigationService.navigateToWidget(ReceivedWaveScreen(sender: user, type: type, index: index,));
+      }
+
+      notificationEntity == NotificationEntity.sent_match_request?
+          (){
+        cache.matchInitialIndex = 1;
+        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 2,));
+      }:
+      response.type == "question_approved"?
+          (){
+        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 1,));
+      }:
+      notificationEntity == NotificationEntity.match?
+          (){
+            cache.matchInitialIndex = 2;
+        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 2,));
+      }:
+      notificationEntity == NotificationEntity.received_gesture && response.data?.type == 'wave'?
+          ()=> navigateToSenderWave(response.data?.sender??User(), 'wave', 0):
+      notificationEntity == NotificationEntity.received_gesture && response.data?.type == 'heart'?
+          ()=> navigateToSenderWave(response.data?.sender??User(),'heart', 0):
+      notificationEntity == NotificationEntity.received_match_request?
+          (){
+            cache.matchInitialIndex = 0;
+        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 2,));
+      }:(){};
+
+    });
 
     // FirebaseMessaging.onMessageOpenedApp
 
@@ -62,12 +117,17 @@ class NotificationService{
 
   static handleMessage(RemoteMessage? message){
     if (message!=null){
-      showBigTextNotification(title: "${message.notification?.title}", body: "${message.notification?.body}");
+      try{
+        Not.NotificationResponse response = Not.NotificationResponse.fromJson(jsonDecode(message.data["extraData"]));
+        showBigTextNotification(title: "${response.title}", body: "${response.body}", payload: (message.data["extraData"]??"").toString());
+      }catch(err){
+        debugPrint(err.toString());
+      }
     }
   }
 
   static Future showBigTextNotification({var id =0,required String title, required String body,
-    var payload
+    String? payload
   } ) async {
     AndroidNotificationDetails androidPlatformChannelSpecifics =
     const  AndroidNotificationDetails(

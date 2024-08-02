@@ -15,7 +15,7 @@ class ReceivedMatchResponse {
   bool? rejected;
   String? createdAt;
   String? updatedAt;
-  Sender? sender;
+  User? sender;
 
   ReceivedMatchResponse(
       {this.id,
@@ -34,7 +34,7 @@ class ReceivedMatchResponse {
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     sender =
-    json['sender'] != null ? new Sender.fromJson(json['sender']) : null;
+    json['sender'] != null ? new User.fromJson(json['sender']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -47,29 +47,6 @@ class ReceivedMatchResponse {
     data['updatedAt'] = this.updatedAt;
     if (this.sender != null) {
       data['sender'] = this.sender!.toJson();
-    }
-    return data;
-  }
-}
-
-class Sender {
-  String? name;
-  BasicDetails? basicDetails;
-
-  Sender({this.name, this.basicDetails});
-
-  Sender.fromJson(Map<String, dynamic> json) {
-    name = json['name'];
-    basicDetails = json['basicDetails'] != null
-        ? new BasicDetails.fromJson(json['basicDetails'])
-        : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    if (this.basicDetails != null) {
-      data['basicDetails'] = this.basicDetails!.toJson();
     }
     return data;
   }

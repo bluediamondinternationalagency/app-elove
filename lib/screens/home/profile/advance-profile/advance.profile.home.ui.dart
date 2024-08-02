@@ -139,69 +139,7 @@ class BioGraphy extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 10.sp.sbH,
-          // const AppText(
-          //   "1. Gender",
-          //   color : Color(0xFF3B3434),
-          // ),
-          // 10.0.sbH,
-          // GridView.builder(
-          //   itemCount: model.gender.length,
-          //   physics: const NeverScrollableScrollPhysics(),
-          //   shrinkWrap: true,
-          //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          //     crossAxisCount: 2,
-          //     crossAxisSpacing: 16.sp,
-          //     mainAxisSpacing: 16.sp,
-          //     childAspectRatio: 1.5, // Adjust the aspect ratio as needed
-          //     // Set the itemExtent to fix the height of each item
-          //     // You may need to adjust the value based on your design
-          //     mainAxisExtent: 53.sp,
-          //   ),
-          //   itemBuilder: (_,i){
-          //     return AppCard(
-          //       onTap: ()=> model.onChangeGender(model.gender[i]),
-          //       color: model.selectedGender == model.gender[i]? primaryColor: Theme.of(context).colorScheme.secondary,
-          //       borderWidth: 1.sp,
-          //       bordered: true,
-          //       borderColor: model.selectedGender == model.gender[i]? primaryColor: Theme.of(context).colorScheme.onPrimary,
-          //       child: AppText(
-          //         model.gender[i],
-          //         color: model.selectedGender == model.gender[i]? Colors.white:textColorLightMode,
-          //         align: TextAlign.center,
-          //       ),
-          //     );
-          //   },
-          // ),
-          // 20.sp.sbH,
-          // Divider(height: 1.sp, color: Theme.of(context).dividerColor,),
-          // 16.sp.sbH,
-          // AppTextField(
-          //   controller: model.ageController,
-          //   inputFormatters: [
-          //     FilteringTextInputFormatter.digitsOnly,
-          //   ],
-          //   onChanged: model.onChange,
-          //   hint: "2. Age",
-          //   hintText: "Enter your age",
-          //   hintColor: const Color(0xFFBFACAC),
-          //   validator: (val){
-          //     String value = val??"";
-          //     if(value.isEmpty){
-          //       return "";
-          //     }else{
-          //       num valueInt = num.parse(value);
-          //       if(valueInt < 18){
-          //         return "You are too young for this app";
-          //       }
-          //       return null;
-          //     }
-          //     return null;
-          //   },
-          // ),
-          // 10.sp.sbH,
-          // Divider(height: 1.sp, color: Theme.of(context).dividerColor,),
-          16.sp.sbH,
+          10.sp.sbH,
           AppTextField(
             controller: model.heightController,
             inputFormatters: [

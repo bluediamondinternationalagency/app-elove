@@ -410,13 +410,13 @@ class AdvanceProfileViewModel extends BaseViewModel{
   String? selectedMaritalStatus;
 
   onChangeType({String? val, int? index})async{
-    if(val != null){
-      selectedProfileType = val;
+    if(index!=null){
+      selectedProfileType = profileType[index];
       notifyListeners();
       return;
     }
-    if(index!=null){
-      selectedProfileType = profileType[index];
+    if(val != null){
+      selectedProfileType = val;
       notifyListeners();
       return;
     }
@@ -442,7 +442,8 @@ class AdvanceProfileViewModel extends BaseViewModel{
 
   sendTraits()async{
     updateAdvanceProfile(
-      traits: selectedTraits
+      traits: selectedTraits,
+      doNext: ()=>  onChangeType(index: 2)
     );
   }
 
@@ -451,7 +452,8 @@ class AdvanceProfileViewModel extends BaseViewModel{
       stateOfOrigin: selectedState?.name,
       countryOfOrigin: selectedCountry?.name,
       localGovArea: selectedLGA?.name,
-      languagesSpoken: languages.isEmpty ? null : languages
+      languagesSpoken: languages.isEmpty ? null : languages,
+      doNext: ()=>  onChangeType(index: 3)
     );
   }
 
@@ -471,7 +473,8 @@ class AdvanceProfileViewModel extends BaseViewModel{
       bodyType: selectedBodyType,
       genotype: selectedGenotype,
       bloodGroup: selectedBloodGroup,
-      skinTone: selectedSkinTone
+      skinTone: selectedSkinTone,
+      doNext: ()=> onChangeType(index: 1)
     );
   }
 
@@ -503,6 +506,7 @@ class AdvanceProfileViewModel extends BaseViewModel{
     String? localGovArea,
     String? maritalStatus,
     num? numChildren,
+    VoidCallback? doNext
   }) async {
     try{
       startLoader();
@@ -528,6 +532,9 @@ class AdvanceProfileViewModel extends BaseViewModel{
         showCustomToast("Profile Updated successful", success: true);
         stopLoader();
         notifyListeners();
+        if(doNext != null){
+          doNext();
+        }
       }
       stopLoader();
       notifyListeners();

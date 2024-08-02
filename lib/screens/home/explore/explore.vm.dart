@@ -28,7 +28,7 @@ class ExploreHomeViewModel extends BaseViewModel {
   var flowerTextController = TextEditingController();
 
   goToFilter()async{
-    navigationService.navigateToWidget(const FilterScreen());
+    navigationService.navigateToWidget(const FilterScreen()).whenComplete(init);
   }
 
   getFeeds()async{

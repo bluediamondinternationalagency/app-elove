@@ -555,7 +555,7 @@ class ProfileEditViewModel extends BaseViewModel {
     if(userService.user.basicDetails?.profession != null){
       workTypeController = TextEditingController(text: userService.user.basicDetails?.profession);
     }
-    locationInit();
+    // locationInit();
   }
 
   List<Map<String, String>> lookingForOptions =[

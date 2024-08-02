@@ -24,13 +24,14 @@ class SoundPlayer extends StatefulWidget {
   State<SoundPlayer> createState() => _SoundPlayerState();
 }
 
-class _SoundPlayerState extends State<SoundPlayer> {
+class _SoundPlayerState extends State<SoundPlayer> with WidgetsBindingObserver {
   final AudioPlayer _audioPlayer = AudioPlayer();
   Duration _duration = Duration.zero;
   Duration _position = Duration.zero;
   bool _isPlaying = false;
 
   Future<void> _playSound() async {
+    await init();
     if(widget.fromFile == true){
       await _audioPlayer.play(DeviceFileSource(widget.url ?? "", mimeType: 'audio/wav'));
     }else{
@@ -43,8 +44,17 @@ class _SoundPlayerState extends State<SoundPlayer> {
   }
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if(state != AppLifecycleState.resumed){
+      if(_isPlaying){
+        _stopSound();
+      }
+    }
+    super.didChangeAppLifecycleState(state);
+  }
+
+  init()async{
+
     if (widget.url != null) {
       _audioPlayer.onDurationChanged.listen((duration) {
         setState(() {
@@ -61,7 +71,14 @@ class _SoundPlayerState extends State<SoundPlayer> {
           _isPlaying = state == PlayerState.playing;
         });
       });
+      _audioPlayer.state;
     }
+  }
+
+  @override
+  void initState() {
+    init();
+    super.initState();
   }
 
   String _formatDuration(Duration duration) {
@@ -74,79 +91,69 @@ class _SoundPlayerState extends State<SoundPlayer> {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      bordered: true,
-      borderWidth: 2.sp,
-      borderColor: Theme.of(context).colorScheme.secondary,
-      child: Row(
-        children: [
-          Container(
-            padding: 5.sp.padA,
+    return Row(
+      children: [
+        Container(
+          padding: 5.sp.padA,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            color: Color(0xFFDD3535),
+          ),
+          child: InkWell(
+            onTap: widget.url !=null? (_isPlaying ? _stopSound : _playSound) : (){},
+            child: Icon(
+              _isPlaying ? Icons.pause : Icons.play_arrow_rounded,
+              color: Colors.white,
+              size: 24.sp,
+            ),
+          ),
+        ),
+        10.sp.sbW,
+        Expanded(
+          child: Stack(
             alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: Color(0xFFDD3535),
-            ),
-            child: InkWell(
-              onTap: widget.url !=null? (_isPlaying ? _stopSound : _playSound) : (){},
-              child: Icon(
-                _isPlaying ? Icons.pause : Icons.play_arrow_rounded,
-                color: Colors.white,
-                size: 24.sp,
+            children: [
+              LayoutBuilder(
+                builder: (_, constraints) {
+                  double width = constraints.maxWidth;
+                  double progress = _duration.inMilliseconds > 0
+                      ? _position.inMilliseconds / _duration.inMilliseconds
+                      : 0;
+                  return SizedBox(
+                    height: 9.sp,
+                    child: Stack(
+                      alignment: Alignment.centerLeft,
+                      children: [
+                        AppCard(
+                          heights: 2.5.sp,
+                          widths: width,
+                          color: const Color(0xFFF0EBEB),
+                        ),
+                        AppCard(
+                          heights: 9.sp,
+                          widths: width * progress,
+                          color: primaryColor,
+                        ),
+                      ],
+                    ),
+                  );
+                },
               ),
-            ),
+            ],
           ),
-          10.sp.sbW,
-          Expanded(
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                LayoutBuilder(
-                  builder: (_, constraints) {
-                    double width = constraints.maxWidth;
-                    double progress = _duration.inMilliseconds > 0
-                        ? _position.inMilliseconds / _duration.inMilliseconds
-                        : 0;
-                    return SizedBox(
-                      height: 9.sp,
-                      child: Stack(
-                        alignment: Alignment.centerLeft,
-                        children: [
-                          AppCard(
-                            heights: 2.5.sp,
-                            widths: width,
-                            color: const Color(0xFFF0EBEB),
-                          ),
-                          AppCard(
-                            heights: 9.sp,
-                            widths: width * progress,
-                            color: primaryColor,
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-          10.sp.sbW,
-          AppText(
-            "${_isPlaying ? "${_formatDuration(_position)} / " : ""}${_formatDuration(_duration)}",
-            isBold: true,
-            color: widget.blackText == true? null : Colors.white,
-            size: 10.sp,
-          ),
-        ],
-      ),
+        ),
+        10.sp.sbW,
+        AppText(
+          "${_isPlaying ? "${_formatDuration(_position)} / " : ""}${_formatDuration(_duration)}",
+          isBold: true,
+          color: widget.blackText == true? null : Colors.white,
+          size: 10.sp,
+        ),
+      ],
     );
   }
 
-  @override
-  void dispose() {
-    _audioPlayer.dispose();
-    super.dispose();
-  }
 }
 
 class AudioRecorders extends StatefulWidget {
@@ -263,66 +270,71 @@ class _AudioRecorderState extends State<AudioRecorders> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          padding: 5.sp.padA,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: primaryColor,
-          ),
-          child: InkWell(
-            onTap: isRecording ? stopRecorder : startRecorder,
-            child: Icon(
-              isRecording ? Icons.pause_circle_outline : Icons.play_circle_outline,
-              color: Colors.white,
-              size: 24.sp,
+    return AppCard(
+      bordered: true,
+      borderWidth: 2.sp,
+      borderColor: Theme.of(context).colorScheme.secondary,
+      child: Row(
+        children: [
+          Container(
+            padding: 5.sp.padA,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: primaryColor,
+            ),
+            child: InkWell(
+              onTap: isRecording ? stopRecorder : startRecorder,
+              child: Icon(
+                isRecording ? Icons.pause_circle_outline : Icons.play_circle_outline,
+                color: Colors.white,
+                size: 24.sp,
+              ),
             ),
           ),
-        ),
-        10.sp.sbW,
-        Expanded(
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              LayoutBuilder(
-                builder: (_, constraints) {
-                  double width = constraints.maxWidth;
-                  double progress = remainingSeconds > 0
-                      ? (60 - remainingSeconds) / 60
-                      : 0;
-                  return SizedBox(
-                    height: 9.sp,
-                    child: Stack(
-                      alignment: Alignment.centerLeft,
-                      children: [
-                        AppCard(
-                          heights: 2.5.sp,
-                          widths: width,
-                          color: const Color(0xFFF0EBEB),
-                        ),
-                        AppCard(
-                          heights: 9.sp,
-                          widths: width * progress,
-                          color: primaryColor,
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ],
+          10.sp.sbW,
+          Expanded(
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                LayoutBuilder(
+                  builder: (_, constraints) {
+                    double width = constraints.maxWidth;
+                    double progress = remainingSeconds > 0
+                        ? (60 - remainingSeconds) / 60
+                        : 0;
+                    return SizedBox(
+                      height: 9.sp,
+                      child: Stack(
+                        alignment: Alignment.centerLeft,
+                        children: [
+                          AppCard(
+                            heights: 2.5.sp,
+                            widths: width,
+                            color: const Color(0xFFF0EBEB),
+                          ),
+                          AppCard(
+                            heights: 9.sp,
+                            widths: width * progress,
+                            color: primaryColor,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
-        ),
-        10.sp.sbW,
-        AppText(
-          isRecording ? "$remainingSeconds / 60" : "",
-          isBold: true,
-          color: Colors.black,
-          size: 10.sp,
-        ),
-      ],
+          10.sp.sbW,
+          AppText(
+            isRecording ? "$remainingSeconds / 60" : "",
+            isBold: true,
+            color: Colors.black,
+            size: 10.sp,
+          ),
+        ],
+      ),
     );
   }
 }

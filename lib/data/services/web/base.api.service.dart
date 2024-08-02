@@ -229,7 +229,9 @@ Future<bool> refreshAuthToken() async {
     if (response.statusCode == 201 || response.statusCode == 200) {
       print('refresh token went through');
       print("result : ${response.data}");
+      final box = GetStorage();
       RefreshResponse res = RefreshResponse.fromJson(jsonDecode(response.data));
+      box.write(DbTable.TOKEN_TABLE_NAME, res.accessToken??"");
       newToken = res.accessToken;
       LoginResponse responseData = LoginResponse(
           refreshToken: res.refreshToken,

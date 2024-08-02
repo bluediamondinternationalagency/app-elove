@@ -38,9 +38,14 @@ class FilterViewModel extends BaseViewModel {
         numChildren: children == null? null : num.parse(children??"0").toInt()
       );
       if(res.isRight()){
-        showCustomToast("Search filter set", success: true);
-        stopLoader();
-        notifyListeners();
+        if(clear){
+          await init();
+        }else{
+          showCustomToast("Search filter set", success: true);
+          stopLoader();
+          notifyListeners();
+        }
+
       }else{
         showCustomToast(res.asLeft().message??"");
         stopLoader();

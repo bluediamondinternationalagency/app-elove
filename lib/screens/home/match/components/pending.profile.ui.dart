@@ -77,8 +77,8 @@ class PendingProfileView extends StatelessWidget {
                                 ),
                                 2.sp.sbW,
                                 AppText(
-                                  // "${receivedResponse.sender?.materialPoints?.total??0} ${LocaleData.materialPoints.convertString()}",
-                                  "0 ${LocaleData.materialPoints.convertString()}",
+                                  "${receivedResponse.sender?.materialPoints?.total??0} ${LocaleData.materialPoints.convertString()}",
+                                  // "0 ${LocaleData.materialPoints.convertString()}",
                                   size: 10.sp,
                                   color: appPurple,
                                   align: TextAlign.center,
@@ -184,7 +184,7 @@ class PendingProfileView extends StatelessWidget {
                           onTap: ()=> model.popDialog(
                               context: context,
                               title: "Reject ${(receivedResponse.sender?.name??"").toTitleCase()} Request",
-                              onTap: ()=> model.rejectMatchRequest(receivedResponse.id??"")
+                              onTap: ()=> model.rejectMatchRequest(receivedResponse.sender?.id??"")
                           ),
                           backGroundColor: Theme.of(context).cardColor,
                           textColor: primaryColor,
