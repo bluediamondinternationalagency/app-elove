@@ -286,7 +286,7 @@ class _AudioRecorderState extends State<AudioRecorders> {
             child: InkWell(
               onTap: isRecording ? stopRecorder : startRecorder,
               child: Icon(
-                isRecording ? Icons.pause_circle_outline : Icons.play_circle_outline,
+                isRecording ? Icons.stop : Icons.mic,
                 color: Colors.white,
                 size: 24.sp,
               ),
