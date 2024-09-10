@@ -18,8 +18,8 @@ class MatchResponse {
   bool? dissolved;
   String? createdAt;
   String? updatedAt;
-  Match? match;
-  Match? initiator;
+  User? match;
+  User? initiator;
 
   MatchResponse(
       {this.id,
@@ -40,9 +40,9 @@ class MatchResponse {
     dissolved = json['dissolved'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
-    match = json['match'] != null ? new Match.fromJson(json['match']) : null;
+    match = json['match'] != null ? new User.fromJson(json['match']) : null;
     initiator = json['initiator'] != null
-        ? new Match.fromJson(json['initiator'])
+        ? new User.fromJson(json['initiator'])
         : null;
   }
 
@@ -60,32 +60,6 @@ class MatchResponse {
     }
     if (this.initiator != null) {
       data['initiator'] = this.initiator!.toJson();
-    }
-    return data;
-  }
-}
-
-class Match {
-  String? id;
-  String? name;
-  BasicDetails? basicDetails;
-
-  Match({this.id, this.name, this.basicDetails});
-
-  Match.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    basicDetails = json['basicDetails'] != null
-        ? new BasicDetails.fromJson(json['basicDetails'])
-        : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    if (this.basicDetails != null) {
-      data['basicDetails'] = this.basicDetails!.toJson();
     }
     return data;
   }

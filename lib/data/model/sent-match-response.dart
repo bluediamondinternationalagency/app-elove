@@ -14,7 +14,7 @@ class SentMatchResponse {
   bool? rejected;
   String? createdAt;
   String? updatedAt;
-  Recipient? recipient;
+  User? recipient;
 
   SentMatchResponse(
       {this.id,
@@ -33,7 +33,7 @@ class SentMatchResponse {
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     recipient = json['recipient'] != null
-        ? new Recipient.fromJson(json['recipient'])
+        ? new User.fromJson(json['recipient'])
         : null;
   }
 
@@ -47,29 +47,6 @@ class SentMatchResponse {
     data['updatedAt'] = this.updatedAt;
     if (this.recipient != null) {
       data['recipient'] = this.recipient!.toJson();
-    }
-    return data;
-  }
-}
-
-class Recipient {
-  String? name;
-  BasicDetails? basicDetails;
-
-  Recipient({this.name, this.basicDetails});
-
-  Recipient.fromJson(Map<String, dynamic> json) {
-    name = json['name'];
-    basicDetails = json['basicDetails'] != null
-        ? new BasicDetails.fromJson(json['basicDetails'])
-        : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    if (this.basicDetails != null) {
-      data['basicDetails'] = this.basicDetails!.toJson();
     }
     return data;
   }

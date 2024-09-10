@@ -75,6 +75,7 @@ class ExploreService {
     String? skinTone,
     String? stateOfOrigin,
     String? maritalStatus,
+    String? mustSpeak,
     num? numChildren,
   }) async {
     try {
@@ -106,7 +107,7 @@ class ExploreService {
         "genotype": genotype,
         "bodyType": bodyType,
         "skinTone": skinTone,
-        "mustSpeak": "English"
+        "mustSpeak": mustSpeak
       };
       Response response = await connect().patch("users/filter", data:clear ? data: removeNullValues(data));
       return Right(ResModel.fromJson(jsonDecode(response.data)));

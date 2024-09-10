@@ -15,6 +15,7 @@ import 'package:r4m/widget/apptexts.dart';
 import 'package:r4m/widget/default-profile-pic.dart';
 
 import '../../base.ui.dart';
+import '../match/components/pending.profile.ui.dart';
 import 'advance-profile/advance.profile.home.ui.dart';
 import 'edits/basic.profule.edit.ui.dart';
 import 'profile.home.vm.dart';
@@ -39,7 +40,6 @@ class ProfileHomeScreen extends StatelessWidget {
           child: ListView(
             children: [
               Container(
-                height: 250.45.sp,
                 width: width(context),
                 padding: 24.sp.padA,
                 child: Column(
@@ -54,34 +54,27 @@ class ProfileHomeScreen extends StatelessWidget {
                       isBold: true,
                       size: 16.sp,
                     ),
+                    16.sp.sbH,
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(width: 1.sp, color: const Color(0xFFE5DEDE)),
-                            borderRadius: BorderRadius.circular(40.sp)
-                          ),
-                          padding: EdgeInsets.symmetric(horizontal: 10.sp, vertical: 3.sp),
-                          child: AppText(
-                            model.userService.user.basicDetails?.religion == null? "": (religionOptions.firstWhere((element) => element['value']== (model.userService.user.basicDetails?.religion??""))['title']??"").toTitleCase(),
-                            size: 10.sp,
-                          ),
-                        ),
-                        10.sp.sbW,
-                        Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(width: 1.sp, color: const Color(0xFFE5DEDE)),
-                            borderRadius: BorderRadius.circular(40.sp)
-                          ),
-                          padding: EdgeInsets.symmetric(horizontal: 10.sp, vertical: 3.sp),
-                          child: AppText(
-                            (model.userService.user.basicDetails?.profession??"").toTitleCase(),
-                            size: 10.sp,
+                        Expanded(
+                          child: Wrap(
+                              spacing: 1.sp, // Adjust spacing between chips
+                              runSpacing: 1.sp, // Adjust spacing between lines of chips
+                              direction: Axis.horizontal,
+                              alignment: WrapAlignment.center,
+                              children: List.generate(model.myList.length, (index) {
+                                return OptionChip(
+                                    text: model.myList[index],
+                                    isTheSame:  false
+                                );
+                              }
+                              )
                           ),
                         ),
                       ],
                     ),
+                    16.sp.sbH,
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -118,8 +111,8 @@ class ProfileHomeScreen extends StatelessWidget {
                       child: InkWell(
                         onTap: model.navigateToBasic,
                         child: SizedBox(
-                          height: 59.sp,
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Image.asset(
                                 AppImages.basicCard, height: 59.sp, width: 45.45.sp,
@@ -139,6 +132,7 @@ class ProfileHomeScreen extends StatelessWidget {
                                       LocaleData.addBasicInfo.convertString(),
                                       size: 10.sp,
                                     ),
+                                    10.sp.sbH,
                                     Row(
                                       children: [
                                         Expanded(
@@ -194,7 +188,9 @@ class ProfileHomeScreen extends StatelessWidget {
 
                                   ],
                                 ),
-                              )
+                              ),
+                              10.sp.sbW,
+                              const Icon(Icons.arrow_right)
                             ],
                           ),
                         ),
@@ -210,6 +206,7 @@ class ProfileHomeScreen extends StatelessWidget {
                         child: SizedBox(
                           height: 59.sp,
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Image.asset(
                                 AppImages.advanced, height: 59.sp, width: 45.45.sp,
@@ -229,6 +226,7 @@ class ProfileHomeScreen extends StatelessWidget {
                                       LocaleData.standOutFromTheCrowd.convertString(),
                                       size: 10.sp,
                                     ),
+                                    10.sp.sbH,
                                     Row(
                                       children: [
                                         Expanded(
@@ -284,7 +282,9 @@ class ProfileHomeScreen extends StatelessWidget {
 
                                   ],
                                 ),
-                              )
+                              ),
+                              10.sp.sbW,
+                              const Icon(Icons.arrow_right)
                             ],
                           ),
                         ),
@@ -308,7 +308,8 @@ class ProfileHomeScreen extends StatelessWidget {
                                   size: 13.sp,
                                 ),
                               ),
-                              SvgPicture.asset(AppImages.arrowForward, height: 10.62.sp, width: 20.sp, color: theme.isDark? Colors.white: null,)
+                              10.sp.sbW,
+                              const Icon(Icons.arrow_right)
                             ],
                           ),
                         ),

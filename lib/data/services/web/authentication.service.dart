@@ -8,7 +8,6 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:r4m/data/model/user.model.dart';
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
-import 'package:path/path.dart' as path;
 
 import '../../model/check.number.model.dart';
 import '../../model/country-res.dart';
@@ -555,6 +554,29 @@ class AuthenticationService {
         ]);
       }
       Response response = await connect().post("upload/images", data: formData);
+      return Right(MultipleUploadResponse.fromJson(jsonDecode(response.data)));
+    } on DioError catch (e) {
+      return Left(resModelFromJson(e.response?.data));
+    } catch (e) {
+      return Left(ResModel(message: e.toString()));
+    }
+  }
+
+  Future<Either<ResModel, MultipleUploadResponse>> uploadVideos({required List<String> images}) async {
+    try {
+      FormData formData = FormData();
+
+      for (var e in images) {
+        String? type = lookupMimeType(e);
+        String fileType = type??"";
+        String useType = fileType.contains("image")?"image":"video";
+        String useFinal = fileType.contains("image")?"jpeg":"mp4";
+
+        formData.files.addAll([
+          MapEntry("videos", await MultipartFile.fromFile(e, contentType: MediaType(useType, useFinal))),
+        ]);
+      }
+      Response response = await connect().post("upload/videos", data: formData);
       return Right(MultipleUploadResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
       return Left(resModelFromJson(e.response?.data));

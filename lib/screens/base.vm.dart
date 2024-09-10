@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:connectivity/connectivity.dart';
 import 'package:cupertino_modal_sheet/cupertino_modal_sheet.dart';
 import 'package:flutter/material.dart';
@@ -5,8 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:r4m/data/cache/app-images.dart';
-import 'package:r4m/data/services/local/location.service.dart';
-import 'package:r4m/data/services/local/location.service.dart';
+import 'package:mime/mime.dart';
 import 'package:r4m/utils/string-extensions.dart';
 import 'package:r4m/utils/widget_extensions.dart';
 
@@ -47,6 +48,11 @@ class BaseViewModel extends ChangeNotifier {
     if (status == PermissionStatus.denied) {
       await Permission.microphone.request();
     }
+  }
+
+  bool isVideoFile(File file) {
+    final mimeType = lookupMimeType(file.path);
+    return mimeType != null && mimeType.startsWith('video');
   }
 
   changeLanguage(){

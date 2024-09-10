@@ -11,6 +11,7 @@ import 'package:r4m/widget/apptexts.dart';
 import 'package:r4m/widget/svg_builder.dart';
 
 import '../../../../data/model/match-response.dart';
+import '../../../../data/model/user.model.dart';
 import '../../../base.ui.dart';
 import '../match.vm.dart';
 
@@ -20,7 +21,7 @@ class MatchDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Match? showOther = userService.user.id == matchResponse.initiatorId? matchResponse.match: matchResponse.initiator;
+    User? showOther = userService.user.id == matchResponse.initiatorId? matchResponse.match: matchResponse.initiator;
     return BaseView<MatchHomeViewModel>(
       notDefaultLoading: true,
       builder: (_, model, theme, child)=> Scaffold(
@@ -112,7 +113,7 @@ class MatchDetailView extends StatelessWidget {
                           align: TextAlign.center,
                         ),
                         10.sp.sbH,
-                        const AppText("Make the first move, say hello!",
+                        const AppText("Make the first move—say hello!",
                           align: TextAlign.center,
                         ),
                       ],
@@ -128,7 +129,7 @@ class MatchDetailView extends StatelessWidget {
                         InkWell(
                           onTap: ()=> model.popDialog(
                             context: context,
-                            title: "Un-match ${(showOther?.name??"").toTitleCase()}",
+                            title: "Unmatch ${(showOther?.name??"").toTitleCase()}",
                             onTap: ()=> model.unMatchUser(showOther?.id??"")
                           ),
                           child: Padding(

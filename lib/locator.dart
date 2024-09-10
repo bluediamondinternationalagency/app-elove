@@ -26,6 +26,7 @@ import 'screens/home/chat/chat-home-vm.dart';
 import 'screens/home/explore/explore.vm.dart';
 import 'screens/home/explore/filter/filter.vm.dart';
 import 'screens/home/feeds/activity/activity.vm.dart';
+import 'screens/home/feeds/activity/contest/contest.vm.dart';
 import 'screens/home/feeds/activity/create-feed/create-feed.vm.dart';
 import 'screens/home/feeds/activity/feed-details/feed-details.vm.dart';
 import 'screens/home/feeds/feed-home.vm.dart';
@@ -87,4 +88,5 @@ registerViewModel(){
   locator.registerFactory<LeaderBoardViewModel>(() => LeaderBoardViewModel());
   locator.registerFactory<MaterialPointViewModel>(() => MaterialPointViewModel());
   locator.registerFactory<FilterViewModel>(() => FilterViewModel());
+  locator.registerFactory<ContestViewModel>(() => ContestViewModel());
 }

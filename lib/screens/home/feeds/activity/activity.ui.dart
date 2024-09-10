@@ -79,20 +79,20 @@ class ActivityScreen extends StatelessWidget {
                         AppCard(
                           bordered: true,
                           borderColor: const Color(0xFFE5DEDE),
-                          color: const Color(0xFFF0EBEB),
+                          color: theme.isDark? Theme.of(context).cardColor: const Color(0xFFF0EBEB),
                           borderWidth: 1.sp,
                           // padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 25.sp),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               AppText(
-                                "Daily Growth Task",
+                                "Daily Task Progress",
                                 size: 12.sp,
                                 weight: FontWeight.w700,
                               ),
                               5.sp.sbH,
                               AppText(
-                                "We’ll reward you immediately with material points after each task completions",
+                                "You will be rewarded with material points immediately after completing each task.",
                                 size: 10.sp,
                               ),
                               16.sp.sbH,
@@ -180,7 +180,6 @@ class ActivityScreen extends StatelessWidget {
                                                   AppText(
                                                     "${model.challenges[i].reward} ${LocaleData.materialPoints.convertString()}",
                                                     size: 8.sp,
-                                                    color: const Color(0xFF776767),
                                                   )
                                                 ],
                                               ),
@@ -214,7 +213,12 @@ class ActivityScreen extends StatelessWidget {
                               )
                             ],
                           ),
-                        )
+                        ),
+                        16.sp.sbH,
+                        InkWell(
+                          onTap: model.navigateToContest,
+                          child: Image.asset(AppImages.coupleCard)
+                        ),
                       ],
                     ),
                   ),
@@ -222,7 +226,7 @@ class ActivityScreen extends StatelessWidget {
                   Padding(
                     padding: 16.sp.padA,
                     child: AppText(
-                      "Community Feeds",
+                      "Community Feed",
                       size: 13.sp,
                       weight: FontWeight.w700,
                     ),
@@ -314,7 +318,7 @@ class ActivityScreen extends StatelessWidget {
                                           AppText(
                                             "Question",
                                             size: 13.sp,
-                                            color: const Color(0xFF776767),
+                                            color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7),
                                           ),
                                           16.sp.sbW,
                                           model.questions[i].state == "SUBMITTED"? SvgPicture.asset(
@@ -328,7 +332,7 @@ class ActivityScreen extends StatelessWidget {
                                       AppText(
                                         (model.questions[i].content??""),
                                         size: 20.sp,
-                                        color: const Color(0xFF3B3434),
+                                        // color: const Color(0xFF3B3434),
                                         weight: FontWeight.w600,
                                       ),
                                       15.sp.sbH,
@@ -355,7 +359,7 @@ class ActivityScreen extends StatelessWidget {
                                           AppText(
                                             "${model.questions[i].cCount?.answers??0} ${model.questions[i].cCount?.answers == 0 || model.questions[i].cCount?.answers == 1?"comment":"comments"}",
                                             size: 10.sp,
-                                            color: const Color(0xFF776767),
+                                            color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.8),
                                           )
                                         ],
                                       )

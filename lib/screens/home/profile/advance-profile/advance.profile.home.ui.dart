@@ -84,7 +84,7 @@ class TraitsScreen extends StatelessWidget {
       children: [
         10.sp.sbH,
         const AppText(
-          "Select your top 10 traits",
+          "Choose your top 10 personal traits.",
           color : Color(0xFF3B3434),
         ),
         20.0.sbH,
@@ -280,7 +280,7 @@ class MaritalAndFamily extends StatelessWidget {
               FilteringTextInputFormatter.digitsOnly,
             ],
             onChanged: model.onChange,
-            hint: "2. Number of children",
+            hint: "2. How many children do you have?",
             hintText: "Enter amount of children",
             hintColor: const Color(0xFFBFACAC),
           ),
@@ -536,7 +536,7 @@ class CultureAndTribe extends StatelessWidget {
           Divider(height: 1.sp, color: Theme.of(context).dividerColor,),
           20.sp.sbH,
           const AppText(
-            "4. What languages do your speak?",
+            "4. Which languages are you fluent in?",
             color : Color(0xFF3B3434),
           ),
           20.sp.sbH,

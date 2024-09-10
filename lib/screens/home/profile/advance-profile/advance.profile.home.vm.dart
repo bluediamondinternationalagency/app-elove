@@ -237,9 +237,9 @@ class AdvanceProfileViewModel extends BaseViewModel{
   }
 
   List<String> profileType = [
-    "Biological Characteristics",
-    "Personal Characteristics",
-    "Culture and tribe",
+    "Physical Attributes",
+    "Personal Traits",
+    "Cultural Background and Tribe",
     "Family and Relationship",
   ];
 

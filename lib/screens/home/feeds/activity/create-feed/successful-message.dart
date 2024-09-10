@@ -154,12 +154,12 @@ class _SuccessfulMessageState extends State<SuccessfulMessage> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       AppText(
-                        "Review take about 30 mins ",
+                        "Review takes 30 minutes.",
                         size: 16.sp,
                         weight: FontWeight.w700,
                       ),
                       AppText(
-                        "We will notify you in a moment",
+                        "We will notify you shortly",
                         size: 13.sp,
                       ),
 
@@ -170,7 +170,7 @@ class _SuccessfulMessageState extends State<SuccessfulMessage> {
               AppButton(
                 isLoading: false,
                 onTap: isFirst? goToNext: goHome,
-                text: isFirst? "Continue": "Return to feeds",
+                text: isFirst? "Continue": "Return to feed",
               ),
               10.sp.sbH
             ],

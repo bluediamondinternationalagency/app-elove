@@ -40,7 +40,7 @@ class ReceivedMatchView extends StatelessWidget {
     return !isLoading && sendResponses.isEmpty?
     Center(
       child: AppText(
-        "You have received no match request",
+        "You have not received any match requests.",
         size: 15.sp,
         weight: FontWeight.w600,
       ),

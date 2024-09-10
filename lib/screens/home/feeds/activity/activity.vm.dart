@@ -5,10 +5,15 @@ import 'package:r4m/utils/snack_message.dart';
 import '../../../../data/model/get-chellenges-responses.dart';
 import '../../../../data/model/get-feed-response.dart';
 import '../../../base.vm.dart';
+import 'contest/contest-rule-one-page.dart';
 import 'create-feed/create-feed.ui.dart';
 import 'feed-details/feed-details.ui.dart';
 
 class ActivityViewModel extends BaseViewModel {
+
+  navigateToContest(){
+    navigationService.navigateToWidget(const ContestRuleOnePage());
+  }
 
   var controller = ScrollController();
 

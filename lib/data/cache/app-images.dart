@@ -14,12 +14,16 @@ class AppImages {
   static const flutterwave = 'assets/image/flutterwave.png';
   static const romantic = 'assets/image/romantic.png';
   static const purpose = 'assets/image/purpose.png';
+  static const coupleBackground = 'assets/image/abcde.png';
+  static const coupleCard = 'assets/image/aaaa.png';
 
-  //romantic.png
-  // purpose.png
+  //selectedCheckbox.svg
+  // unselectedCheckbox.svg
 
   // SVG
+  static const selectedCheckbox = 'assets/svg/selectedCheckbox.svg';
   static const checkMarkLarge = 'assets/svg/check_mark.svg';
+  static const unselectedCheckbox = 'assets/svg/unselectedCheckbox.svg';
   static const checkMark = 'assets/svg/check_mark_2.svg';
   static const errorIcon = 'assets/svg/error_icon.svg';
   static const handShake = 'assets/svg/handshake.svg';

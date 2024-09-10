@@ -9,6 +9,7 @@ import 'package:r4m/widget/shimmer_loaders.dart';
 
 import '../../../../data/model/match-response.dart';
 import '../../../../data/model/sent-match-response.dart';
+import '../../../../data/model/user.model.dart';
 
 class MatchView extends StatelessWidget {
   final List<MatchResponse> matchResponses;
@@ -55,8 +56,7 @@ class MatchView extends StatelessWidget {
           mainAxisExtent: (232/844) * height(context),
         ),
       itemBuilder: (context, i) {
-
-        Match? showOther = userService.user.id == matchResponses[i].initiatorId? matchResponses[i].match: matchResponses[i].initiator;
+        User? showOther = userService.user.id == matchResponses[i].initiatorId? matchResponses[i].match: matchResponses[i].initiator;
 
         return isLoading && matchResponses.isEmpty?
         AppCard(

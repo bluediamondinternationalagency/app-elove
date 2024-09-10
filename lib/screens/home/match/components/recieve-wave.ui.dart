@@ -138,37 +138,33 @@ class ReceivedWaveScreen extends StatelessWidget {
                                         children: [
                                           sender.basicDetails?.profileAudio != null? Row(
                                             children: [
-                                              Expanded(child: SoundPlayer(url: sender.basicDetails?.profileAudio,)),
+                                              Expanded(child: SoundPlayer(url: sender.basicDetails?.profileAudio, blackText: true,)),
                                             ],
                                           ): 0.0.sbH,
                                           sender.basicDetails?.profileAudio != null? 16.sp.sbH: 0.0.sbH,
                                           AppText(
-                                            "What you have in common is highlighted in green.",
+                                            "Common interests are highlighted in green.",
                                             size: 11.sp,
                                             color: const Color(0xFF594D4D),
                                             align: TextAlign.center,
                                           ),
                                           10.sp.sbH,
                                           Row(
-                                            mainAxisAlignment: MainAxisAlignment.center,
                                             children: [
-                                              Wrap(
-                                                alignment: WrapAlignment.center,
-                                                children: [
-                                                  OptionChip(
-                                                      text: model.userList[0],
-                                                      isTheSame: model.userList[0] == model.myList[0] && model.userList[0] != "No religion set"
-                                                  ),
-                                                  OptionChip(
-                                                      text: model.userList[1],
-                                                      isTheSame: model.userList[1] == model.myList[1] && model.userList[1] != "No profession"
-                                                  ),
-                                                  OptionChip(
-                                                      text: model.userList[2],
-                                                      isTheSame: model.userList[2] == model.myList[2] && model.userList[2] != "No location set"
-                                                  ),
-
-                                                ],
+                                              Expanded(
+                                                child: Wrap(
+                                                    spacing: 4.sp, // Adjust spacing between chips
+                                                    runSpacing: 4.sp, // Adjust spacing between lines of chips
+                                                    direction: Axis.horizontal,
+                                                    alignment: WrapAlignment.center,
+                                                    children: List.generate(model.userList.length, (index) {
+                                                      return OptionChip(
+                                                          text: model.userList[index],
+                                                          isTheSame:  model.myList.any((element) => element.toLowerCase() == model.userList[index].toLowerCase())
+                                                      );
+                                                    }
+                                                    )
+                                                ),
                                               ),
                                             ],
                                           )

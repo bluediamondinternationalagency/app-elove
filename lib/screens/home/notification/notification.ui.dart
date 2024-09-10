@@ -50,6 +50,10 @@ class NotificationScreen extends StatelessWidget {
               (){
                 navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 1,));
               }:
+              notificationEntity == NotificationEntity.sent_match_request?
+                  (){
+                model.navigateToSentRequest(notifications[i].data?.recipient?? User(), i);
+              } :
               notificationEntity == NotificationEntity.match?
               (){
                 model.appCache.matchInitialIndex = 2;
@@ -63,7 +67,8 @@ class NotificationScreen extends StatelessWidget {
               (){
                 model.appCache.matchInitialIndex = 0;
                 navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen(initialIndex: 2,));
-              }:(){},
+              }
+              :(){},
               margin: 8.sp.padV,
               bordered: true,
               borderWidth: 1,

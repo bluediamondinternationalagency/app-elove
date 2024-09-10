@@ -14,6 +14,7 @@ import 'package:r4m/utils/string-extensions.dart';
 import 'package:r4m/utils/widget_extensions.dart';
 import 'package:r4m/widget/app-card.dart';
 import 'package:r4m/widget/apptexts.dart';
+import 'package:r4m/widget/video_widget.dart';
 
 import '../../../data/model/recommendation-response.dart';
 import '../../../data/model/user.model.dart';
@@ -195,7 +196,7 @@ class ExploreHomeScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         AppText(
-                          "No Recommendation\nat the moment",
+                          "There are no recommendations\nat the moment.",
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 20.sp, color: secondaryColor),
                           align: TextAlign.center,
                         ),
@@ -335,6 +336,10 @@ class RecommendViewState extends State<RecommendView> with SingleTickerProviderS
   bool isFlower = false;
   bool isHeart = false;
 
+  bool isNetworkVideo(String media){
+    return media.toLowerCase().endsWith(".mp4") || media.toLowerCase().endsWith(".mov");
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -347,17 +352,22 @@ class RecommendViewState extends State<RecommendView> with SingleTickerProviderS
           margin: 8.sp.padH,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(30.sp),
-            image: widget.isLoading && widget.length == 0 ? null : DecorationImage(
+            image: widget.isLoading && widget.length == 0 ? null :
+
+            (  isNetworkVideo(widget.recommend?.basicDetails?.uploads?.first ?? "")? null:
+                DecorationImage(
                 image: CachedNetworkImageProvider(
                     widget.recommend?.basicDetails?.uploads?.first ?? ""
                 ),
                 fit: BoxFit.cover
-            ),
+            )),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(30.sp),
             child: Stack(
               children: [
+                if(isNetworkVideo(widget.recommend?.basicDetails?.uploads?.first ?? ""))
+                VideoWidget(url: widget.recommend?.basicDetails?.uploads?.first ?? ""),
                 Container(
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(

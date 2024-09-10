@@ -70,7 +70,7 @@ class MaterialPointHomeScreen extends StatelessWidget {
                     ),
                     16.sp.sbH,
                     AppText(
-                      "Your material point is how we measure you .....",
+                      "Your material points are how we measure your profile.",
                       size: 10.sp,
                       weight: FontWeight.w400,
                     ),

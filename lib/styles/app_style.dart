@@ -16,11 +16,13 @@ class Styles {
         colorScheme: isDark? ColorScheme.dark(
           primary: primaryColor,
           secondary: const Color(0xFFF0EBEB),
-          onPrimary: const Color(0xFFCCBCBC)
+          onPrimary: const Color(0xFFCCBCBC),
+          brightness: Brightness.dark
         ): ColorScheme.light(
           primary: primaryColor,
           secondary: const Color(0xFFF0EBEB),
-          onPrimary: const Color(0xFFCCBCBC)
+          onPrimary: const Color(0xFFCCBCBC),
+          brightness: Brightness.light
         ),
         unselectedWidgetColor: isDark? Colors.white: Colors.black,
 
@@ -64,7 +66,6 @@ class Styles {
         ),
         cardColor: isDark? Colors.black: Colors.white,
         canvasColor: Colors.grey[50],
-        brightness: Brightness.light,
         appBarTheme:  AppBarTheme(
           elevation: 0.0,
           scrolledUnderElevation : 0.0,

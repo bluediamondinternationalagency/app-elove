@@ -53,8 +53,12 @@ class _SoundPlayerState extends State<SoundPlayer> with WidgetsBindingObserver {
     super.didChangeAppLifecycleState(state);
   }
 
-  init()async{
+  bool isLoading = false;
 
+  init()async{
+    setState(() {
+      isLoading = true;
+    });
     if (widget.url != null) {
       _audioPlayer.onDurationChanged.listen((duration) {
         setState(() {
@@ -73,6 +77,9 @@ class _SoundPlayerState extends State<SoundPlayer> with WidgetsBindingObserver {
       });
       _audioPlayer.state;
     }
+    setState(() {
+      isLoading = false;
+    });
   }
 
   @override
@@ -144,6 +151,7 @@ class _SoundPlayerState extends State<SoundPlayer> with WidgetsBindingObserver {
           ),
         ),
         10.sp.sbW,
+        isLoading? const CircularProgressIndicator():
         AppText(
           "${_isPlaying ? "${_formatDuration(_position)} / " : ""}${_formatDuration(_duration)}",
           isBold: true,

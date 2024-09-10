@@ -5,6 +5,7 @@ import '../../../data/model/user.model.dart';
 import '../../base.vm.dart';
 import '../bottom.nav.vm.dart';
 import '../match/components/recieve-wave.ui.dart';
+import '../match/components/sent-wave-profile.ui.dart';
 
 class NotificationViewModel extends BaseViewModel {
 
@@ -14,6 +15,11 @@ class NotificationViewModel extends BaseViewModel {
 
   storeNotificationLengthViewed(int count) async {
     await storageService.storeItem(key: "NotificationCount", value: count.toString());
+  }
+
+  navigateToSentRequest(User user, int index)async{
+    print("Here");
+    navigationService.navigateToWidget(SentProfileView(receivedResponse: user, index: index,));
   }
 
 }

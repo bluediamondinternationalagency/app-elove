@@ -11,6 +11,7 @@ import 'package:r4m/utils/dartz.x.dart';
 
 import '../../../data/model/get-chat-response.dart';
 import '../../../data/model/match-response.dart';
+import '../../../data/model/user.model.dart';
 import '../../../data/services/web/chat.service.dart';
 import '../../../utils/snack_message.dart';
 import '../../base.vm.dart';
@@ -40,14 +41,14 @@ class ChatViewModel extends BaseViewModel{
   }
 
   void sendTypingStatus(bool isTyping) {
-    Match? showOther = userService.user.id == match.initiatorId? match.match: match.initiator;
+    User? showOther = userService.user.id == match.initiatorId? match.match: match.initiator;
     chatService.iAmTyping(recipientId: showOther?.id??"", isTyping: isTyping);
   }
 
 
   MatchResponse match = MatchResponse();
 
-  Match? showOther = Match();
+  User? showOther = User();
 
   init(MatchResponse matches)async{
     chatService.changeUserInChatToTrue();

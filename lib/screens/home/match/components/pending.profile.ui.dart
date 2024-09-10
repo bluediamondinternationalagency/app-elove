@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:r4m/data/cache/app-images.dart';
@@ -102,14 +104,14 @@ class PendingProfileView extends StatelessWidget {
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
                                         AppText(
-                                          "Sent you a heart",
+                                          "${receivedResponse.sender?.name??""} sent you a heart",
                                           size: 16.sp,
                                           weight: FontWeight.w600,
                                           align: TextAlign.center,
                                         ),
                                         5.sp.sbH,
                                         AppText(
-                                          "Accept to start chat or reject if you are not interested",
+                                          "Accept to start chat or reject if you're not interested",
                                           size: 11.sp,
                                           color: const Color(0xFF594D4D),
                                           align: TextAlign.center,
@@ -130,37 +132,33 @@ class PendingProfileView extends StatelessWidget {
                                       children: [
                                         receivedResponse.sender?.basicDetails?.profileAudio != null? Row(
                                           children: [
-                                            Expanded(child: SoundPlayer(url: receivedResponse.sender?.basicDetails?.profileAudio,)),
+                                            Expanded(child: SoundPlayer(url: receivedResponse.sender?.basicDetails?.profileAudio, blackText: true,)),
                                           ],
                                         ): 0.0.sbH,
                                         receivedResponse.sender?.basicDetails?.profileAudio != null? 16.sp.sbH: 0.0.sbH,
                                         AppText(
-                                          "What you have in common is highlighted in green.",
+                                          "Common interests are highlighted in green.",
                                           size: 11.sp,
                                           color: const Color(0xFF594D4D),
                                           align: TextAlign.center,
                                         ),
                                         10.sp.sbH,
                                         Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
                                           children: [
-                                            Wrap(
-                                              alignment: WrapAlignment.center,
-                                              children: [
-                                                OptionChip(
-                                                  text: model.userList[0],
-                                                  isTheSame: model.userList[0] == model.myList[0] && model.userList[0] != "No religion set"
-                                                ),
-                                                OptionChip(
-                                                  text: model.userList[1],
-                                                  isTheSame: model.userList[1] == model.myList[1] && model.userList[1] != "No profession"
-                                                ),
-                                                OptionChip(
-                                                  text: model.userList[2],
-                                                  isTheSame: model.userList[2] == model.myList[2] && model.userList[2] != "No location set"
-                                                ),
-
-                                              ],
+                                            Expanded(
+                                              child: Wrap(
+                                                spacing: 4.sp, // Adjust spacing between chips
+                                                runSpacing: 4.sp, // Adjust spacing between lines of chips
+                                                direction: Axis.horizontal,
+                                                alignment: WrapAlignment.center,
+                                                children: List.generate(model.userList.length, (index) {
+                                                  return OptionChip(
+                                                      text: model.userList[index],
+                                                      isTheSame:  model.myList.any((element) => element.toLowerCase() == model.userList[index].toLowerCase())
+                                                    );
+                                                  }
+                                                )
+                                              ),
                                             ),
                                           ],
                                         )
@@ -259,24 +257,28 @@ class OptionChip extends StatelessWidget {
   final String text;
   final bool isTheSame;
   const OptionChip({
-    super.key, required this.text, required this.isTheSame,
-  });
+    Key? key, required this.text, required this.isTheSame,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: 4.sp.padH,
-      alignment: Alignment.center,
-      padding: EdgeInsets.symmetric(horizontal: 8.sp, vertical: 3.sp),
+      margin: EdgeInsets.all(4.0),
+      padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10.sp),
-        border: Border.all(width: 1.sp, color: isTheSame? const Color(0xFF83E0AC): const Color(0xFFE5DEDE)),
-        color: isTheSame? const Color(0xFFCDF3DE): Colors.transparent
+        borderRadius: BorderRadius.circular(10.0),
+        border: Border.all(
+            width: 1.0,
+            color: isTheSame ? const Color(0xFF83E0AC) : const Color(0xFFE5DEDE)
+        ),
+        color: isTheSame ? const Color(0xFFCDF3DE) : Colors.transparent,
       ),
-      child: AppText(
+      child: Text(
         text,
-        size: 11.sp,
-        color: const Color(0xFF3B3434),
+        style: TextStyle(
+          fontSize: 11.0,
+          color: const Color(0xFF3B3434),
+        ),
       ),
     );
   }

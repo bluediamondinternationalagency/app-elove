@@ -185,7 +185,7 @@ class FeedDetailScreen extends StatelessWidget {
                                 10.sp.sbH,
                                 AppText(
                                   model.answers[i].content??"",
-                                  color: const Color(0xFF3B3434),
+                                  color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.8),
                                 )
                               ],
                             ),

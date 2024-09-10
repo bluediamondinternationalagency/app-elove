@@ -80,6 +80,9 @@ dependencies:
   flutter_cache_manager: ^3.3.3
   audioplayers: ^6.0.0
   record: ^4.4.4
+  video_player: ^2.9.1
+#  ffmpeg_kit_flutter_min: ^6.0.3
+
 
 dev_dependencies:
   flutter_test:

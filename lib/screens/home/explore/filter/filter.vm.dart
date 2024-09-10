@@ -28,6 +28,7 @@ class FilterViewModel extends BaseViewModel {
         smallWeight: startWeight,
         smallHeight: startHeight,
         bigAge: endAge,
+        mustSpeak: languagesController.text.trim(),
         bigWeight: endWeight,
         bigHeight: endHeight,
         genotype: selectedGenotype,
@@ -420,9 +421,9 @@ class FilterViewModel extends BaseViewModel {
   ];
 
   List<String> profileType = [
-    "Biological Characteristics",
-    "Personal Characteristics",
-    "Culture and tribe",
+    "Physical Attributes",
+    "Personal Traits",
+    "Cultural Background and Tribe",
     "Family and Relationship",
   ];
 

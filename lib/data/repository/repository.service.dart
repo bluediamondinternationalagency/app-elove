@@ -265,6 +265,10 @@ class Repository {
     return await _auth.uploadImages(images: images);
   }
 
+  Future<Either<ResModel, MultipleUploadResponse>> uploadVideos({required List<String> images}) async {
+    return await _auth.uploadVideos(images: images);
+  }
+
   Future<Either<ResModel, ResModel>> updateFilter( {
     List<String>? traits,
     String? hairColor,
@@ -282,6 +286,7 @@ class Repository {
     String? stateOfOrigin,
     String? maritalStatus,
     num? numChildren,
+    String? mustSpeak,
     required bool clear
   }) async {
     return await _exploreService.updateFilter(
@@ -301,7 +306,8 @@ class Repository {
       skinTone: skinTone,
       stateOfOrigin: stateOfOrigin,
       maritalStatus: maritalStatus,
-      numChildren: numChildren
+      numChildren: numChildren,
+      mustSpeak: mustSpeak
     );
   }
 

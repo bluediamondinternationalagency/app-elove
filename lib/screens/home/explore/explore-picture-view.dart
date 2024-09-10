@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:r4m/data/repository/repository.service.dart';
 import 'package:r4m/utils/widget_extensions.dart';
+import 'package:r4m/widget/video_widget.dart';
 
 import '../../../widget/inidicator.dart';
 
@@ -25,6 +26,10 @@ class _ExplorePictureViewState extends State<ExplorePictureView> {
     setState(() {});
   }
 
+  bool isNetworkVideo(String media){
+    return media.toLowerCase().endsWith(".mp4") || media.toLowerCase().endsWith(".mov");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,7 +42,10 @@ class _ExplorePictureViewState extends State<ExplorePictureView> {
             itemBuilder: (_,i){
               return Hero(
                 tag: widget.imageUrl[i],
-                child: Container(
+                child: isNetworkVideo(widget.imageUrl[i])? VideoWidget(
+                  url: widget.imageUrl[i],
+                ):
+                Container(
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       image: CachedNetworkImageProvider(

@@ -83,6 +83,7 @@ class MatchHomeScreen extends StatelessWidget {
                   SentMatchView(
                     isLoading: model.isLoading,
                     sendResponses: model.sendResponses,
+                    goToUser: model.navigateToSenderWave,
                   ): model.initialText == "Received"?
                   ReceivedMatchView(
                     isLoading: model.isLoading,

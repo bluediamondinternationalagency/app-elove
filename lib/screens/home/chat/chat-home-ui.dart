@@ -11,6 +11,7 @@ import 'package:r4m/widget/app-card.dart';
 import 'package:r4m/widget/apptexts.dart';
 
 import '../../../data/model/get-chat-response.dart';
+import '../../../data/model/user.model.dart';
 import '../../../data/services/local/user.service.dart';
 import '../../base.ui.dart';
 import 'chat-home-vm.dart';
@@ -44,7 +45,7 @@ class ChatHome extends StatelessWidget {
         ListView.builder(
           itemCount: model.matchResponses.length,
           itemBuilder: (_, i){
-            Match? showOther = userService.user.id == model.matchResponses[i].initiatorId? model.matchResponses[i].match: model.matchResponses[i].initiator;
+            User? showOther = userService.user.id == model.matchResponses[i].initiatorId? model.matchResponses[i].match: model.matchResponses[i].initiator;
             GetChatResponse lastChat = GetChatResponse();
             // print(model.allChats.length);
             // print(model.allChats.any((element) => element.matchId == model.matchResponses[i].id));

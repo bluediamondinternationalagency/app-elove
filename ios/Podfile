@@ -31,10 +31,16 @@ target 'Runner' do
   use_frameworks!
   use_modular_headers!
 
+  # Add This Line
+  pod 'PhoneNumberKit', '~> 3.7.6'
+
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
   target 'RunnerTests' do
     inherit! :search_paths
   end
+  # Add the Firebase pod for App Distribution
+pod 'Firebase/Analytics'
+pod 'Firebase/AppDistribution'
 end
 
 post_install do |installer|

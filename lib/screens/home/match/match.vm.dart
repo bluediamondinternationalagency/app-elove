@@ -13,6 +13,7 @@ import '../assets/add.assets.ui.dart';
 import '../chat/chat.ui.dart';
 import 'components/match-detail.view.dart';
 import 'components/pending.profile.ui.dart';
+import 'components/sent-wave-profile.ui.dart';
 
 class MatchHomeViewModel extends BaseViewModel {
 
@@ -26,37 +27,75 @@ class MatchHomeViewModel extends BaseViewModel {
     navigationService.navigateToWidget(ChatScreen(match: match,));
   }
 
+  getUserList(User user)async{
+    List<String> userTraits = user.advancedDetails?.personalCharacteristics??[];
+    List<String> myTraits = userService.user.advancedDetails?.personalCharacteristics??[];
+    List<String> userLanguages =  user.advancedDetails?.languagesSpoken??[];
+    List<String> myLanguages =  userService.user.advancedDetails?.languagesSpoken??[];
+
+    var userReligionTitle = user.basicDetails?.religion == null
+        ? null
+        : religionOptions.firstWhere(
+            (element) => element['value'] == (user.basicDetails?.religion ?? "")
+    )['title']?.toTitleCase();
+
+    var userLookingFor = user.basicDetails?.prospect == null
+        ? null
+        : lookingForOptions.firstWhere(
+            (element) => element['value'] == (user.basicDetails?.prospect ?? "")
+    )['title']?.toTitleCase();
+
+    var myReligionTitle = userService.user.basicDetails?.religion == null
+        ? null
+        : religionOptions.firstWhere(
+            (element) => element['value'] == (userService.user.basicDetails?.religion ?? "")
+    )['title']?.toTitleCase();
+
+    var myLookingFor = userService.user.basicDetails?.prospect == null
+        ? null
+        : lookingForOptions.firstWhere(
+            (element) => element['value'] == (userService.user.basicDetails?.prospect ?? "")
+    )['title']?.toTitleCase();
+
+    userList = [
+      if(userReligionTitle!=null) userReligionTitle,
+      if(userLookingFor!=null) userLookingFor,
+      if(user.basicDetails?.profession !=null) (user.basicDetails?.profession??""),
+      if(user.basicDetails?.state !=null) (user.basicDetails?.state??""),
+      if(user.advancedDetails?.hairColor !=null) (user.advancedDetails?.hairColor??""),
+      if(user.advancedDetails?.eyeColor !=null) (user.advancedDetails?.eyeColor??""),
+      if(user.advancedDetails?.genotype !=null) (user.advancedDetails?.genotype??""),
+      if(user.advancedDetails?.bloodGroup !=null) (user.advancedDetails?.bloodGroup??""),
+      if(user.advancedDetails?.maritalStatus !=null) (user.advancedDetails?.maritalStatus??""),
+      ...userTraits,
+      ...userLanguages,
+
+    ];
+    myList = [
+      if(myReligionTitle!=null) myReligionTitle,
+      if(myLookingFor!=null) myLookingFor,
+      if(userService.user.basicDetails?.profession !=null) (userService.user.basicDetails?.profession??""),
+      if(userService.user.basicDetails?.state !=null) (userService.user.basicDetails?.state??""),
+      if(userService.user.advancedDetails?.hairColor !=null) (userService.user.advancedDetails?.hairColor??""),
+      if(userService.user.advancedDetails?.eyeColor !=null) (userService.user.advancedDetails?.eyeColor??""),
+      if(userService.user.advancedDetails?.genotype !=null) (userService.user.advancedDetails?.genotype??""),
+      if(userService.user.advancedDetails?.bloodGroup !=null) (userService.user.advancedDetails?.bloodGroup??""),
+      if(userService.user.advancedDetails?.maritalStatus !=null) (userService.user.advancedDetails?.maritalStatus??""),
+      ...myTraits,
+      ...myLanguages,
+    ];
+    notifyListeners();
+  }
+
   waveInit(User user)async{
     heartCount = userService.user.gestureOverview?.breakdown?.heart??0;
     waveCount = userService.user.gestureOverview?.breakdown?.wave??0;
-    userList = [
-      user.basicDetails?.religion == null? "No religion set": (religionOptions.firstWhere((element) => element['value']== (user.basicDetails?.religion??""))['title']??"").toTitleCase(),
-      user.basicDetails?.profession??"No profession",
-      user.basicDetails?.state??"No location set"
-    ];
-    myList = [
-      userService.user.basicDetails?.religion == null? "No religion set": (religionOptions.firstWhere((element) => element['value']== (userService.user.basicDetails?.religion??""))['title']??"").toTitleCase(),
-      userService.user.basicDetails?.profession??"No profession",
-      userService.user.basicDetails?.state??"No location set"
-    ];
-    print(userList);
-    print(myList);
+    await getUserList(user);
   }
 
-  profileInit(ReceivedMatchResponse data){
+  profileInit(ReceivedMatchResponse data) async {
     heartCount = userService.user.gestureOverview?.breakdown?.heart??0;
-    userList = [
-      data.sender?.basicDetails?.religion == null? "No religion set": (religionOptions.firstWhere((element) => element['value']== (data.sender?.basicDetails?.religion??""))['title']??"").toTitleCase(),
-      data.sender?.basicDetails?.profession??"No profession",
-      data.sender?.basicDetails?.state??"No location set"
-    ];
-    myList = [
-      userService.user.basicDetails?.religion == null? "No religion set": (religionOptions.firstWhere((element) => element['value']== (userService.user.basicDetails?.religion??""))['title']??"").toTitleCase(),
-      userService.user.basicDetails?.profession??"No profession",
-      userService.user.basicDetails?.state??"No location set"
-    ];
-    print(userList);
-    print(myList);
+    await getUserList(data.sender?? User());
   }
 
   List<SentMatchResponse> sendResponses = [];
@@ -66,6 +105,10 @@ class MatchHomeViewModel extends BaseViewModel {
   goToMatchDetail(MatchResponse match) async {
     await navigationService.navigateToWidget(MatchDetailView(matchResponse: match,));
     initialize(2);
+  }
+
+  navigateToSenderWave(User user, int index)async{
+    navigationService.navigateToWidget(SentProfileView(receivedResponse: user, index: index,));
   }
 
   goToReceivedMatchDetail(ReceivedMatchResponse match) async {

@@ -111,7 +111,7 @@ class ProfileEditScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      "Religion/Believe",
+                      "Religion/Belief",
                       color: Theme.of(context).textTheme.bodyMedium?.color,
                       weight: FontWeight.w500,
                     ),
@@ -184,7 +184,7 @@ class ProfileEditScreen extends StatelessWidget {
                   validator: emptyValidator,
                   spacing: 5,
                   onChanged: model.onChange,
-                  hint: "Job",
+                  hint: "Occupation",
                 ),
                 16.sp.sbH,
                 if(model.userService.user.basicDetails?.profileAudio!=null)
