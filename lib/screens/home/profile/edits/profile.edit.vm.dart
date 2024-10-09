@@ -57,18 +57,22 @@ class ProfileEditViewModel extends BaseViewModel {
     notifyListeners();
   }
 
-  Future<File?> pickAndProcessVideo() async {
+  Future<File?> pickAndProcessVideo(bool fromCamera) async {
     final ImagePicker picker = ImagePicker();
     final XFile? videoFile =
-        await picker.pickVideo(source: ImageSource.gallery);
+        await picker.pickVideo(source: fromCamera? ImageSource.camera: ImageSource.gallery);
 
     if (videoFile == null) return null; // User canceled the picker
 
     // Check video duration
-    VideoPlayerController controller =
-        VideoPlayerController.file(File(videoFile.path));
+    VideoPlayerController controller = VideoPlayerController.file(File(videoFile.path));
     await controller.initialize();
     final Duration videoDuration = controller.value.duration;
+
+    if(videoDuration > const Duration(seconds: 45)){
+      showCustomToast("Video must be shorter than 45 seconds");
+      return null;
+    }
 
     // // If video duration exceeds 30 seconds, trim it to 30 seconds
     // if (videoDuration.inSeconds > 30) {
@@ -388,12 +392,12 @@ class ProfileEditViewModel extends BaseViewModel {
 
   showImageChoices({bool? profilePicture, bool fromEdit = false}) async {
     BuildContext context = navigationService.navigatorKey.currentState!.context;
-    double height = ((360 / 844) * MediaQuery.of(context).size.height) - 60.sp;
+    double height = (((profilePicture == true? 244: 430) / 844) * MediaQuery.of(context).size.height) - 60.sp;
 
     var res = await appBottomSheet(
         contexts: context,
-        ratio: 360 / 844,
-        child: ImagePickerChoiceScreen(height: height));
+        ratio: profilePicture == true? 244: 430 / 844,
+        child: ImagePickerChoiceScreen(height: height, profilePicture: profilePicture,));
     if (res == 0) {
       selectImage(profilePicture: profilePicture, fromEdit: fromEdit);
     } else if (res == 1) {
@@ -402,7 +406,9 @@ class ProfileEditViewModel extends BaseViewModel {
           profilePicture: profilePicture,
           fromEdit: fromEdit);
     } else if (res == 2) {
-      pickAndProcessVideo();
+      pickAndProcessVideo(false);
+    } else if (res == 3) {
+      pickAndProcessVideo(true);
     }
   }
 

@@ -87,6 +87,7 @@ mixin LocaleData {
   static const String cancel = 'cancel';
   static const String photoGallery = 'photoGallery';
   static const String videoGallery = 'videoGallery';
+  static const String takeAVideo = 'takeAVideo';
   static const String takeAPhoto = 'takeAPhoto';
   static const String uploadYourProfileImage = 'uploadYourProfileImage';
   static const String selectAPhoto = 'selectAPhoto';
@@ -234,6 +235,7 @@ mixin LocaleData {
     photoGallery: "Photo gallery",
     videoGallery: "Video gallery",
     takeAPhoto: "Take a photo",
+    takeAVideo: "Take a Video",
     addPhoto: "Add Media",
     uploadGenuinePics: "Upload genuine photos of yourself. They should not display nudity and must not include avatars, landscapes, babies, or animal pictures.",
     remindMeLater: "Remind me later",

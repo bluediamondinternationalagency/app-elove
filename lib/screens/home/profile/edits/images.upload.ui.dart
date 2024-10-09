@@ -297,7 +297,8 @@ class AcceptPolicyImage extends StatelessWidget {
 
 class ImagePickerChoiceScreen extends StatelessWidget {
   final double height;
-  const ImagePickerChoiceScreen({super.key, required this.height});
+  final bool? profilePicture;
+  const ImagePickerChoiceScreen({super.key, required this.height, this.profilePicture});
 
   @override
   Widget build(BuildContext context) {
@@ -316,11 +317,23 @@ class ImagePickerChoiceScreen extends StatelessWidget {
                   text: LocaleData.photoGallery.convertString(),
                   onTap: () => navigationService.goBack(value: 0),
                 ),
-                5.sp.sbH,
-                AppButton(
-                  isLoading: false,
-                  text: LocaleData.videoGallery.convertString(),
-                  onTap: () => navigationService.goBack(value: 2),
+                if(profilePicture != true)
+                Column(
+                  children: [
+                    5.sp.sbH,
+                    AppButton(
+                      isLoading: false,
+                      text: LocaleData.videoGallery.convertString(),
+                      onTap: () => navigationService.goBack(value: 2),
+                    ),
+                    5.sp.sbH,
+                    AppButton(
+                      isLoading: false,
+                      text: LocaleData.takeAVideo.convertString(),
+                      onTap: () => navigationService.goBack(value: 3),
+                    ),
+
+                  ],
                 ),
                 5.sp.sbH,
                 AppButton(
