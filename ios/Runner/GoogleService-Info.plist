@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyDaNr4mSZ7G2JH_5EJmpLceI6OrjUC_mTo</string>
+	<key>GCM_SENDER_ID</key>
+	<string>979528191699</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>io.r4m.r4mApp</string>
+	<key>PROJECT_ID</key>
+	<string>ready4marriage-b0a86</string>
+	<key>STORAGE_BUCKET</key>
+	<string>ready4marriage-b0a86.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:979528191699:ios:7adee0c24a56f682be8e26</string>
+</dict>
+</plist>

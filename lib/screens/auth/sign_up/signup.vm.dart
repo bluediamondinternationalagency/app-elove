@@ -10,6 +10,8 @@ import 'package:r4m/utils/snack_message.dart';
 import 'package:r4m/utils/string-extensions.dart';
 import 'package:r4m/widget/success-screen.dart';
 
+import '../../../data/services/web/chat.service.dart';
+import '../../../locator.dart';
 import '../../base.vm.dart';
 import '../../home/bottom.nav.ui.dart';
 import 'create.pin.signup.ui.dart';
@@ -39,6 +41,7 @@ class SignUpViewModel extends BaseViewModel {
   String? selectedGender;
 
   String phoneNumber = "";
+  String countryCode = "";
   bool isNotAvailable = false;
   bool isEmailNotAvailable = false;
 
@@ -83,20 +86,50 @@ class SignUpViewModel extends BaseViewModel {
     return trueCount / 6;
   }
 
-
-  onChange(String? val)async{
-    formKey.currentState!.validate();
-    onChangePhoneNumber(val??"");
-    validates();
+  getCountryCode(String? val)async{
+    countryCode = val??"";
     notifyListeners();
   }
 
-  onChangePhoneNumber(String val)async{
-    isNotAvailable = false;
-    phoneNumber = val;
+
+  onChange(String? val)async{
+    phoneNumber = transformPhoneNumber(phoneController.text.trim().trimSpaces()??"");
+    validates();
+    formKey.currentState!.validate();
+    onChangePhoneNumber(val);
     notifyListeners();
-    if(phoneNumber.length == 14){
-      checkPhoneNumber();
+  }
+
+  onChangePhoneNumber(String? val)async{
+    isNotAvailable = false;
+    notifyListeners();
+    if((countryCode+phoneNumber).length == 14){
+      checkPhoneNumber(countryCode+phoneNumber);
+    }
+  }
+
+  login(String email, String password) async {
+    startLoader();
+    try{
+      var res = await repository.login(
+          email: email, pin: password
+      );
+      if(res.isRight()){
+        await repository.getUser();
+        showCustomToast("Login Successful", success: true);
+        locator<ChatServices>().initSocket();
+        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
+        stopLoader();
+        notifyListeners();
+      }else{
+        showCustomToast(res.asLeft().message??"");
+        stopLoader();
+        notifyListeners();
+      }
+    }catch(err){
+      debugPrint(err.toString());
+      stopLoader();
+      notifyListeners();
     }
   }
 
@@ -107,11 +140,15 @@ class SignUpViewModel extends BaseViewModel {
   }
 
   changeGender(String val)async{
-    selectedGender = val;
+    if(LocaleData.male.convertString() ==val){
+      selectedGender = "MALE";
+    }else{
+      selectedGender = "FEMALE";
+    }
     notifyListeners();
   }
 
-  checkPhoneNumber()async{
+  checkPhoneNumber(String phoneNumber)async{
     startLoader();
     try{
       var res = await repository.checkPhoneNumber(phoneNumber: phoneNumber);
@@ -131,7 +168,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       isNotAvailable = false;
       stopLoader();
       notifyListeners();
@@ -162,7 +199,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       isEmailNotAvailable = false;
       stopLoader();
       notifyListeners();
@@ -208,7 +245,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -217,7 +254,7 @@ class SignUpViewModel extends BaseViewModel {
   requestOtp()async{
     startLoader();
     try{
-      var res = await repository.requestOtpPhone(phoneNumber: phoneNumber.split("+").last);
+      var res = await repository.requestOtpPhone(phoneNumber: countryCode.substring(1)+phoneNumber);
       if(res.isRight()){
         showCustomToast(res.asRight().message??"", success: true);
         stopLoader();
@@ -230,7 +267,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -251,7 +288,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -272,7 +309,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -290,7 +327,7 @@ class SignUpViewModel extends BaseViewModel {
           SuccessScreen(
             onTap:(){
               navigationService.goBack();
-              login();
+              login(appCache.authModel.email??"", pinController.text.trim());
             },
             title: "Hi ${appCache.authModel.firstName??""}",
             body: LocaleData.accountCreatedSuccessfully.convertString(),
@@ -302,7 +339,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -323,7 +360,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -344,7 +381,7 @@ class SignUpViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      debugPrint(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -391,29 +428,6 @@ class SignUpViewModel extends BaseViewModel {
       phoneNumber: appCache.authModel.phoneNumber,
     );
     navigationService.navigateToWidget(const EmailSignUpScreen());
-  }
-
-  login() async {
-    startLoader();
-    try{
-      var res = await repository.login(
-          email: appCache.authModel.email??"", pin: pinController.text.trim()
-      );
-      if(res.isRight()){
-        showCustomToast("Login Successful", success: true);
-        navigationService.navigateToAndRemoveUntilWidget(const BottomNavigationScreen());
-        stopLoader();
-        notifyListeners();
-      }else{
-        showCustomToast(res.asLeft().message??"");
-        stopLoader();
-        notifyListeners();
-      }
-    }catch(err){
-      print(err);
-      stopLoader();
-      notifyListeners();
-    }
   }
 
   navigateToConfirmPin(){

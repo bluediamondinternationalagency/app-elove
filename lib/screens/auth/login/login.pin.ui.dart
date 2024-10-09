@@ -61,47 +61,7 @@
 //                         align: TextAlign.center,
 //                       ),
 //                       30.sp.sbH,
-//                       PinCodeTextField(
-//                         length: 4,
-//                         pastedTextStyle: TextStyle(fontSize: 15.sp, color: primaryColor),
-//                         textStyle:  Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 25),
-//                         mainAxisAlignment: MainAxisAlignment.center,
-//                         obscureText: model.obscure,
-//                         readOnly: false,
-//                         autoFocus: true,
-//                         animationType: AnimationType.fade,
-//                         keyboardType: TextInputType.number,
-//                         pinTheme: PinTheme(
-//                           shape: PinCodeFieldShape.box,
-//                           borderRadius: BorderRadius.circular(5),
-//                           fieldHeight: (width(context)-80)/6,
-//                           fieldWidth: (width(context)-80)/6,
-//                           inactiveFillColor: Colors.transparent,
-//                           fieldOuterPadding: 10.0.padR,
-//                           inactiveColor: Theme.of(context).disabledColor.withOpacity(0.3),
-//                           selectedFillColor: Colors.transparent,
-//                           selectedColor: successColor,
-//                           activeColor: Colors.black,
-//                           activeFillColor: Colors.transparent,
-//                         ),
-//                         animationDuration: const Duration(milliseconds: 300),
-//                         backgroundColor: Colors.transparent,
-//                         textInputAction: TextInputAction.next,
-//                         inputFormatters: <TextInputFormatter>[
-//                           FilteringTextInputFormatter.digitsOnly,
-//                         ],
-//                         controller: model.pinController,
-//                         enableActiveFill: true,
-//                         validator: (val){
-//                           if(model.pinController.text.trim().isEmpty){
-//                             return "";
-//                           }else if(model.pinController.text.trim().length!=4){
-//                             return  "";
-//                           }
-//                         },
-//                         onChanged: model.onChange,
-//                         appContext: context,
-//                       ),
+
 //                       20.sp.sbH,
 //                       Row(
 //                         mainAxisAlignment: MainAxisAlignment.center,

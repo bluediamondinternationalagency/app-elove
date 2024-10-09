@@ -1,23 +1,24 @@
+import 'recommendation-response.dart';
+
 class User {
   String? id;
   String? email;
   String? phoneNumber;
   String? name;
   String? gender;
-  int? profileVisibility;
+  num? profileVisibility;
   String? plan;
   bool? deleted;
   bool? phoneNumberVerified;
   bool? emailVerified;
   String? createdAt;
   String? updatedAt;
-  Null? materialPointId;
   BasicDetails? basicDetails;
   AdvancedDetails? advancedDetails;
   MaterialPoints? materialPoints;
   GestureOverview? gestureOverview;
 
-  User({this.id, this.email, this.phoneNumber, this.name, this.gender, this.profileVisibility, this.plan, this.deleted, this.phoneNumberVerified, this.emailVerified, this.createdAt, this.updatedAt, this.materialPointId, this.basicDetails, this.advancedDetails, this.materialPoints, this.gestureOverview});
+  User({this.id, this.email, this.phoneNumber, this.name, this.gender, this.profileVisibility, this.plan, this.deleted, this.phoneNumberVerified, this.emailVerified, this.createdAt, this.updatedAt, this.basicDetails, this.advancedDetails, this.materialPoints, this.gestureOverview});
 
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -32,7 +33,6 @@ class User {
     emailVerified = json['emailVerified'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
-    materialPointId = json['materialPointId'];
     basicDetails = json['basicDetails'] != null ? new BasicDetails.fromJson(json['basicDetails']) : null;
     advancedDetails = json['advancedDetails'] != null ? new AdvancedDetails.fromJson(json['advancedDetails']) : null;
     materialPoints = json['materialPoints'] != null ? new MaterialPoints.fromJson(json['materialPoints']) : null;
@@ -53,7 +53,6 @@ class User {
     data['emailVerified'] = this.emailVerified;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
-    data['materialPointId'] = this.materialPointId;
     if (this.basicDetails != null) {
       data['basicDetails'] = this.basicDetails!.toJson();
     }
@@ -70,133 +69,22 @@ class User {
   }
 }
 
-class BasicDetails {
-  String? id;
-  String? userId;
-  Null? profession;
-  Null? dob;
-  Null? state;
-  String? country;
-  Null? longitude;
-  Null? latitude;
-  Null? preferredAgeRange;
-  Null? preferredLocationRadius;
-  List<String>? uploads;
-  Null? profileImage;
-  Null? profileAudio;
-  Null? prospect;
-  Null? religion;
-  Null? takeOnReligion;
-  int? completion;
-  String? createdAt;
-  String? updatedAt;
-
-  BasicDetails({this.id, this.userId, this.profession, this.dob, this.state, this.country, this.longitude, this.latitude, this.preferredAgeRange, this.preferredLocationRadius, this.uploads, this.profileImage, this.profileAudio, this.prospect, this.religion, this.takeOnReligion, this.completion, this.createdAt, this.updatedAt});
-
-  BasicDetails.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    userId = json['userId'];
-    profession = json['profession'];
-    dob = json['dob'];
-    state = json['state'];
-    country = json['country'];
-    longitude = json['longitude'];
-    latitude = json['latitude'];
-    preferredAgeRange = json['preferredAgeRange'];
-    preferredLocationRadius = json['preferredLocationRadius'];
-    uploads = json['uploads'].cast<String>();
-    profileImage = json['profileImage'];
-    profileAudio = json['profileAudio'];
-    prospect = json['prospect'];
-    religion = json['religion'];
-    takeOnReligion = json['takeOnReligion'];
-    completion = json['completion'];
-    createdAt = json['createdAt'];
-    updatedAt = json['updatedAt'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['userId'] = this.userId;
-    data['profession'] = this.profession;
-    data['dob'] = this.dob;
-    data['state'] = this.state;
-    data['country'] = this.country;
-    data['longitude'] = this.longitude;
-    data['latitude'] = this.latitude;
-    data['preferredAgeRange'] = this.preferredAgeRange;
-    data['preferredLocationRadius'] = this.preferredLocationRadius;
-    data['uploads'] = this.uploads;
-    data['profileImage'] = this.profileImage;
-    data['profileAudio'] = this.profileAudio;
-    data['prospect'] = this.prospect;
-    data['religion'] = this.religion;
-    data['takeOnReligion'] = this.takeOnReligion;
-    data['completion'] = this.completion;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    return data;
-  }
-}
-
-class AdvancedDetails {
-  String? id;
-  String? userId;
-  Null? highestEducationLevel;
-  Null? school;
-  Null? drinks;
-  Null? smokes;
-  Null? likesPets;
-  int? completion;
-  String? createdAt;
-  String? updatedAt;
-
-  AdvancedDetails({this.id, this.userId, this.highestEducationLevel, this.school, this.drinks, this.smokes, this.likesPets, this.completion, this.createdAt, this.updatedAt});
-
-  AdvancedDetails.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    userId = json['userId'];
-    highestEducationLevel = json['highestEducationLevel'];
-    school = json['school'];
-    drinks = json['drinks'];
-    smokes = json['smokes'];
-    likesPets = json['likesPets'];
-    completion = json['completion'];
-    createdAt = json['createdAt'];
-    updatedAt = json['updatedAt'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['userId'] = this.userId;
-    data['highestEducationLevel'] = this.highestEducationLevel;
-    data['school'] = this.school;
-    data['drinks'] = this.drinks;
-    data['smokes'] = this.smokes;
-    data['likesPets'] = this.likesPets;
-    data['completion'] = this.completion;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    return data;
-  }
-}
-
 class MaterialPoints {
   String? id;
   String? userId;
-  Breakdown? breakdown;
-  int? total;
+  // Breakdown? breakdown;
+  num? total;
   String? createdAt;
   String? updatedAt;
 
-  MaterialPoints({this.id, this.userId, this.breakdown, this.total, this.createdAt, this.updatedAt});
+  MaterialPoints({this.id, this.userId,
+    // this.breakdown,
+    this.total, this.createdAt, this.updatedAt});
 
   MaterialPoints.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['userId'];
-    breakdown = json['breakdown'] != null ? new Breakdown.fromJson(json['breakdown']) : null;
+    // breakdown = json['breakdown'] != null ? new Breakdown.fromJson(json['breakdown']) : null;
     total = json['total'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
@@ -206,9 +94,9 @@ class MaterialPoints {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['userId'] = this.userId;
-    if (this.breakdown != null) {
-      data['breakdown'] = this.breakdown!.toJson();
-    }
+    // if (this.breakdown != null) {
+    //   data['breakdown'] = this.breakdown!.toJson();
+    // }
     data['total'] = this.total;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
@@ -220,7 +108,7 @@ class GestureOverview {
   String? id;
   String? userId;
   Breakdown? breakdown;
-  int? total;
+  num? total;
   String? lastReplenishDate;
   String? createdAt;
   String? updatedAt;
@@ -253,16 +141,24 @@ class GestureOverview {
 }
 
 class Breakdown {
-  int? rose;
-  int? wave;
-  int? heart;
+  num? rose;
+  num? wave;
+  num? heart;
+  num? loving;
+  num? charming;
 
-  Breakdown({this.rose, this.wave, this.heart});
+  Breakdown({
+    this.rose, this.wave,
+    this.charming, this.loving,
+    this.heart
+  });
 
   Breakdown.fromJson(Map<String, dynamic> json) {
     rose = json['rose'];
     wave = json['wave'];
     heart = json['heart'];
+    charming = json['charming'];
+    loving = json['loving'];
   }
 
   Map<String, dynamic> toJson() {
@@ -270,6 +166,8 @@ class Breakdown {
     data['rose'] = this.rose;
     data['wave'] = this.wave;
     data['heart'] = this.heart;
+    data['loving'] = this.loving;
+    data['charming'] = this.charming;
     return data;
   }
 }

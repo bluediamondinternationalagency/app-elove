@@ -11,6 +11,8 @@ class AppCache {
   String chatID = "";
   int quantityOfItems = 0;
   int initialIndex = 0;
+  int matchInitialIndex = 0;
+  int feedInitialIndex = 0;
   bool isEdit = false;
 
 
@@ -21,6 +23,7 @@ class AppCache {
   String? otp;
   String? emailOtp;
   String? phone;
+  String? forgotEmailType;
   AuthModel authModel = AuthModel();
 
   clearAuth(){

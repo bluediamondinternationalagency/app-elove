@@ -13,7 +13,17 @@ class Styles {
         primaryColor: primaryColor,
         visualDensity: VisualDensity.adaptivePlatformDensity,
 
-        backgroundColor: isDark? Colors.black: Colors.white,
+        colorScheme: isDark? ColorScheme.dark(
+          primary: primaryColor,
+          secondary: const Color(0xFFF0EBEB),
+          onPrimary: const Color(0xFFCCBCBC),
+          brightness: Brightness.dark
+        ): ColorScheme.light(
+          primary: primaryColor,
+          secondary: const Color(0xFFF0EBEB),
+          onPrimary: const Color(0xFFCCBCBC),
+          brightness: Brightness.light
+        ),
         unselectedWidgetColor: isDark? Colors.white: Colors.black,
 
         indicatorColor: const Color(0xffCBDCF8),
@@ -24,6 +34,7 @@ class Styles {
         hoverColor: const Color(0xff4285F4),
         hintColor: const Color(0xFF898A8D),
         focusColor: const Color(0xffA8DAB5),
+        dividerColor: const Color(0xB0CCBCBC),
         disabledColor: const Color(0xFFBFACAC),
         iconTheme: IconThemeData(
           color: isDark? Colors.white: textColorLightMode
@@ -55,7 +66,6 @@ class Styles {
         ),
         cardColor: isDark? Colors.black: Colors.white,
         canvasColor: Colors.grey[50],
-        brightness: Brightness.light,
         appBarTheme:  AppBarTheme(
           elevation: 0.0,
           scrolledUnderElevation : 0.0,

@@ -94,6 +94,18 @@ String trimPhone(String? phone) {
   }
 }
 
+String transformPhoneNumber(String num) {
+  if(num.isNotEmpty){
+    // Check if the phone number starts with "+2340"
+    if (num.startsWith("0")) {
+      // Remove the "0" after "+234"
+      return num.substring(1);
+    }
+  }
+  // Return the original number if no transformation is needed
+  return num;
+}
+
 String formatPhoneNumber(String phoneNumber) {
   // Remove the country code (assuming it's always +234 for Nigeria)
   String withoutCountryCode = phoneNumber.substring(4);
@@ -136,7 +148,7 @@ String? validatePhoneNumber(String? value) {
 String? fullNameValidator(String? value) {
   if(value==null){
     return "Full name cannot be empty";
-  }else if(validateFullName(value)){
+  }else if(!validateFullName(value)){
     return "Full Name not Valid";
   }
 }

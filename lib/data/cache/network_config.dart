@@ -5,7 +5,7 @@ class NetworkConfig {
   static String DEVELOP_BASE_URL = baseUrl;
   static String RELEASE_BASE_URL = productionBaseUrl;
   static String INVITE_URL = inviteURL;
-  static String PAYSTACK_SECRET_KEY = secretKey;
-  static String PAYSTACK_PUBLIC_KEY = publicKey;
+  static String FLW_SECRET_KEY = secretKey;
+  static String FLW_PUBLIC_KEY = publicKey;
   static String CLIENT_SECRET = "";
 }

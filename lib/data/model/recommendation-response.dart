@@ -31,7 +31,7 @@ class Recommendations {
   String? name;
   String? gender;
   BasicDetails? basicDetails;
-  Null? advancedDetails;
+  AdvancedDetails? advancedDetails;
   MaterialPoints? materialPoints;
 
   Recommendations({this.id, this.name, this.gender, this.basicDetails, this.advancedDetails, this.materialPoints});
@@ -41,7 +41,7 @@ class Recommendations {
     name = json['name'];
     gender = json['gender'];
     basicDetails = json['basicDetails'] != null ? new BasicDetails.fromJson(json['basicDetails']) : null;
-    advancedDetails = json['advancedDetails'];
+    advancedDetails = json['advancedDetails'] != null ? new AdvancedDetails.fromJson(json['advancedDetails']) : null;
     materialPoints = json['materialPoints'] != null ? new MaterialPoints.fromJson(json['materialPoints']) : null;
   }
 
@@ -53,7 +53,9 @@ class Recommendations {
     if (this.basicDetails != null) {
       data['basicDetails'] = this.basicDetails!.toJson();
     }
-    data['advancedDetails'] = this.advancedDetails;
+    if (this.advancedDetails != null) {
+      data['advancedDetails'] = this.advancedDetails!.toJson();
+    }
     if (this.materialPoints != null) {
       data['materialPoints'] = this.materialPoints!.toJson();
     }
@@ -71,14 +73,14 @@ class BasicDetails {
   double? longitude;
   double? latitude;
   String? preferredAgeRange;
-  int? preferredLocationRadius;
+  num? preferredLocationRadius;
   List<String>? uploads;
   String? profileImage;
-  Null? profileAudio;
+  String? profileAudio;
   String? prospect;
   String? religion;
   String? takeOnReligion;
-  int? completion;
+  num? completion;
   String? createdAt;
   String? updatedAt;
 
@@ -131,21 +133,69 @@ class BasicDetails {
   }
 }
 
-class MaterialPoints {
+class AdvancedDetails {
   String? id;
   String? userId;
-  Breakdown? breakdown;
-  int? total;
+  num? completion;
+  List<String>? personalCharacteristics;
+  num? height;
+  num? weight;
+  String? hairColor;
+  String? eyeColor;
+  String? bodyType;
+  String? genotype;
+  String? bloodGroup;
+  String? skinTone;
+  String? countryOfOrigin;
+  String? stateOfOrigin;
+  String? localGovArea;
+  List<String>? languagesSpoken;
+  String? maritalStatus;
+  num? numChildren;
   String? createdAt;
   String? updatedAt;
 
-  MaterialPoints({this.id, this.userId, this.breakdown, this.total, this.createdAt, this.updatedAt});
+  AdvancedDetails(
+      {this.id,
+        this.userId,
+        this.completion,
+        this.personalCharacteristics,
+        this.height,
+        this.weight,
+        this.hairColor,
+        this.eyeColor,
+        this.bodyType,
+        this.genotype,
+        this.bloodGroup,
+        this.skinTone,
+        this.countryOfOrigin,
+        this.stateOfOrigin,
+        this.localGovArea,
+        this.languagesSpoken,
+        this.maritalStatus,
+        this.numChildren,
+        this.createdAt,
+        this.updatedAt});
 
-  MaterialPoints.fromJson(Map<String, dynamic> json) {
+  AdvancedDetails.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['userId'];
-    breakdown = json['breakdown'] != null ? new Breakdown.fromJson(json['breakdown']) : null;
-    total = json['total'];
+    completion = json['completion'];
+    personalCharacteristics = json['personalCharacteristics'].cast<String>();
+    height = json['height'];
+    weight = json['weight'];
+    hairColor = json['hairColor'];
+    eyeColor = json['eyeColor'];
+    bodyType = json['bodyType'];
+    genotype = json['genotype'];
+    bloodGroup = json['bloodGroup'];
+    skinTone = json['skinTone'];
+    countryOfOrigin = json['countryOfOrigin'];
+    stateOfOrigin = json['stateOfOrigin'];
+    localGovArea = json['localGovArea'];
+    languagesSpoken = json['languagesSpoken'].cast<String>();
+    maritalStatus = json['maritalStatus'];
+    numChildren = json['numChildren'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
   }
@@ -154,22 +204,35 @@ class MaterialPoints {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['userId'] = this.userId;
-    if (this.breakdown != null) {
-      data['breakdown'] = this.breakdown!.toJson();
-    }
-    data['total'] = this.total;
+    data['completion'] = this.completion;
+    data['personalCharacteristics'] = this.personalCharacteristics;
+    data['height'] = this.height;
+    data['weight'] = this.weight;
+    data['hairColor'] = this.hairColor;
+    data['eyeColor'] = this.eyeColor;
+    data['bodyType'] = this.bodyType;
+    data['genotype'] = this.genotype;
+    data['bloodGroup'] = this.bloodGroup;
+    data['skinTone'] = this.skinTone;
+    data['countryOfOrigin'] = this.countryOfOrigin;
+    data['stateOfOrigin'] = this.stateOfOrigin;
+    data['localGovArea'] = this.localGovArea;
+    data['languagesSpoken'] = this.languagesSpoken;
+    data['maritalStatus'] = this.maritalStatus;
+    data['numChildren'] = this.numChildren;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     return data;
   }
 }
 
+
 class Meta {
-  int? count;
-  int? total;
-  int? totalPages;
-  int? page;
-  int? limit;
+  num? count;
+  num? total;
+  num? totalPages;
+  num? page;
+  num? limit;
 
   Meta({this.count, this.total, this.totalPages, this.page, this.limit});
 

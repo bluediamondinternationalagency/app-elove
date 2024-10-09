@@ -56,6 +56,7 @@ class EmailSignUpScreen extends StatelessWidget {
                         validator: emailValidator,
                         controller: model.emailController,
                         onChanged: model.onChangeEmail,
+                        keyboardType: TextInputType.emailAddress,
                       ),
                     ],
                   ),

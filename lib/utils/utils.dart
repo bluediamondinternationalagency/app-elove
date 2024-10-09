@@ -35,6 +35,16 @@ mixin Utils {
     return DateFormat('dd/MM/yy').format(dateTime);
   }
 
+  static num dateTimeToUtcTimestamp(DateTime dateTime) {
+    return dateTime.toUtc().millisecondsSinceEpoch;
+  }
+
+  /// Converts a UTC timestamp in seconds to a DateTime object.
+
+  static DateTime utcTimestampToDateTime(num utcTimestamp) {
+    return DateTime.fromMillisecondsSinceEpoch(utcTimestamp.toInt(), isUtc: true);
+  }
+
   static DateTime removeTime(DateTime dateTime)=>
       DateTime(dateTime.year, dateTime.month, dateTime.day);
 

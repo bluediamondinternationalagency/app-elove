@@ -21,7 +21,7 @@ class StorageService {
     await storage.deleteAll();
   }
 
-  Future<dynamic> hasKey({String? key}) async {
+  Future<bool> hasKey({String? key}) async {
     return await storage.containsKey(key: key!);
   }
 }

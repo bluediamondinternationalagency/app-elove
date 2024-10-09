@@ -1,0 +1,38 @@
+import 'package:r4m/utils/dartz.x.dart';
+
+import '../../../../data/model/material-point-response.dart';
+import '../../../base.vm.dart';
+
+class MaterialPointViewModel extends BaseViewModel {
+
+  List<MaterialPointResponse> materials = [];
+
+  init()async{
+    getLocalMaterialPoints();
+    getMaterialPoints();
+  }
+
+  getLocalMaterialPoints()async{
+    var res = await repository.getLocalMaterialPoints();
+    if(res!=null){
+      materials = res;
+    }
+    notifyListeners();
+  }
+
+  getMaterialPoints()async{
+    startLoader();
+    try{
+      var res = await repository.getMaterialPoints();
+      if(res.isRight()){
+        materials = res.asRight();
+      }
+      stopLoader();
+      notifyListeners();
+    }catch(err){
+      print(err);
+      stopLoader();
+    }
+  }
+
+}
