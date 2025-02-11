@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:intl/intl.dart';
-import 'package:url_launcher/url_launcher.dart' show launchUrl;
 
 import '../data/services/local/navigation.service.dart';
 import '../locator.dart';
@@ -77,11 +76,11 @@ extension NumExtensionss on num {
 }
 
 void openUrl({String? url}) {
-  launchUrl(Uri.parse("http://$url"));
+  // launchUrl(Uri.parse("http://$url"));
 }
 
 void openMailApp({String? receiver, String? title, String? body}) {
-  launchUrl(Uri.parse("mailto:$receiver?subject=$title&body=$body"));
+  // launchUrl(Uri.parse("mailto:$receiver?subject=$title&body=$body"));
 }
 
 String trimPhone(String? phone) {
