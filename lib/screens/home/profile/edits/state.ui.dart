@@ -72,7 +72,7 @@ class StateScreen extends StatelessWidget {
                         }
                         return null;
                       },
-                      dropdownColor: Theme.of(context).backgroundColor,
+                      dropdownColor: Theme.of(context).colorScheme.secondary,
                       decoration: InputDecoration(
                         errorMaxLines: 3,
                         border: InputBorder.none,

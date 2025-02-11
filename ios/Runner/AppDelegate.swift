@@ -2,6 +2,7 @@ import UIKit
 import Flutter
 import GoogleMaps
 import FirebaseCore
+import FirebaseMessaging
 import flutter_local_notifications
 
 @UIApplicationMain

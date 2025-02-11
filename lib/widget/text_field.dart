@@ -459,7 +459,7 @@ class NewDropDownSelect extends StatelessWidget {
                 .toList(),
             onChanged: onChanged,
             isExpanded: true,
-            dropdownColor: Theme.of(context).backgroundColor,
+            dropdownColor: Theme.of(context).colorScheme.secondary,
             validator: validator,
             decoration: InputDecoration(
               errorMaxLines: 3,
