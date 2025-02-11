@@ -647,7 +647,7 @@ class ProfileEditViewModel extends BaseViewModel {
   }
 
   late ChatState chatState;
-  String recordingPath = "";
+  // String recordingPath = "";
 
   editProfileInit() async {
     chatState = ChatState.none;
