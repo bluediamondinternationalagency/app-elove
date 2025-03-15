@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/snack_message.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/snack_message.dart';
 
 import '../../../../../data/model/get-answer-response.dart';
 import '../../../../../data/model/get-feed-response.dart';

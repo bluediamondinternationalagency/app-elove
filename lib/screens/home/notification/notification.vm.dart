@@ -1,4 +1,4 @@
-import 'package:r4m/locator.dart';
+import 'package:e_love_lounge/locator.dart';
 
 import '../../../data/model/notification-response.dart';
 import '../../../data/model/user.model.dart';

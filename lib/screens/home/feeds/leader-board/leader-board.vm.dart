@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:r4m/data/services/local/user.service.dart';
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/data/services/local/user.service.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../../data/cache/app-images.dart';
 import '../../../../data/model/get-leasderboard-response.dart';

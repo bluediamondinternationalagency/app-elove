@@ -6,8 +6,8 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:r4m/locator.dart';
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/locator.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../data/model/get-chat-response.dart';
 import '../../../data/model/match-response.dart';

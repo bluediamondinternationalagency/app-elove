@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:r4m/screens/base.vm.dart';
-import 'package:r4m/screens/home/bottom.nav.ui.dart';
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/screens/base.vm.dart';
+import 'package:e_love_lounge/screens/home/bottom.nav.ui.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../../../data/model/match-response.dart';
 import '../../../../../data/model/user.model.dart';

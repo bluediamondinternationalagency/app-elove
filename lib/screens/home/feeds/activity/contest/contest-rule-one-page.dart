@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/data/cache/app-images.dart';
-import 'package:r4m/screens/base.ui.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/app-button.dart';
-import 'package:r4m/widget/apptexts.dart';
+import 'package:e_love_lounge/data/cache/app-images.dart';
+import 'package:e_love_lounge/screens/base.ui.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/app-button.dart';
+import 'package:e_love_lounge/widget/apptexts.dart';
 
 import '../../../../../widget/text-detail.dart';
 import 'contest.vm.dart';

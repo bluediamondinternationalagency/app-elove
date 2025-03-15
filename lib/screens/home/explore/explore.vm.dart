@@ -2,8 +2,8 @@ import 'package:cupertino_modal_sheet/cupertino_modal_sheet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/snack_message.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/snack_message.dart';
 
 import '../../../data/cache/app-images.dart';
 import '../../../data/model/get-feed-response.dart';

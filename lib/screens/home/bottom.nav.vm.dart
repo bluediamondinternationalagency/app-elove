@@ -1,7 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:r4m/screens/home/notification/notification.ui.dart';
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/screens/home/notification/notification.ui.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../data/model/notification-response.dart';
 import '../base.vm.dart';

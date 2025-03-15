@@ -1,4 +1,4 @@
-import 'package:r4m/utils/string-extensions.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
 
 import '../localization/locales.dart';
 

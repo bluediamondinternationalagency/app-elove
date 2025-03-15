@@ -5,7 +5,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-import 'package:r4m/data/model/user.model.dart';
+import 'package:e_love_lounge/data/model/user.model.dart';
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
 

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import 'package:r4m/utils/remove-null-values.dart';
+import 'package:e_love_lounge/utils/remove-null-values.dart';
 
 import '../../model/default.model.dart';
 import '../../model/get-filter-response.dart';

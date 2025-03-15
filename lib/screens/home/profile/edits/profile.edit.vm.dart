@@ -11,10 +11,10 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:location/location.dart';
-import 'package:r4m/data/services/local/location.service.dart';
-import 'package:r4m/locator.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/utils.dart';
+import 'package:e_love_lounge/data/services/local/location.service.dart';
+import 'package:e_love_lounge/locator.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/utils.dart';
 
 import '../../../../data/cache/palette.dart';
 import '../../../../data/model/country-state-response.dart';

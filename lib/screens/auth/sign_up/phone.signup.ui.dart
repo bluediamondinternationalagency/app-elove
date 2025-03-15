@@ -2,11 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/localization/locales.dart';
-import 'package:r4m/screens/auth/sign_up/signup.vm.dart';
-import 'package:r4m/utils/string-extensions.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/text_field.dart';
+import 'package:e_love_lounge/localization/locales.dart';
+import 'package:e_love_lounge/screens/auth/sign_up/signup.vm.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/text_field.dart';
 
 import '../../../widget/app-button.dart';
 import '../../../widget/apptexts.dart';

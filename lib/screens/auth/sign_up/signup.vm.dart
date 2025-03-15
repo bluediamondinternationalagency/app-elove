@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
-import 'package:r4m/data/services/local/cache.service.dart';
-import 'package:r4m/localization/locales.dart';
-import 'package:r4m/screens/auth/sign_up/gender.signup.ui.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/snack_message.dart';
-import 'package:r4m/utils/string-extensions.dart';
-import 'package:r4m/widget/success-screen.dart';
+import 'package:e_love_lounge/data/services/local/cache.service.dart';
+import 'package:e_love_lounge/localization/locales.dart';
+import 'package:e_love_lounge/screens/auth/sign_up/gender.signup.ui.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/snack_message.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
+import 'package:e_love_lounge/widget/success-screen.dart';
 
 import '../../../data/services/web/chat.service.dart';
 import '../../../locator.dart';

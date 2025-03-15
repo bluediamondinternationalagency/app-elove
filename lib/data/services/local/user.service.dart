@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:get_storage/get_storage.dart';
-import 'package:r4m/data/repository/repository.service.dart';
-import 'package:r4m/screens/auth/login/login.ui.dart';
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/data/repository/repository.service.dart';
+import 'package:e_love_lounge/screens/auth/login/login.ui.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../locator.dart';
 import '../../cache/database-keys.dart';

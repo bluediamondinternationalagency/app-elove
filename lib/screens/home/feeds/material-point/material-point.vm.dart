@@ -1,4 +1,4 @@
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../../data/model/material-point-response.dart';
 import '../../../base.vm.dart';

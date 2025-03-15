@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:r4m/data/services/local/navigation.service.dart';
-import 'package:r4m/data/services/local/navigation.service.dart';
-import 'package:r4m/data/services/web/chat.service.dart';
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/data/services/local/navigation.service.dart';
+import 'package:e_love_lounge/data/services/local/navigation.service.dart';
+import 'package:e_love_lounge/data/services/web/chat.service.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../locator.dart';
 import '../cache/database-keys.dart';

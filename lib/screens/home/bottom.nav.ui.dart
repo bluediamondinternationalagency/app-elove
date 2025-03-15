@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:r4m/data/services/web/chat.service.dart';
-import 'package:r4m/locator.dart';
-import 'package:r4m/utils/widget_extensions.dart';
+import 'package:e_love_lounge/data/services/web/chat.service.dart';
+import 'package:e_love_lounge/locator.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
 import 'package:badges/badges.dart' as badges;
 
 import '../../data/cache/app-images.dart';

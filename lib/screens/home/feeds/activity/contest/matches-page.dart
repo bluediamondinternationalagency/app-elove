@@ -5,11 +5,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:r4m/data/model/match-response.dart';
-import 'package:r4m/screens/base.ui.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/app-button.dart';
-import 'package:r4m/widget/apptexts.dart';
+import 'package:e_love_lounge/data/model/match-response.dart';
+import 'package:e_love_lounge/screens/base.ui.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/app-button.dart';
+import 'package:e_love_lounge/widget/apptexts.dart';
 
 import '../../../../../data/cache/app-images.dart';
 import '../../../../../data/model/user.model.dart';
