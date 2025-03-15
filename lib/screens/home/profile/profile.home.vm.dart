@@ -3,7 +3,7 @@ import '../../base.vm.dart';
 import 'advance-profile/advance.profile.home.ui.dart';
 import 'edits/basic.profule.edit.ui.dart';
 import 'edits/images.upload.ui.dart';
-import 'package:r4m/utils/string-extensions.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
 
 class ProfileHomeViewModel extends BaseViewModel{
   init() async {

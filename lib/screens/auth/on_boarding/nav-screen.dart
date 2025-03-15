@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:r4m/main.dart';
+import 'package:e_love_lounge/main.dart';
 
 import '../../../data/cache/app-images.dart';
 import '../../../data/repository/repository.service.dart';

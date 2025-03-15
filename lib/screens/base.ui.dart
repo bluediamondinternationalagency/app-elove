@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
-import 'package:r4m/localization/locales.dart';
-import 'package:r4m/utils/string-extensions.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/app-card.dart';
-import 'package:r4m/widget/apptexts.dart';
+import 'package:e_love_lounge/localization/locales.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/app-card.dart';
+import 'package:e_love_lounge/widget/apptexts.dart';
 
 import '../data/cache/palette.dart';
 import '../data/services/local/theme.service.dart';

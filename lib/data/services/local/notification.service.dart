@@ -6,8 +6,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:r4m/data/cache/constants.dart';
-import 'package:r4m/data/model/notification-response.dart' as Not;
+import 'package:e_love_lounge/data/cache/constants.dart';
+import 'package:e_love_lounge/data/model/notification-response.dart' as Not;
 
 import '../../../screens/home/bottom.nav.ui.dart';
 import '../../../screens/home/match/components/recieve-wave.ui.dart';

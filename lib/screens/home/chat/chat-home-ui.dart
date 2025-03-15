@@ -3,12 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/data/cache/palette.dart';
-import 'package:r4m/data/model/match-response.dart';
-import 'package:r4m/utils/shimmer_loaders.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/app-card.dart';
-import 'package:r4m/widget/apptexts.dart';
+import 'package:e_love_lounge/data/cache/palette.dart';
+import 'package:e_love_lounge/data/model/match-response.dart';
+import 'package:e_love_lounge/utils/shimmer_loaders.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/app-card.dart';
+import 'package:e_love_lounge/widget/apptexts.dart';
 
 import '../../../data/model/get-chat-response.dart';
 import '../../../data/model/user.model.dart';

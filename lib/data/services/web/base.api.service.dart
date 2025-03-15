@@ -1,10 +1,11 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:r4m/data/model/default.model.dart';
+import 'package:e_love_lounge/data/model/default.model.dart';
 
 import '../../cache/config.dart';
 import '../../cache/database-keys.dart';
@@ -44,7 +45,13 @@ connect({bool? useFormData}) {
         debugPrint("SERVER RESPONSE::: ${response.data}");
         return handler.next(response);
       },
-      onError: (DioError e, handler) async {
+      onError: (DioException e, handler) async {
+
+        log(jsonEncode(e.error));
+        log(e.message??'');
+        log(e.response?.statusMessage??"");
+        log(jsonEncode(e.response?.extra));
+        log("${e.response?.statusCode ?? 000}");
 
         if(e.response == null){
           // showCustomToast("Connect Internet to proceed");

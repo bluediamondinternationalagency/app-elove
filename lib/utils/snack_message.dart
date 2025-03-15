@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:oktoast/oktoast.dart';
-import 'package:r4m/data/cache/app-images.dart';
-import 'package:r4m/data/cache/palette.dart';
-import 'package:r4m/widget/apptexts.dart';
+import 'package:e_love_lounge/data/cache/app-images.dart';
+import 'package:e_love_lounge/data/cache/palette.dart';
+import 'package:e_love_lounge/widget/apptexts.dart';
 import '../utils/widget_extensions.dart';
 
 

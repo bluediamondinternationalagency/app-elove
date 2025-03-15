@@ -4,8 +4,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:r4m/utils/string-extensions.dart';
-import 'package:r4m/utils/widget_extensions.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
 
 import '../../../../data/cache/app-images.dart';
 import '../../../../data/cache/palette.dart';

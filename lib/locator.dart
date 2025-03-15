@@ -1,5 +1,5 @@
 import 'package:get_it/get_it.dart';
-import 'package:r4m/screens/home/chat/chat.vm.dart';
+import 'package:e_love_lounge/screens/home/chat/chat.vm.dart';
 
 import 'data/repository/repository.service.dart';
 import 'data/services/local/cache.service.dart';

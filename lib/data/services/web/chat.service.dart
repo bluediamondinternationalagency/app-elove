@@ -4,11 +4,11 @@ import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:r4m/data/cache/database-keys.dart';
-import 'package:r4m/data/services/local/notification.service.dart';
-import 'package:r4m/data/services/local/user.service.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/utils.dart';
+import 'package:e_love_lounge/data/cache/database-keys.dart';
+import 'package:e_love_lounge/data/services/local/notification.service.dart';
+import 'package:e_love_lounge/data/services/local/user.service.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/utils.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:get_storage/get_storage.dart';
 

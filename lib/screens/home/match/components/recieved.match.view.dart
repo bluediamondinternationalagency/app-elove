@@ -2,10 +2,10 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/app-card.dart';
-import 'package:r4m/widget/apptexts.dart';
-import 'package:r4m/widget/shimmer_loaders.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/app-card.dart';
+import 'package:e_love_lounge/widget/apptexts.dart';
+import 'package:e_love_lounge/widget/shimmer_loaders.dart';
 
 import '../../../../data/model/recieved-match-request.dart';
 import '../../../../data/model/sent-match-response.dart';

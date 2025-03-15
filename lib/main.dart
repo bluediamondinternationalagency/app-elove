@@ -7,7 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
-import 'package:r4m/styles/app_style.dart';
+import 'package:e_love_lounge/styles/app_style.dart';
 
 import 'data/cache/config.dart';
 import 'data/services/local/locale.service.dart';
@@ -86,7 +86,7 @@ class MyApp extends StatelessWidget {
                         debugShowCheckedModeBanner: false,
                         navigatorKey: locator<NavigationService>().navigatorKey,
                         scaffoldMessengerKey: locator<NavigationService>().snackBarKey,
-                        title: "R4M",
+                        title: "eLove",
                         theme: Styles.themeData(themeProvider.isDark),
                         // onGenerateRoute: Routers.generateRoute,
                         supportedLocales: locator<LocaleService>().localization.supportedLocales,

@@ -6,10 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:r4m/data/cache/app-images.dart';
+import 'package:e_love_lounge/data/cache/app-images.dart';
 import 'package:mime/mime.dart';
-import 'package:r4m/utils/string-extensions.dart';
-import 'package:r4m/utils/widget_extensions.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
 
 import '../data/cache/database-keys.dart';
 import '../data/cache/view_state.dart';

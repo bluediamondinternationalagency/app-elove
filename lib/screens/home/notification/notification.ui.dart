@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/data/cache/app-images.dart';
-import 'package:r4m/data/repository/repository.service.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/app-card.dart';
-import 'package:r4m/widget/default-profile-pic.dart';
-import 'package:r4m/widget/svg_builder.dart';
+import 'package:e_love_lounge/data/cache/app-images.dart';
+import 'package:e_love_lounge/data/repository/repository.service.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/app-card.dart';
+import 'package:e_love_lounge/widget/default-profile-pic.dart';
+import 'package:e_love_lounge/widget/svg_builder.dart';
 
 import '../../../data/model/notification-response.dart';
 import '../../../data/model/user.model.dart';

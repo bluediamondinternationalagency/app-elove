@@ -1,8 +1,8 @@
 import 'package:animated_splash_screen/animated_splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/data/cache/app-images.dart';
-import 'package:r4m/utils/widget_extensions.dart';
+import 'package:e_love_lounge/data/cache/app-images.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
 
 import 'nav-screen.dart';
 
@@ -20,8 +20,7 @@ class SplashScreen extends StatelessWidget {
           child: Image.asset(
             AppImages.appLogo,
             width: width(context),
-            height: (185.02/328.93)* width(context),
-            fit: BoxFit.cover,
+            fit: BoxFit.contain,
           ),
         ),
         splashTransition: SplashTransition.scaleTransition,
@@ -29,7 +28,7 @@ class SplashScreen extends StatelessWidget {
         duration: 3000,
         // splashIconSize: (width(context)-50),
         animationDuration: const Duration(seconds: 2),
-        backgroundColor: Theme.of(context).primaryColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         nextScreen: const NavScreen(),
       ),
     );
