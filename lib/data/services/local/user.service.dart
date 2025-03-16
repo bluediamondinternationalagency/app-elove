@@ -6,6 +6,7 @@ import 'package:e_love_lounge/screens/auth/login/login.ui.dart';
 import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../locator.dart';
+import '../../../utils/app_logger.dart';
 import '../../cache/database-keys.dart';
 import '../../model/login.model.dart';
 import '../../model/user.model.dart';
@@ -41,12 +42,12 @@ class UserService {
       isUserLoggedIn = true;
       await getStoreUser();
     }
-    print("ACCESS TOKEN (AUTH)::: $userToken");
-    print("Is User Logged In:::: $isUserLoggedIn");
+    AppLogger.debug("ACCESS TOKEN (AUTH)::: $userToken");
+    AppLogger.debug("Is User Logged In:::: $isUserLoggedIn");
   }
 
   storeUser(User? response) async {
-    print("Store User");
+    AppLogger.debug("Store User");
     await storageService.storeItem(key: DbTable.USER_TABLE_NAME, value: jsonEncode(response));
     user = response??User();
   }

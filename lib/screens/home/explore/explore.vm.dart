@@ -9,6 +9,7 @@ import '../../../data/cache/app-images.dart';
 import '../../../data/model/get-feed-response.dart';
 import '../../../data/model/recommendation-response.dart';
 import '../../../data/model/user.model.dart';
+import '../../../utils/app_logger.dart';
 import '../../../utils/widget_extensions.dart';
 import '../../../widget/drawer-appbar.dart';
 import '../../base.vm.dart';
@@ -41,7 +42,7 @@ class ExploreHomeViewModel extends BaseViewModel {
       }
       notifyListeners();
     }catch(err){
-      print(err);
+      AppLogger.debug(err.toString());
       notifyListeners();
     }
   }
@@ -86,7 +87,7 @@ class ExploreHomeViewModel extends BaseViewModel {
 
   getViewedFeed() async{
     ids = await repository.getViewedFeed();
-    print(ids);
+    AppLogger.debug(ids);
     notifyListeners();
   }
 

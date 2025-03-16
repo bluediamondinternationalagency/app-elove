@@ -22,6 +22,7 @@ import '../data/services/local/user.service.dart';
 import '../data/services/web/chat.service.dart';
 import '../localization/locales.dart';
 import '../locator.dart';
+import '../utils/app_logger.dart';
 import '../widget/action-widget.dart';
 
 class BaseViewModel extends ChangeNotifier {
@@ -44,7 +45,7 @@ class BaseViewModel extends ChangeNotifier {
 
   Future<void> requestMicrophonePermission() async {
     var status = await Permission.microphone.status;
-    print("MicroPhone Permission Status $status");
+    AppLogger.debug("MicroPhone Permission Status $status");
     if (status == PermissionStatus.denied) {
       await Permission.microphone.request();
     }
@@ -258,11 +259,11 @@ class BaseViewModel extends ChangeNotifier {
   checkFirstTime()async{
     String? data = await storageService.readItem(key: DbTable.FIRST_TIME_USER);
     if(data==null){
-      print("FIRST TIME");
+      AppLogger.debug("FIRST TIME");
       await storageService.storeItem(key: DbTable.FIRST_TIME_USER, value: "false");
       // await checkAuth();
     }else{
-      print("NOT FIRST TIME");
+      AppLogger.debug("NOT FIRST TIME");
     }
   }
 

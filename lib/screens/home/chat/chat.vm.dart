@@ -13,6 +13,7 @@ import '../../../data/model/get-chat-response.dart';
 import '../../../data/model/match-response.dart';
 import '../../../data/model/user.model.dart';
 import '../../../data/services/web/chat.service.dart';
+import '../../../utils/app_logger.dart';
 import '../../../utils/snack_message.dart';
 import '../../base.vm.dart';
 
@@ -182,7 +183,7 @@ class ChatViewModel extends BaseViewModel{
       //   stopLoader();
       // }
     }catch(err){
-      print(err);
+      AppLogger.debug(err.toString());
       stopLoader();
     }
   }

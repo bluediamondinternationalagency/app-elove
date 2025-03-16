@@ -9,6 +9,7 @@ import 'package:e_love_lounge/utils/widget_extensions.dart';
 import 'package:e_love_lounge/widget/apptexts.dart';
 
 import '../../../../data/cache/app-images.dart';
+import '../../../../utils/app_logger.dart';
 import '../../../../widget/app-card.dart';
 import '../../../../widget/svg_builder.dart';
 import '../../../base.ui.dart';
@@ -39,7 +40,7 @@ class SettingsScreen extends StatelessWidget {
               ),
               onSelected: (value) {
                 // Handle selected option
-                print('Selected: $value');
+                AppLogger.debug('Selected: $value');
 
                 if(value=="delete"){
                   // model.popDeletePost(context, post?.sId??"");

@@ -20,6 +20,7 @@ import '../../../../data/cache/palette.dart';
 import '../../../../data/model/country-state-response.dart';
 import '../../../../data/services/local/notification.service.dart';
 import '../../../../utils/app-buttom-sheet.dart';
+import '../../../../utils/app_logger.dart';
 import '../../../../utils/snack_message.dart';
 import '../../../base.vm.dart';
 import '../../bottom.nav.ui.dart';
@@ -48,7 +49,7 @@ class ProfileEditViewModel extends BaseViewModel {
 
   imageInit() async {
     profileImages = userService.user.basicDetails?.uploads ?? [];
-    print(profileImages.length);
+    AppLogger.debug(profileImages.length.toString());
     notifyListeners();
   }
 
@@ -206,7 +207,7 @@ class ProfileEditViewModel extends BaseViewModel {
             stopLoader();
             notifyListeners();
           } catch (err) {
-            print(err);
+            AppLogger.debug(err.toString());
             stopLoader();
           }
         });
@@ -469,11 +470,11 @@ class ProfileEditViewModel extends BaseViewModel {
   final Location _locationService = Location();
 
   navigateToTakeLocation() async {
-    print("Here");
-    bool _serviceEnabled = await _locationService.serviceEnabled();
-    if (!_serviceEnabled) {
-      _serviceEnabled = await _locationService.requestService();
-      if (!_serviceEnabled) {
+    AppLogger.debug("Here");
+    bool serviceEnabled = await _locationService.serviceEnabled();
+    if (!serviceEnabled) {
+      serviceEnabled = await _locationService.requestService();
+      if (!serviceEnabled) {
         // If the user does not enable the service, return
         showCustomToast("Enable location to proceed");
         return;
