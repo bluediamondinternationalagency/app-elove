@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:e_love_lounge/utils/dartz.x.dart';
 import 'package:e_love_lounge/utils/snack_message.dart';
 
+import '../../../../../utils/app_logger.dart';
 import '../../../../base.vm.dart';
 import 'successful-message.dart';
 
@@ -48,7 +49,7 @@ class CreateFeedViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      AppLogger.debug(err.toString());
       stopLoader();
     }
   }

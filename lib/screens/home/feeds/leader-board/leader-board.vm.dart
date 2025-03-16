@@ -5,6 +5,7 @@ import 'package:e_love_lounge/utils/dartz.x.dart';
 import '../../../../data/cache/app-images.dart';
 import '../../../../data/model/get-leasderboard-response.dart';
 import '../../../../data/model/get-vote-response.dart';
+import '../../../../utils/app_logger.dart';
 import '../../../base.vm.dart';
 import 'leader-share-screen.dart';
 
@@ -66,7 +67,7 @@ class LeaderBoardViewModel extends BaseViewModel {
       notifyListeners();
       stopLoader();
     }catch(err){
-      print(err);
+      AppLogger.debug(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -82,7 +83,7 @@ class LeaderBoardViewModel extends BaseViewModel {
       stopChallengeLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      AppLogger.debug(err.toString());
       stopChallengeLoader();
       notifyListeners();
     }
@@ -96,7 +97,7 @@ class LeaderBoardViewModel extends BaseViewModel {
       }
       notifyListeners();
     }catch(err){
-      print(err);
+      AppLogger.debug(err.toString());
       notifyListeners();
     }
   }

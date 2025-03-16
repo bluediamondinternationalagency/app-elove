@@ -19,6 +19,7 @@ import 'data/services/web/chat.service.dart';
 import 'firebase_options.dart';
 import 'locator.dart';
 import 'screens/auth/on_boarding/splash.screen.ui.dart';
+import 'utils/app_logger.dart';
 
 
 Future<void> main () async {
@@ -59,8 +60,8 @@ Future<void> main () async {
   runApp(const MyApp());
       (dynamic error, dynamic stack) {
     if (kDebugMode) {
-      print(error);
-      print(stack);
+      AppLogger.debug(error.toString());
+      AppLogger.debug(stack.toString());
     }
   };
 }

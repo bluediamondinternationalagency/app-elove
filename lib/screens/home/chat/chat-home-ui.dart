@@ -47,12 +47,12 @@ class ChatHome extends StatelessWidget {
           itemBuilder: (_, i){
             User? showOther = userService.user.id == model.matchResponses[i].initiatorId? model.matchResponses[i].match: model.matchResponses[i].initiator;
             GetChatResponse lastChat = GetChatResponse();
-            // print(model.allChats.length);
-            // print(model.allChats.any((element) => element.matchId == model.matchResponses[i].id));
+            // AppLogger.debug(model.allChats.length);
+            // AppLogger.debug(model.allChats.any((element) => element.matchId == model.matchResponses[i].id));
             if(model.allChats.any((element) => element.matchId == model.matchResponses[i].id)){
               ChatResponse chatResponse = model.allChats.firstWhere((element) => element.matchId == model.matchResponses[i].id);
               List<GetChatResponse> userChat = chatResponse.chats??[];
-              // print(userChat.length);
+              // AppLogger.debug(userChat.length);
               if(userChat.isNotEmpty){
                 lastChat = userChat.last;
               }else{

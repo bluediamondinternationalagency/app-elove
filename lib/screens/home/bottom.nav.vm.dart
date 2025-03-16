@@ -4,6 +4,7 @@ import 'package:e_love_lounge/screens/home/notification/notification.ui.dart';
 import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../data/model/notification-response.dart';
+import '../../utils/app_logger.dart';
 import '../base.vm.dart';
 
 class BottomNavigationViewModel extends BaseViewModel {
@@ -28,22 +29,22 @@ class BottomNavigationViewModel extends BaseViewModel {
     try {
       String? token = await messaging.getAPNSToken();
       // Handle the token (e.g., send it to your server)
-      print('APNS Token: $token');
+      AppLogger.debug('APNS Token: $token');
     } catch (e) {
-      print('Error getting APNS token: $e');
+      AppLogger.debug('Error getting APNS token: $e');
     }
   }
 
   sendToken() async {
     try {
       String? fcmToken = await FirebaseMessaging.instance.getToken();
-      print("FCM $fcmToken");
+      AppLogger.debug("FCM $fcmToken");
       if(fcmToken!=null){
         var response = await repository.sendToken(fcmToken: fcmToken);
 
       }
     } catch (e) {
-      print('$e');
+      AppLogger.debug('$e');
     }
   }
 

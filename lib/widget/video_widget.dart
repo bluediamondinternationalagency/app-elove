@@ -56,7 +56,7 @@ class _VideoWidgetState extends State<VideoWidget> {
       return file;
     } catch (e) {
       // Handle any errors that occur during caching
-      print('Error caching video: $e');
+      AppLogger.debug('Error caching video: $e');
       return null;
     }
   }
@@ -94,7 +94,7 @@ class _VideoWidgetState extends State<VideoWidget> {
       _hasInitialized(_controller?.value.isInitialized ?? true);
       stopLoading();
     } catch (err) {
-      print("Error loading video: $err");
+      AppLogger.debug("Error loading video: $err");
       _hasInitialized(false);
       stopLoading(); // Stop loading even if there's an error
     }

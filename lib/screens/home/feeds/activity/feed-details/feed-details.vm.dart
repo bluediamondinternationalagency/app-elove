@@ -4,6 +4,7 @@ import 'package:e_love_lounge/utils/snack_message.dart';
 
 import '../../../../../data/model/get-answer-response.dart';
 import '../../../../../data/model/get-feed-response.dart';
+import '../../../../../utils/app_logger.dart';
 import '../../../../base.vm.dart';
 import 'view-answer-screen.dart';
 
@@ -68,7 +69,7 @@ class FeedDetailViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      AppLogger.debug(err.toString());
       stopLoader();
     }
   }
@@ -85,7 +86,7 @@ class FeedDetailViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      AppLogger.debug(err.toString());
       stopLoader();
       notifyListeners();
     }

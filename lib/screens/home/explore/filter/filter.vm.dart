@@ -3,6 +3,7 @@ import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../../data/model/country-res.dart';
 import '../../../../data/model/get-filter-response.dart';
+import '../../../../utils/app_logger.dart';
 import '../../../../utils/snack_message.dart';
 import '../../../base.vm.dart';
 
@@ -53,7 +54,7 @@ class FilterViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      print(err);
+      AppLogger.debug(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -102,7 +103,7 @@ class FilterViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      AppLogger.debug(err.toString());
       stopLoader();
     }
   }
@@ -173,7 +174,7 @@ class FilterViewModel extends BaseViewModel {
     var res = await repository.getAllLocalCountries();
     if(res?.data != null){
       countries = res?.data??[];
-      print(userService.user.advancedDetails?.countryOfOrigin);
+      AppLogger.debug(userService.user.advancedDetails?.countryOfOrigin??"");
       await selectCountry(countries.firstWhere((element) => (element.name??"").toLowerCase().contains("nigeria")));
     }
     debugPrint("LOCAL COUNTRY LENGTH ::::: ${countries.length}");
@@ -186,7 +187,7 @@ class FilterViewModel extends BaseViewModel {
       var res = await repository.getCountries();
       if(res.isRight()){
         countries = res.asRight().data??[];
-        print(userService.user.advancedDetails?.countryOfOrigin);
+        AppLogger.debug(userService.user.advancedDetails?.countryOfOrigin??"");
         await selectCountry(countries.firstWhere((element) => (element.name??"").toLowerCase().contains("nigeria")));
       }
       debugPrint("SERVER COUNTRY LENGTH ::::: ${countries.length}");

@@ -4,6 +4,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:e_love_lounge/utils/remove-null-values.dart';
 
+import '../../../utils/app_logger.dart';
 import '../../model/default.model.dart';
 import '../../model/get-filter-response.dart';
 import '../../model/match-response.dart';
@@ -20,10 +21,10 @@ class ExploreService {
       Response response = await connect().get("recommendations?limit=${limit??50}&page=${page??1}");
       return Right(RecommendationResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
-      print(e.response.toString());
+      AppLogger.debug(e.response.toString());
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
-      print(e.toString());
+      AppLogger.debug(e.toString());
       return Left(ResModel(message: e.toString()));
     }
   }
@@ -33,10 +34,10 @@ class ExploreService {
       Response response = await connect().get("users/filter");
       return Right(GetFilterResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
-      print(e.response.toString());
+      AppLogger.debug(e.response.toString());
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
-      print(e.toString());
+      AppLogger.debug(e.toString());
       return Left(ResModel(message: e.toString()));
     }
   }

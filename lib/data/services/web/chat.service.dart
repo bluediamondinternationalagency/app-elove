@@ -13,6 +13,7 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:get_storage/get_storage.dart';
 
 import '../../../locator.dart';
+import '../../../utils/app_logger.dart';
 import '../../model/default.model.dart';
 import '../../model/get-chat-response.dart';
 import '../../model/sent-message-response.dart';
@@ -118,10 +119,10 @@ class ChatServices extends ChangeNotifier {
             index: index,
           );
         } catch (e) {
-          print('Failed to send message: $e');
+          AppLogger.debug('Failed to send message: $e');
         }
       } else {
-        print('Missing required fields for message with tempId: ${chit.tempId}');
+        AppLogger.debug('Missing required fields for message with tempId: ${chit.tempId}');
       }
     }
   }
@@ -225,7 +226,7 @@ class ChatServices extends ChangeNotifier {
     socket!.connect();
 
     socket!.onConnect((_) async {
-      print("CONNECTION SUCCESSFUL");
+      AppLogger.debug("CONNECTION SUCCESSFUL");
       if(matchId.isNotEmpty){
         getUndeliveredMessages(matchId);
       }
@@ -234,7 +235,7 @@ class ChatServices extends ChangeNotifier {
 
     socket!.on('messageSent', (data) async {
       if (data != null) {
-        print('messageSent: $data');
+        AppLogger.debug('messageSent: $data');
         SentMessageResponse _sentMessageResponse = SentMessageResponse.fromJson(data);
         List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: _sentMessageResponse.matchId ?? "") ?? [];
         int index = chats.indexWhere((chat) => chat.tempId == _sentMessageResponse.tempId);
@@ -254,7 +255,7 @@ class ChatServices extends ChangeNotifier {
           );
           chats[index] = newMessage;
 
-          print("NEW LENGTH:::  ${chats.length}");
+          AppLogger.debug("NEW LENGTH:::  ${chats.length}");
 
           messageStream.sink.add(chats);
 
@@ -290,7 +291,7 @@ class ChatServices extends ChangeNotifier {
       if (data != null) {
         GetChatResponse chat = GetChatResponse.fromJson(data);
         List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: chat.matchId??"")??[];
-        print(chats.length);
+        AppLogger.debug(chats.length);
         chats.add(chat);
         messageStream.sink.add(chats);
         await _repository.storeChats(response: chats, matchID: chat.matchId??"");
@@ -312,7 +313,7 @@ class ChatServices extends ChangeNotifier {
 
         await _repository.storeAllChats(response: allChats);
 
-        print('messageReceived: $data');
+        AppLogger.debug('messageReceived: $data');
         if(!inUserInChat){
           NotificationService.showBigTextNotification(title: "New Message", body: chat.content?.message??"");
         }
@@ -321,7 +322,7 @@ class ChatServices extends ChangeNotifier {
 
     socket!.on('messageDelivered', (data) async {
       if (data != null) {
-        print('messageDelivered: $data');
+        AppLogger.debug('messageDelivered: $data');
         SentMessageResponse _sentMessageResponse = SentMessageResponse.fromJson(data);
         List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: _sentMessageResponse.matchId??"")??[];
         int index = chats.indexWhere((chat) => chat.sId == _sentMessageResponse.messageId);
@@ -340,7 +341,7 @@ class ChatServices extends ChangeNotifier {
         chats.removeAt(index);
         chats.insert(index, newMessage);
 
-        print("NEW LENGTH:::  ${chats.length}");
+        AppLogger.debug("NEW LENGTH:::  ${chats.length}");
 
         messageStream.sink.add(chats);
 
@@ -373,7 +374,7 @@ class ChatServices extends ChangeNotifier {
 
     socket!.on('messageViewed', (data) async {
       if (data != null) {
-        print('messageViewed: $data');
+        AppLogger.debug('messageViewed: $data');
 
         SentMessageResponse _sentMessageResponse = SentMessageResponse.fromJson(data);
         List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: _sentMessageResponse.matchId??"")??[];
@@ -422,11 +423,11 @@ class ChatServices extends ChangeNotifier {
     });
 
     socket!.onError((data) => {
-      print("ERROR MESSAGE::: $data")
+      AppLogger.debug("ERROR MESSAGE::: $data")
     });
 
     socket!.onDisconnect((_) {
-      print("DISCONNECTED");
+      AppLogger.debug("DISCONNECTED");
     });
   }
 
