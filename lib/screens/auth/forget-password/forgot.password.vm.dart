@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:r4m/screens/auth/auth_selector/auth.selector.ui.dart';
-import 'package:r4m/screens/auth/login/login.ui.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/string-extensions.dart';
+import 'package:e_love_lounge/screens/auth/auth_selector/auth.selector.ui.dart';
+import 'package:e_love_lounge/screens/auth/login/login.ui.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
 
 import '../../../localization/locales.dart';
 import '../../../utils/snack_message.dart';

@@ -1,4 +1,4 @@
-import 'package:r4m/screens/auth/sign_up/signup.ui.dart';
+import 'package:e_love_lounge/screens/auth/sign_up/signup.ui.dart';
 
 import '../../base.vm.dart';
 import '../login/login.ui.dart';

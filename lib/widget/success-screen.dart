@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:r4m/data/cache/app-images.dart';
-import 'package:r4m/localization/locales.dart';
-import 'package:r4m/utils/string-extensions.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/app-button.dart';
-import 'package:r4m/widget/apptexts.dart';
+import 'package:e_love_lounge/data/cache/app-images.dart';
+import 'package:e_love_lounge/localization/locales.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/app-button.dart';
+import 'package:e_love_lounge/widget/apptexts.dart';
 
 class SuccessScreen extends StatelessWidget {
   final VoidCallback onTap;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/data/cache/palette.dart';
+import 'package:e_love_lounge/data/cache/palette.dart';
 
 class Indicators extends StatelessWidget {
   final int initial;

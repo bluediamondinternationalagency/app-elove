@@ -1,9 +1,10 @@
 import 'package:flutter/cupertino.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/snack_message.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/snack_message.dart';
 
 import '../../../../data/model/get-chellenges-responses.dart';
 import '../../../../data/model/get-feed-response.dart';
+import '../../../../utils/app_logger.dart';
 import '../../../base.vm.dart';
 import 'contest/contest-rule-one-page.dart';
 import 'create-feed/create-feed.ui.dart';
@@ -73,7 +74,7 @@ class ActivityViewModel extends BaseViewModel {
       stopNewLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      LoggerForApp.debug(err.toString());
       stopNewLoader();
       clamingIndex = null;
       notifyListeners();
@@ -112,7 +113,7 @@ class ActivityViewModel extends BaseViewModel {
       notifyListeners();
       stopChallengeLoader();
     }catch(err){
-      print(err);
+      LoggerForApp.debug(err.toString());
       notifyListeners();
       stopChallengeLoader();
     }
@@ -130,7 +131,7 @@ class ActivityViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      LoggerForApp.debug(err.toString());
       notifyListeners();
       stopLoader();
     }

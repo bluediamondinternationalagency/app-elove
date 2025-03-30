@@ -1,6 +1,7 @@
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../../data/model/material-point-response.dart';
+import '../../../../utils/app_logger.dart';
 import '../../../base.vm.dart';
 
 class MaterialPointViewModel extends BaseViewModel {
@@ -30,7 +31,7 @@ class MaterialPointViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      print(err);
+      LoggerForApp.debug(err.toString());
       stopLoader();
     }
   }

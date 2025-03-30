@@ -1,11 +1,12 @@
 import 'dart:convert';
 
 import 'package:get_storage/get_storage.dart';
-import 'package:r4m/data/repository/repository.service.dart';
-import 'package:r4m/screens/auth/login/login.ui.dart';
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/data/repository/repository.service.dart';
+import 'package:e_love_lounge/screens/auth/login/login.ui.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../locator.dart';
+import '../../../utils/app_logger.dart';
 import '../../cache/database-keys.dart';
 import '../../model/login.model.dart';
 import '../../model/user.model.dart';
@@ -41,12 +42,12 @@ class UserService {
       isUserLoggedIn = true;
       await getStoreUser();
     }
-    print("ACCESS TOKEN (AUTH)::: $userToken");
-    print("Is User Logged In:::: $isUserLoggedIn");
+    LoggerForApp.debug("ACCESS TOKEN (AUTH)::: $userToken");
+    LoggerForApp.debug("Is User Logged In:::: $isUserLoggedIn");
   }
 
   storeUser(User? response) async {
-    print("Store User");
+    LoggerForApp.debug("Store User");
     await storageService.storeItem(key: DbTable.USER_TABLE_NAME, value: jsonEncode(response));
     user = response??User();
   }

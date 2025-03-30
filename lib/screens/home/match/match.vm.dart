@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/snack_message.dart';
-import 'package:r4m/utils/string-extensions.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/snack_message.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
 
 import '../../../data/cache/app-images.dart';
 import '../../../data/model/match-response.dart';

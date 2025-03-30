@@ -3,6 +3,7 @@ import 'package:flutter_localization/flutter_localization.dart';
 import 'package:get_storage/get_storage.dart';
 
 import '../../../localization/locales.dart';
+import '../../../utils/app_logger.dart';
 import '../../cache/database-keys.dart';
 
 class LocaleService extends ChangeNotifier {
@@ -21,7 +22,7 @@ class LocaleService extends ChangeNotifier {
 
 
   saveLocale(String languages) async {
-    print(languages);
+    LoggerForApp.debug(languages);
     box.write(DbTable.LANGUAGE_CODE, languages);
     await getLocale();
     notifyListeners();
@@ -35,7 +36,7 @@ class LocaleService extends ChangeNotifier {
 
   getInitLocale()async{
     language = box.read(DbTable.LANGUAGE_CODE)??"en";
-    print("INIT LOCALE LANGUAGE:::::: $language");
+    LoggerForApp.debug("INIT LOCALE LANGUAGE:::::: $language");
     localization.init(mapLocales: LOCALES, initLanguageCode: language);
     notifyListeners();
 

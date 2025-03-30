@@ -3,12 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/data/cache/palette.dart';
-import 'package:r4m/data/model/match-response.dart';
-import 'package:r4m/utils/shimmer_loaders.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/app-card.dart';
-import 'package:r4m/widget/apptexts.dart';
+import 'package:e_love_lounge/data/cache/palette.dart';
+import 'package:e_love_lounge/data/model/match-response.dart';
+import 'package:e_love_lounge/utils/shimmer_loaders.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/app-card.dart';
+import 'package:e_love_lounge/widget/apptexts.dart';
 
 import '../../../data/model/get-chat-response.dart';
 import '../../../data/model/user.model.dart';
@@ -47,12 +47,12 @@ class ChatHome extends StatelessWidget {
           itemBuilder: (_, i){
             User? showOther = userService.user.id == model.matchResponses[i].initiatorId? model.matchResponses[i].match: model.matchResponses[i].initiator;
             GetChatResponse lastChat = GetChatResponse();
-            // print(model.allChats.length);
-            // print(model.allChats.any((element) => element.matchId == model.matchResponses[i].id));
+            // LoggerForApp.debug(model.allChats.length);
+            // LoggerForApp.debug(model.allChats.any((element) => element.matchId == model.matchResponses[i].id));
             if(model.allChats.any((element) => element.matchId == model.matchResponses[i].id)){
               ChatResponse chatResponse = model.allChats.firstWhere((element) => element.matchId == model.matchResponses[i].id);
               List<GetChatResponse> userChat = chatResponse.chats??[];
-              // print(userChat.length);
+              // LoggerForApp.debug(userChat.length);
               if(userChat.isNotEmpty){
                 lastChat = userChat.last;
               }else{

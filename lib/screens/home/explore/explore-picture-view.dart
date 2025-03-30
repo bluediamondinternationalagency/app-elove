@@ -4,9 +4,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/data/repository/repository.service.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/video_widget.dart';
+import 'package:e_love_lounge/data/repository/repository.service.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/video_widget.dart';
 
 import '../../../widget/inidicator.dart';
 

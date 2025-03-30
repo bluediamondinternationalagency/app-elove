@@ -15,7 +15,7 @@
 
 
     <application
-        android:label="r4m"
+        android:label="eLove"
         android:name="${applicationName}"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher">

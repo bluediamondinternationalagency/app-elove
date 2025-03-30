@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_shimmer/flutter_shimmer.dart';
 import '../data/cache/palette.dart';
 import '../utils/widget_extensions.dart';
+import 'app_logger.dart';
 
 
 
@@ -38,9 +39,6 @@ class _ShimmerPageState extends State<ShimmerPage>with SingleTickerProviderState
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    var brightness = MediaQuery.of(context).platformBrightness;
-    bool darkModeOn = brightness == Brightness.dark;
-    print(darkModeOn);
     return AnimatedBuilder(animation: _animation,
         builder: (BuildContext context, Widget? child){
           return SafeArea(
@@ -100,10 +98,6 @@ class _ShimmerPatientState extends State<ShimmerPatient>with SingleTickerProvide
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
-    var brightness = MediaQuery.of(context).platformBrightness;
-    bool darkModeOn = brightness == Brightness.dark;
-    print(darkModeOn);
     return AnimatedBuilder(animation: _animation,
         builder: (BuildContext context, Widget? child){
           return  Center(
@@ -111,19 +105,19 @@ class _ShimmerPatientState extends State<ShimmerPatient>with SingleTickerProvide
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Container(
+                const SizedBox(
                   width: 20,
                   height: 20,
                   child: Skeleton(),
                 ),
                 10.0.sbW,
-                Container(
+                const SizedBox(
                   width: 20,
                   height: 20,
                   child: Skeleton(),
                 ),
                 10.0.sbW,
-                Container(
+                const SizedBox(
                   width: 20,
                   height: 20,
                   child: Skeleton(),
@@ -264,15 +258,12 @@ class _ShimmerCardState extends State<ShimmerCard>with SingleTickerProviderState
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    var brightness = MediaQuery.of(context).platformBrightness;
-    bool darkModeOn = brightness == Brightness.dark;
-    print(darkModeOn);
     return AnimatedBuilder(animation: _animation,
         builder: (BuildContext context, Widget? child){
-          return  Container(
+          return  SizedBox(
             height: size.height,
             width: size.width,
-            child: Skeleton(),
+            child: const Skeleton(),
           );
         }
     );
@@ -313,24 +304,21 @@ class _ShimmerCartState extends State<ShimmerCart>with SingleTickerProviderState
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    var brightness = MediaQuery.of(context).platformBrightness;
-    bool darkModeOn = brightness == Brightness.dark;
-    print(darkModeOn);
     return AnimatedBuilder(animation: _animation,
         builder: (BuildContext context, Widget? child){
           return  Container(
             height: size.height,
-            margin: EdgeInsets.only(left: 16,right: 16),
+            margin: const EdgeInsets.only(left: 16,right: 16),
             child: ListView.builder(
-              padding: EdgeInsets.all(0),
+              padding: const EdgeInsets.all(0),
               itemCount: 10,
               itemBuilder: (_, index) {
                 return
                   Container(
-                    margin: EdgeInsets.only(top: 10,bottom: 10),
+                    margin: const EdgeInsets.only(top: 10,bottom: 10),
                     height: 160,
                     width: size.width,
-                    child: Skeleton(),
+                    child: const Skeleton(),
                   );
               },
             ),
@@ -373,24 +361,21 @@ class _ShimmerWalletState extends State<ShimmerWallet>with SingleTickerProviderS
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    var brightness = MediaQuery.of(context).platformBrightness;
-    bool darkModeOn = brightness == Brightness.dark;
-    print(darkModeOn);
     return AnimatedBuilder(animation: _animation,
         builder: (BuildContext context, Widget? child){
           return  Container(
             height: size.height,
-            margin: EdgeInsets.only(left: 16,right: 16),
+            margin: const EdgeInsets.only(left: 16,right: 16),
             child: ListView.builder(
-              padding: EdgeInsets.all(0),
+              padding: const EdgeInsets.all(0),
               itemCount: 10,
               itemBuilder: (_, index) {
                 return
                   Container(
-                    margin: EdgeInsets.only(top: 10,bottom: 10),
+                    margin: const EdgeInsets.only(top: 10,bottom: 10),
                     height: 50,
                     width: size.width,
-                    child: Skeleton(),
+                    child: const Skeleton(),
                   );
               },
             ),
@@ -431,16 +416,13 @@ class _ShimmerPharmState extends State<ShimmerPharm>with SingleTickerProviderSta
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    var brightness = MediaQuery.of(context).platformBrightness;
-    bool darkModeOn = brightness == Brightness.dark;
-    print(darkModeOn);
     return AnimatedBuilder(animation: _animation,
         builder: (BuildContext context, Widget? child){
-          return  Container(
+          return  SizedBox(
             height: size.height,
             width: size.width,
             child: ListView.builder(
-              padding: EdgeInsets.all(0),
+              padding: const EdgeInsets.all(0),
               itemCount: 10,
               itemBuilder: (_, index) {
                 return
@@ -448,18 +430,18 @@ class _ShimmerPharmState extends State<ShimmerPharm>with SingleTickerProviderSta
                     children: [
                       Expanded(
                         child: Container(
-                          margin: EdgeInsets.only(top: 10,bottom: 10,right: 10,left: 10),
+                          margin: const EdgeInsets.only(top: 10,bottom: 10,right: 10,left: 10),
                           height: 200,
                           width: 160,
-                          child: Skeleton(),
+                          child: const Skeleton(),
                         ),
                       ),
                       Expanded(
                         child: Container(
-                          margin: EdgeInsets.only(top: 10,bottom: 10,right: 10,left: 10),
+                          margin: const EdgeInsets.only(top: 10,bottom: 10,right: 10,left: 10),
                           height: 200,
                           width: 160,
-                          child: Skeleton(),
+                          child: const Skeleton(),
                         ),
                       ),
                     ],

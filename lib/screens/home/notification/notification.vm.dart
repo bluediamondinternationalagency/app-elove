@@ -1,7 +1,8 @@
-import 'package:r4m/locator.dart';
+import 'package:e_love_lounge/locator.dart';
 
 import '../../../data/model/notification-response.dart';
 import '../../../data/model/user.model.dart';
+import '../../../utils/app_logger.dart';
 import '../../base.vm.dart';
 import '../bottom.nav.vm.dart';
 import '../match/components/recieve-wave.ui.dart';
@@ -18,7 +19,7 @@ class NotificationViewModel extends BaseViewModel {
   }
 
   navigateToSentRequest(User user, int index)async{
-    print("Here");
+    LoggerForApp.debug("Here");
     navigationService.navigateToWidget(SentProfileView(receivedResponse: user, index: index,));
   }
 

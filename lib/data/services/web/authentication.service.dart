@@ -4,10 +4,11 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-import 'package:r4m/data/model/user.model.dart';
+import 'package:e_love_lounge/data/model/user.model.dart';
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
 
+import '../../../utils/app_logger.dart';
 import '../../model/check.number.model.dart';
 import '../../model/country-res.dart';
 import '../../model/country-state-response.dart';
@@ -501,7 +502,7 @@ class AuthenticationService {
 
   Future<Either<ResModel, SingleUploadResponse>> uploadImage({required String image, bool isAudio = false}) async {
     try {
-      print(image);
+      LoggerForApp.debug(image);
 
       // if (!File(image).existsSync()) {
       //   throw Exception("File not found at paths: $image");
@@ -530,10 +531,10 @@ class AuthenticationService {
       Response response = await connect(useFormData: true).post(isAudio? "upload/audio":"upload/image", data: formData);
       return Right(SingleUploadResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
-      print(e);
+      LoggerForApp.debug(e);
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
-      print(e);
+      LoggerForApp.debug(e);
       return Left(ResModel(message: e.toString()));
     }
   }

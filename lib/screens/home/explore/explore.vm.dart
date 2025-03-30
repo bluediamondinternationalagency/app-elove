@@ -2,13 +2,14 @@ import 'package:cupertino_modal_sheet/cupertino_modal_sheet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/snack_message.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/snack_message.dart';
 
 import '../../../data/cache/app-images.dart';
 import '../../../data/model/get-feed-response.dart';
 import '../../../data/model/recommendation-response.dart';
 import '../../../data/model/user.model.dart';
+import '../../../utils/app_logger.dart';
 import '../../../utils/widget_extensions.dart';
 import '../../../widget/drawer-appbar.dart';
 import '../../base.vm.dart';
@@ -41,7 +42,7 @@ class ExploreHomeViewModel extends BaseViewModel {
       }
       notifyListeners();
     }catch(err){
-      print(err);
+      LoggerForApp.debug(err.toString());
       notifyListeners();
     }
   }
@@ -86,7 +87,7 @@ class ExploreHomeViewModel extends BaseViewModel {
 
   getViewedFeed() async{
     ids = await repository.getViewedFeed();
-    print(ids);
+    LoggerForApp.debug(ids);
     notifyListeners();
   }
 

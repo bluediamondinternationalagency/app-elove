@@ -1,8 +1,9 @@
 import 'package:flutter/cupertino.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/snack_message.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/snack_message.dart';
 
 import '../../../../data/model/country-res.dart';
+import '../../../../utils/app_logger.dart';
 import '../../../base.vm.dart';
 
 class AdvanceProfileViewModel extends BaseViewModel{
@@ -85,7 +86,7 @@ class AdvanceProfileViewModel extends BaseViewModel{
     numberOfChildrenController = userService.user.advancedDetails?.numChildren ==null? TextEditingController(): TextEditingController(text: "${userService.user.advancedDetails?.numChildren}");
     heightController = userService.user.advancedDetails?.height ==null? TextEditingController(): TextEditingController(text: "${userService.user.advancedDetails?.height}");
     weightController = userService.user.advancedDetails?.weight ==null? TextEditingController(): TextEditingController(text: "${userService.user.advancedDetails?.weight}");
-    print(selectedTraits);
+    LoggerForApp.debug(selectedTraits.toString());
     notifyListeners();
   }
 
@@ -131,7 +132,7 @@ class AdvanceProfileViewModel extends BaseViewModel{
     var res = await repository.getAllLocalCountries();
     if(res?.data != null){
       countries = res?.data??[];
-      print(userService.user.advancedDetails?.countryOfOrigin);
+      LoggerForApp.debug(userService.user.advancedDetails?.countryOfOrigin??"");
       if(userService.user.advancedDetails?.countryOfOrigin!=null && countries.isNotEmpty){
         await selectCountry(countries.firstWhere((element) => element.name == userService.user.advancedDetails?.countryOfOrigin));
       }
@@ -146,7 +147,7 @@ class AdvanceProfileViewModel extends BaseViewModel{
       var res = await repository.getCountries();
       if(res.isRight()){
         countries = res.asRight().data??[];
-        print(userService.user.advancedDetails?.countryOfOrigin);
+        LoggerForApp.debug(userService.user.advancedDetails?.countryOfOrigin??"");
         if(userService.user.advancedDetails?.countryOfOrigin!=null && countries.isNotEmpty){
           await selectCountry(countries.firstWhere((element) => element.name == userService.user.advancedDetails?.countryOfOrigin));
         }

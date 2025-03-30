@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:r4m/data/cache/palette.dart';
+import 'package:e_love_lounge/data/cache/palette.dart';
 import 'app-card.dart';
 
 class ContinuousProgressRing extends StatefulWidget {

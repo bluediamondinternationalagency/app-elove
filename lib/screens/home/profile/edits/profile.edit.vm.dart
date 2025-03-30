@@ -4,22 +4,23 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:native_image_cropper/native_image_cropper.dart';
 import 'package:video_player/video_player.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:location/location.dart';
-import 'package:r4m/data/services/local/location.service.dart';
-import 'package:r4m/locator.dart';
-import 'package:r4m/utils/dartz.x.dart';
-import 'package:r4m/utils/utils.dart';
+import 'package:e_love_lounge/data/services/local/location.service.dart';
+import 'package:e_love_lounge/locator.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/utils.dart';
 
 import '../../../../data/cache/palette.dart';
 import '../../../../data/model/country-state-response.dart';
 import '../../../../data/services/local/notification.service.dart';
 import '../../../../utils/app-buttom-sheet.dart';
+import '../../../../utils/app_logger.dart';
 import '../../../../utils/snack_message.dart';
 import '../../../base.vm.dart';
 import '../../bottom.nav.ui.dart';
@@ -48,7 +49,7 @@ class ProfileEditViewModel extends BaseViewModel {
 
   imageInit() async {
     profileImages = userService.user.basicDetails?.uploads ?? [];
-    print(profileImages.length);
+    LoggerForApp.debug(profileImages.length.toString());
     notifyListeners();
   }
 
@@ -144,26 +145,14 @@ class ProfileEditViewModel extends BaseViewModel {
 
   pickCroppedImage(File imageFile,
       {bool? profilePicture, bool fromEdit = false}) async {
-    CroppedFile? croppedFile = await ImageCropper().cropImage(
-      sourcePath: imageFile.path,
-      aspectRatio: CropAspectRatio(
-          ratioX: 1080, ratioY: profilePicture == true ? 1080 : 1920),
-      compressQuality: 100,
-      aspectRatioPresets: [
-        CropAspectRatioPreset.ratio3x2,
-      ],
-      uiSettings: [
-        AndroidUiSettings(
-            toolbarTitle: 'Image Cropper',
-            toolbarColor: primaryColor,
-            toolbarWidgetColor: Colors.white,
-            initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: true),
-        IOSUiSettings(title: 'Image Cropper', aspectRatioLockEnabled: true),
-      ],
+    var croppedFile = await pickCroppedImages(
+        imageFile,
+        aspectRatio: profilePicture == true? 1 : (1080/1920),
+      mode: CropMode.rect
     );
+
     if (croppedFile != null) {
-      String croppedFilePath = croppedFile.path;
+      String croppedFilePath = croppedFile;
       if (profilePicture == true) {
         selectedProfilePicture = croppedFilePath;
         if (fromEdit) {
@@ -206,7 +195,7 @@ class ProfileEditViewModel extends BaseViewModel {
             stopLoader();
             notifyListeners();
           } catch (err) {
-            print(err);
+            LoggerForApp.debug(err.toString());
             stopLoader();
           }
         });
@@ -469,11 +458,11 @@ class ProfileEditViewModel extends BaseViewModel {
   final Location _locationService = Location();
 
   navigateToTakeLocation() async {
-    print("Here");
-    bool _serviceEnabled = await _locationService.serviceEnabled();
-    if (!_serviceEnabled) {
-      _serviceEnabled = await _locationService.requestService();
-      if (!_serviceEnabled) {
+    LoggerForApp.debug("Here");
+    bool serviceEnabled = await _locationService.serviceEnabled();
+    if (!serviceEnabled) {
+      serviceEnabled = await _locationService.requestService();
+      if (!serviceEnabled) {
         // If the user does not enable the service, return
         showCustomToast("Enable location to proceed");
         return;
@@ -647,7 +636,7 @@ class ProfileEditViewModel extends BaseViewModel {
   }
 
   late ChatState chatState;
-  String recordingPath = "";
+  // String recordingPath = "";
 
   editProfileInit() async {
     chatState = ChatState.none;

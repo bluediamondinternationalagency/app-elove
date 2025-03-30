@@ -1,15 +1,17 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:connectivity/connectivity.dart';
 import 'package:cupertino_modal_sheet/cupertino_modal_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:native_image_cropper/native_image_cropper.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:r4m/data/cache/app-images.dart';
+import 'package:e_love_lounge/data/cache/app-images.dart';
 import 'package:mime/mime.dart';
-import 'package:r4m/utils/string-extensions.dart';
-import 'package:r4m/utils/widget_extensions.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
 
 import '../data/cache/database-keys.dart';
 import '../data/cache/view_state.dart';
@@ -22,7 +24,9 @@ import '../data/services/local/user.service.dart';
 import '../data/services/web/chat.service.dart';
 import '../localization/locales.dart';
 import '../locator.dart';
+import '../utils/app_logger.dart';
 import '../widget/action-widget.dart';
+import '../widget/cropper_for_immage.dart';
 
 class BaseViewModel extends ChangeNotifier {
   ViewState _viewState = ViewState.Loading;
@@ -44,9 +48,28 @@ class BaseViewModel extends ChangeNotifier {
 
   Future<void> requestMicrophonePermission() async {
     var status = await Permission.microphone.status;
-    print("MicroPhone Permission Status $status");
+    LoggerForApp.debug("MicroPhone Permission Status $status");
     if (status == PermissionStatus.denied) {
       await Permission.microphone.request();
+    }
+  }
+
+  Future<String?> pickCroppedImages(File imageFile, {double aspectRatio = 1/1, CropMode mode = CropMode.oval}) async {
+    try {
+      return await navigationService.navigateToWidget(DefaultPage(bytes: await convertFileToBytes(imageFile), aspectRatio: aspectRatio, mode: mode));
+    } catch (e) {
+      LoggerForApp.debug("Error cropping image: $e");
+      return null;
+    }
+  }
+
+  Future<Uint8List> convertFileToBytes(File file) async {
+    try {
+      Uint8List bytes = await file.readAsBytes();
+      return bytes;
+    } catch (e) {
+      LoggerForApp.debug("Error reading file: $e");
+      return Uint8List(0);
     }
   }
 
@@ -258,11 +281,11 @@ class BaseViewModel extends ChangeNotifier {
   checkFirstTime()async{
     String? data = await storageService.readItem(key: DbTable.FIRST_TIME_USER);
     if(data==null){
-      print("FIRST TIME");
+      LoggerForApp.debug("FIRST TIME");
       await storageService.storeItem(key: DbTable.FIRST_TIME_USER, value: "false");
       // await checkAuth();
     }else{
-      print("NOT FIRST TIME");
+      LoggerForApp.debug("NOT FIRST TIME");
     }
   }
 

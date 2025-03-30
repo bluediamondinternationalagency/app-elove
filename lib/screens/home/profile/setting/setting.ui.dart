@@ -2,13 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:r4m/data/cache/palette.dart';
-import 'package:r4m/localization/locales.dart';
-import 'package:r4m/utils/string-extensions.dart';
-import 'package:r4m/utils/widget_extensions.dart';
-import 'package:r4m/widget/apptexts.dart';
+import 'package:e_love_lounge/data/cache/palette.dart';
+import 'package:e_love_lounge/localization/locales.dart';
+import 'package:e_love_lounge/utils/string-extensions.dart';
+import 'package:e_love_lounge/utils/widget_extensions.dart';
+import 'package:e_love_lounge/widget/apptexts.dart';
 
 import '../../../../data/cache/app-images.dart';
+import '../../../../utils/app_logger.dart';
 import '../../../../widget/app-card.dart';
 import '../../../../widget/svg_builder.dart';
 import '../../../base.ui.dart';
@@ -39,7 +40,7 @@ class SettingsScreen extends StatelessWidget {
               ),
               onSelected: (value) {
                 // Handle selected option
-                print('Selected: $value');
+                LoggerForApp.debug('Selected: $value');
 
                 if(value=="delete"){
                   // model.popDeletePost(context, post?.sId??"");

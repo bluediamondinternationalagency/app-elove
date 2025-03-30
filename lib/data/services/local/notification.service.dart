@@ -6,18 +6,19 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:r4m/data/cache/constants.dart';
-import 'package:r4m/data/model/notification-response.dart' as Not;
+import 'package:e_love_lounge/data/cache/constants.dart';
+import 'package:e_love_lounge/data/model/notification-response.dart' as Not;
 
 import '../../../screens/home/bottom.nav.ui.dart';
 import '../../../screens/home/match/components/recieve-wave.ui.dart';
+import '../../../utils/app_logger.dart';
 import '../../model/notification-response.dart';
 import '../../model/user.model.dart';
 import '../../repository/repository.service.dart';
 
 Future<void> handleBackgroundMessage(RemoteMessage message) async{
 
-  print("NOTIFICATION RECIEVED");
+  LoggerForApp.debug("NOTIFICATION RECIEVED");
 
   NotificationService.handleMessage(message);
 }
@@ -45,7 +46,7 @@ class NotificationService{
         provisional: false,
         critical: false
     )?? false;
-    print("Is notification allowed::: $isAllowed");
+    LoggerForApp.debug("Is notification allowed::: $isAllowed");
 
     var androidInitialize = const AndroidInitializationSettings('mipmap/ic_launcher');
     var iOSInitialize = DarwinInitializationSettings(
@@ -74,7 +75,7 @@ class NotificationService{
     );
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
-      print("Tapped");
+      LoggerForApp.debug("Tapped");
       Not.NotificationResponse response = Not.NotificationResponse.fromJson(jsonDecode(message.data["extraData"]));
 
       NotificationEntity? notificationEntity = notificationEntityFromString(response.type??"");

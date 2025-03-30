@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../../../screens/base.vm.dart';
+import '../../../utils/app_logger.dart';
 
 enum _PositionItemType {
   log,
@@ -108,9 +109,9 @@ class LocationViewModel extends BaseViewModel {
   Future<Position?> getCurrentPosition() async {
 
     final position = await _geolocatorPlatform.getCurrentPosition();
-    print(position);
-    print(position.latitude);
-    print(position.longitude);
+    LoggerForApp.debug(position.toString());
+    LoggerForApp.debug(position.latitude.toString());
+    LoggerForApp.debug(position.longitude.toString());
 
     latitude = position.latitude;
     longitude = position.longitude;

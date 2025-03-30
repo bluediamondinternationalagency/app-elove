@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../data/model/get-chat-response.dart';
 import '../../../data/model/match-response.dart';

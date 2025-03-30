@@ -6,13 +6,14 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:r4m/locator.dart';
-import 'package:r4m/utils/dartz.x.dart';
+import 'package:e_love_lounge/locator.dart';
+import 'package:e_love_lounge/utils/dartz.x.dart';
 
 import '../../../data/model/get-chat-response.dart';
 import '../../../data/model/match-response.dart';
 import '../../../data/model/user.model.dart';
 import '../../../data/services/web/chat.service.dart';
+import '../../../utils/app_logger.dart';
 import '../../../utils/snack_message.dart';
 import '../../base.vm.dart';
 
@@ -182,7 +183,7 @@ class ChatViewModel extends BaseViewModel{
       //   stopLoader();
       // }
     }catch(err){
-      print(err);
+      LoggerForApp.debug(err.toString());
       stopLoader();
     }
   }

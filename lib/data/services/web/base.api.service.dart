@@ -1,11 +1,13 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:r4m/data/model/default.model.dart';
+import 'package:e_love_lounge/data/model/default.model.dart';
 
+import '../../../utils/app_logger.dart';
 import '../../cache/config.dart';
 import '../../cache/database-keys.dart';
 import '../../model/login.model.dart';
@@ -44,7 +46,13 @@ connect({bool? useFormData}) {
         debugPrint("SERVER RESPONSE::: ${response.data}");
         return handler.next(response);
       },
-      onError: (DioError e, handler) async {
+      onError: (DioException e, handler) async {
+
+        log(jsonEncode(e.error));
+        log(e.message??'');
+        log(e.response?.statusMessage??"");
+        log(jsonEncode(e.response?.extra));
+        log("${e.response?.statusCode ?? 000}");
 
         if(e.response == null){
           // showCustomToast("Connect Internet to proceed");
@@ -63,7 +71,7 @@ connect({bool? useFormData}) {
               bool hasKey = box.hasData(DbTable.REFRESH_TOKEN_TABLE_NAME);
               if (hasKey) {
                 bool value = await refreshAuthToken();
-                print("DID IT REFRESH TOKEN === $value");
+                LoggerForApp.debug("DID IT REFRESH TOKEN === $value");
                 if (value) {
                   return handler.resolve(await _retry(e.requestOptions));
                 }else{
@@ -134,7 +142,7 @@ privateConnect({bool? useFormData}) {
               bool hasKey = box.hasData(DbTable.REFRESH_TOKEN_TABLE_NAME);
               if (hasKey) {
                 bool value = await refreshAuthToken();
-                print("DID IT REFRESH TOKEN === $value");
+                LoggerForApp.debug("DID IT REFRESH TOKEN === $value");
                 if (value) {
                   return handler.resolve(await _retry(e.requestOptions));
                 }else{
@@ -202,7 +210,7 @@ refresh() {
         return handler.next(options);
       },
       onResponse: (response, handler) async {
-        print("SERVER RESPONSE::: ${response.data}");
+        LoggerForApp.debug("SERVER RESPONSE::: ${response.data}");
         return handler.next(response);
       },
       onError: (DioError e, handler) async {
@@ -227,8 +235,8 @@ Future<bool> refreshAuthToken() async {
     Response response = await refresh().post('auth/refresh');
 
     if (response.statusCode == 201 || response.statusCode == 200) {
-      print('refresh token went through');
-      print("result : ${response.data}");
+      LoggerForApp.debug('refresh token went through');
+      LoggerForApp.debug("result : ${response.data}");
       final box = GetStorage();
       RefreshResponse res = RefreshResponse.fromJson(jsonDecode(response.data));
       box.write(DbTable.TOKEN_TABLE_NAME, res.accessToken??"");
@@ -240,11 +248,11 @@ Future<bool> refreshAuthToken() async {
       userService.storeToken(responseData);
       return true;
     } else if (response.statusCode == 401) {
-      print('refreshAuthToken');
+      LoggerForApp.debug('refreshAuthToken');
       return false;
     } else {
       final box = GetStorage();
-      print('refresh token is wrong');
+      LoggerForApp.debug('refresh token is wrong');
       box.remove(DbTable.REFRESH_TOKEN_TABLE_NAME);
       box.remove(DbTable.TOKEN_TABLE_NAME);
       userService.logout();
