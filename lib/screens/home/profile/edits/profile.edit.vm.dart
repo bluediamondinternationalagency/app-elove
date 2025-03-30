@@ -4,11 +4,11 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:native_image_cropper/native_image_cropper.dart';
 import 'package:video_player/video_player.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:location/location.dart';
 import 'package:e_love_lounge/data/services/local/location.service.dart';
@@ -49,7 +49,7 @@ class ProfileEditViewModel extends BaseViewModel {
 
   imageInit() async {
     profileImages = userService.user.basicDetails?.uploads ?? [];
-    AppLogger.debug(profileImages.length.toString());
+    LoggerForApp.debug(profileImages.length.toString());
     notifyListeners();
   }
 
@@ -145,26 +145,14 @@ class ProfileEditViewModel extends BaseViewModel {
 
   pickCroppedImage(File imageFile,
       {bool? profilePicture, bool fromEdit = false}) async {
-    CroppedFile? croppedFile = await ImageCropper().cropImage(
-      sourcePath: imageFile.path,
-      aspectRatio: CropAspectRatio(
-          ratioX: 1080, ratioY: profilePicture == true ? 1080 : 1920),
-      compressQuality: 100,
-      aspectRatioPresets: [
-        CropAspectRatioPreset.ratio3x2,
-      ],
-      uiSettings: [
-        AndroidUiSettings(
-            toolbarTitle: 'Image Cropper',
-            toolbarColor: primaryColor,
-            toolbarWidgetColor: Colors.white,
-            initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: true),
-        IOSUiSettings(title: 'Image Cropper', aspectRatioLockEnabled: true),
-      ],
+    var croppedFile = await pickCroppedImages(
+        imageFile,
+        aspectRatio: profilePicture == true? 1 : (1080/1920),
+      mode: CropMode.rect
     );
+
     if (croppedFile != null) {
-      String croppedFilePath = croppedFile.path;
+      String croppedFilePath = croppedFile;
       if (profilePicture == true) {
         selectedProfilePicture = croppedFilePath;
         if (fromEdit) {
@@ -207,7 +195,7 @@ class ProfileEditViewModel extends BaseViewModel {
             stopLoader();
             notifyListeners();
           } catch (err) {
-            AppLogger.debug(err.toString());
+            LoggerForApp.debug(err.toString());
             stopLoader();
           }
         });
@@ -470,7 +458,7 @@ class ProfileEditViewModel extends BaseViewModel {
   final Location _locationService = Location();
 
   navigateToTakeLocation() async {
-    AppLogger.debug("Here");
+    LoggerForApp.debug("Here");
     bool serviceEnabled = await _locationService.serviceEnabled();
     if (!serviceEnabled) {
       serviceEnabled = await _locationService.requestService();

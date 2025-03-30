@@ -42,7 +42,7 @@ class ExploreHomeViewModel extends BaseViewModel {
       }
       notifyListeners();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       notifyListeners();
     }
   }
@@ -87,7 +87,7 @@ class ExploreHomeViewModel extends BaseViewModel {
 
   getViewedFeed() async{
     ids = await repository.getViewedFeed();
-    AppLogger.debug(ids);
+    LoggerForApp.debug(ids);
     notifyListeners();
   }
 

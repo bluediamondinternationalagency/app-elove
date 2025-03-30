@@ -74,7 +74,7 @@ class ActivityViewModel extends BaseViewModel {
       stopNewLoader();
       notifyListeners();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       stopNewLoader();
       clamingIndex = null;
       notifyListeners();
@@ -113,7 +113,7 @@ class ActivityViewModel extends BaseViewModel {
       notifyListeners();
       stopChallengeLoader();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       notifyListeners();
       stopChallengeLoader();
     }
@@ -131,7 +131,7 @@ class ActivityViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       notifyListeners();
       stopLoader();
     }

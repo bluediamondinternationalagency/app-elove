@@ -60,8 +60,8 @@ Future<void> main () async {
   runApp(const MyApp());
       (dynamic error, dynamic stack) {
     if (kDebugMode) {
-      AppLogger.debug(error.toString());
-      AppLogger.debug(stack.toString());
+      LoggerForApp.debug(error.toString());
+      LoggerForApp.debug(stack.toString());
     }
   };
 }

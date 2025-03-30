@@ -54,7 +54,7 @@ class FilterViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -103,7 +103,7 @@ class FilterViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       stopLoader();
     }
   }
@@ -174,7 +174,7 @@ class FilterViewModel extends BaseViewModel {
     var res = await repository.getAllLocalCountries();
     if(res?.data != null){
       countries = res?.data??[];
-      AppLogger.debug(userService.user.advancedDetails?.countryOfOrigin??"");
+      LoggerForApp.debug(userService.user.advancedDetails?.countryOfOrigin??"");
       await selectCountry(countries.firstWhere((element) => (element.name??"").toLowerCase().contains("nigeria")));
     }
     debugPrint("LOCAL COUNTRY LENGTH ::::: ${countries.length}");
@@ -187,7 +187,7 @@ class FilterViewModel extends BaseViewModel {
       var res = await repository.getCountries();
       if(res.isRight()){
         countries = res.asRight().data??[];
-        AppLogger.debug(userService.user.advancedDetails?.countryOfOrigin??"");
+        LoggerForApp.debug(userService.user.advancedDetails?.countryOfOrigin??"");
         await selectCountry(countries.firstWhere((element) => (element.name??"").toLowerCase().contains("nigeria")));
       }
       debugPrint("SERVER COUNTRY LENGTH ::::: ${countries.length}");

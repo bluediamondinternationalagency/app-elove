@@ -349,7 +349,7 @@ class Repository {
   }
 
   storeMatch(List<MatchResponse> response) async {
-    AppLogger.debug("Store match");
+    LoggerForApp.debug("Store match");
     await storageService.storeItem(
         key: DbTable.USER_MATCH, value: getMatchResponseDataListToJson(response));
   }
@@ -552,7 +552,7 @@ class Repository {
   }
 
   storeCountriesAndState(CountryStateData? response) async {
-    AppLogger.debug("Store countries");
+    LoggerForApp.debug("Store countries");
     await storageService.storeItem(
         key: DbTable.COUNTRY_STATE_TABLE_NAME, value: jsonEncode(response));
   }
@@ -658,13 +658,13 @@ class Repository {
 
 
   storeChats({required List<GetChatResponse> response, required String matchID}) async {
-    AppLogger.debug("Store chats for match");
+    LoggerForApp.debug("Store chats for match");
 
     List<GetChatResponse> chats = await getLocalChatsForMatch(matchID: matchID) ?? [];
 
     List<GetChatResponse> finalChats = mergeAndSortChats(chats ,response);
 
-    AppLogger.debug("FINAL LENGTH:::  ${chats.length}");
+    LoggerForApp.debug("FINAL LENGTH:::  ${chats.length}");
 
     await storageService.storeItem(
         key: DbTable.CHAT_RESPONSE_USER+matchID,
@@ -673,7 +673,7 @@ class Repository {
   }
 
   storeAllChats({required List<ChatResponse> response}) async {
-    AppLogger.debug("Store All user chats ::: &  Length = ${response.length}");
+    LoggerForApp.debug("Store All user chats ::: &  Length = ${response.length}");
 
     await storageService.storeItem(
         key: DbTable.ALL_USER_CHAT_RESPONSE_USER,
@@ -709,7 +709,7 @@ class Repository {
 
   Future<RosePackResponse?> getLocalRoseOffer() async {
     String? data = await storageService.readItem(key: DbTable.ROSE_OFFER_KEY);
-    AppLogger.debug(data??"");
+    LoggerForApp.debug(data??"");
     if(data!=null){
       RosePackResponse dataResponse = RosePackResponse.fromJson(jsonDecode(data));
       return dataResponse;
@@ -720,7 +720,7 @@ class Repository {
 
   Future<Notifications?> getLocalNotifications() async {
     String? data = await storageService.readItem(key: DbTable.NOTIFICATION_OFFER_KEY);
-    // AppLogger.debug(data);
+    // LoggerForApp.debug(data);
     if(data!=null){
       Notifications dataResponse = Notifications.fromJson(jsonDecode(data));
       return dataResponse;
@@ -731,7 +731,7 @@ class Repository {
 
   Future<CountryStateData?> getLocalCountriesAndState() async {
     String? data = await storageService.readItem(key: DbTable.COUNTRY_STATE_TABLE_NAME);
-    AppLogger.debug(data??"");
+    LoggerForApp.debug(data??"");
     if(data!=null){
       CountryStateData dataResponse = CountryStateData.fromJson(jsonDecode(data));
       return dataResponse;

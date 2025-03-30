@@ -42,12 +42,12 @@ class UserService {
       isUserLoggedIn = true;
       await getStoreUser();
     }
-    AppLogger.debug("ACCESS TOKEN (AUTH)::: $userToken");
-    AppLogger.debug("Is User Logged In:::: $isUserLoggedIn");
+    LoggerForApp.debug("ACCESS TOKEN (AUTH)::: $userToken");
+    LoggerForApp.debug("Is User Logged In:::: $isUserLoggedIn");
   }
 
   storeUser(User? response) async {
-    AppLogger.debug("Store User");
+    LoggerForApp.debug("Store User");
     await storageService.storeItem(key: DbTable.USER_TABLE_NAME, value: jsonEncode(response));
     user = response??User();
   }

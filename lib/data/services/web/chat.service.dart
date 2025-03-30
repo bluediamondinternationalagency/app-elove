@@ -119,10 +119,10 @@ class ChatServices extends ChangeNotifier {
             index: index,
           );
         } catch (e) {
-          AppLogger.debug('Failed to send message: $e');
+          LoggerForApp.debug('Failed to send message: $e');
         }
       } else {
-        AppLogger.debug('Missing required fields for message with tempId: ${chit.tempId}');
+        LoggerForApp.debug('Missing required fields for message with tempId: ${chit.tempId}');
       }
     }
   }
@@ -226,7 +226,7 @@ class ChatServices extends ChangeNotifier {
     socket!.connect();
 
     socket!.onConnect((_) async {
-      AppLogger.debug("CONNECTION SUCCESSFUL");
+      LoggerForApp.debug("CONNECTION SUCCESSFUL");
       if(matchId.isNotEmpty){
         getUndeliveredMessages(matchId);
       }
@@ -235,7 +235,7 @@ class ChatServices extends ChangeNotifier {
 
     socket!.on('messageSent', (data) async {
       if (data != null) {
-        AppLogger.debug('messageSent: $data');
+        LoggerForApp.debug('messageSent: $data');
         SentMessageResponse _sentMessageResponse = SentMessageResponse.fromJson(data);
         List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: _sentMessageResponse.matchId ?? "") ?? [];
         int index = chats.indexWhere((chat) => chat.tempId == _sentMessageResponse.tempId);
@@ -255,7 +255,7 @@ class ChatServices extends ChangeNotifier {
           );
           chats[index] = newMessage;
 
-          AppLogger.debug("NEW LENGTH:::  ${chats.length}");
+          LoggerForApp.debug("NEW LENGTH:::  ${chats.length}");
 
           messageStream.sink.add(chats);
 
@@ -291,7 +291,7 @@ class ChatServices extends ChangeNotifier {
       if (data != null) {
         GetChatResponse chat = GetChatResponse.fromJson(data);
         List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: chat.matchId??"")??[];
-        AppLogger.debug(chats.length);
+        LoggerForApp.debug(chats.length);
         chats.add(chat);
         messageStream.sink.add(chats);
         await _repository.storeChats(response: chats, matchID: chat.matchId??"");
@@ -313,7 +313,7 @@ class ChatServices extends ChangeNotifier {
 
         await _repository.storeAllChats(response: allChats);
 
-        AppLogger.debug('messageReceived: $data');
+        LoggerForApp.debug('messageReceived: $data');
         if(!inUserInChat){
           NotificationService.showBigTextNotification(title: "New Message", body: chat.content?.message??"");
         }
@@ -322,7 +322,7 @@ class ChatServices extends ChangeNotifier {
 
     socket!.on('messageDelivered', (data) async {
       if (data != null) {
-        AppLogger.debug('messageDelivered: $data');
+        LoggerForApp.debug('messageDelivered: $data');
         SentMessageResponse _sentMessageResponse = SentMessageResponse.fromJson(data);
         List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: _sentMessageResponse.matchId??"")??[];
         int index = chats.indexWhere((chat) => chat.sId == _sentMessageResponse.messageId);
@@ -341,7 +341,7 @@ class ChatServices extends ChangeNotifier {
         chats.removeAt(index);
         chats.insert(index, newMessage);
 
-        AppLogger.debug("NEW LENGTH:::  ${chats.length}");
+        LoggerForApp.debug("NEW LENGTH:::  ${chats.length}");
 
         messageStream.sink.add(chats);
 
@@ -374,7 +374,7 @@ class ChatServices extends ChangeNotifier {
 
     socket!.on('messageViewed', (data) async {
       if (data != null) {
-        AppLogger.debug('messageViewed: $data');
+        LoggerForApp.debug('messageViewed: $data');
 
         SentMessageResponse _sentMessageResponse = SentMessageResponse.fromJson(data);
         List<GetChatResponse> chats = await _repository.getLocalChatsForMatch(matchID: _sentMessageResponse.matchId??"")??[];
@@ -423,11 +423,11 @@ class ChatServices extends ChangeNotifier {
     });
 
     socket!.onError((data) => {
-      AppLogger.debug("ERROR MESSAGE::: $data")
+      LoggerForApp.debug("ERROR MESSAGE::: $data")
     });
 
     socket!.onDisconnect((_) {
-      AppLogger.debug("DISCONNECTED");
+      LoggerForApp.debug("DISCONNECTED");
     });
   }
 

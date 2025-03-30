@@ -40,7 +40,7 @@ class SettingsScreen extends StatelessWidget {
               ),
               onSelected: (value) {
                 // Handle selected option
-                AppLogger.debug('Selected: $value');
+                LoggerForApp.debug('Selected: $value');
 
                 if(value=="delete"){
                   // model.popDeletePost(context, post?.sId??"");

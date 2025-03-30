@@ -31,7 +31,7 @@ class MaterialPointViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       stopLoader();
     }
   }

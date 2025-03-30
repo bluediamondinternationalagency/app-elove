@@ -503,7 +503,7 @@ class AuthenticationService {
 
   Future<Either<ResModel, SingleUploadResponse>> uploadImage({required String image, bool isAudio = false}) async {
     try {
-      AppLogger.debug(image);
+      LoggerForApp.debug(image);
 
       // if (!File(image).existsSync()) {
       //   throw Exception("File not found at paths: $image");
@@ -532,10 +532,10 @@ class AuthenticationService {
       Response response = await connect(useFormData: true).post(isAudio? "upload/audio":"upload/image", data: formData);
       return Right(SingleUploadResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
-      AppLogger.debug(e);
+      LoggerForApp.debug(e);
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
-      AppLogger.debug(e);
+      LoggerForApp.debug(e);
       return Left(ResModel(message: e.toString()));
     }
   }

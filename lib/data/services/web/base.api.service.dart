@@ -71,7 +71,7 @@ connect({bool? useFormData}) {
               bool hasKey = box.hasData(DbTable.REFRESH_TOKEN_TABLE_NAME);
               if (hasKey) {
                 bool value = await refreshAuthToken();
-                AppLogger.debug("DID IT REFRESH TOKEN === $value");
+                LoggerForApp.debug("DID IT REFRESH TOKEN === $value");
                 if (value) {
                   return handler.resolve(await _retry(e.requestOptions));
                 }else{
@@ -142,7 +142,7 @@ privateConnect({bool? useFormData}) {
               bool hasKey = box.hasData(DbTable.REFRESH_TOKEN_TABLE_NAME);
               if (hasKey) {
                 bool value = await refreshAuthToken();
-                AppLogger.debug("DID IT REFRESH TOKEN === $value");
+                LoggerForApp.debug("DID IT REFRESH TOKEN === $value");
                 if (value) {
                   return handler.resolve(await _retry(e.requestOptions));
                 }else{
@@ -210,7 +210,7 @@ refresh() {
         return handler.next(options);
       },
       onResponse: (response, handler) async {
-        AppLogger.debug("SERVER RESPONSE::: ${response.data}");
+        LoggerForApp.debug("SERVER RESPONSE::: ${response.data}");
         return handler.next(response);
       },
       onError: (DioError e, handler) async {
@@ -235,8 +235,8 @@ Future<bool> refreshAuthToken() async {
     Response response = await refresh().post('auth/refresh');
 
     if (response.statusCode == 201 || response.statusCode == 200) {
-      AppLogger.debug('refresh token went through');
-      AppLogger.debug("result : ${response.data}");
+      LoggerForApp.debug('refresh token went through');
+      LoggerForApp.debug("result : ${response.data}");
       final box = GetStorage();
       RefreshResponse res = RefreshResponse.fromJson(jsonDecode(response.data));
       box.write(DbTable.TOKEN_TABLE_NAME, res.accessToken??"");
@@ -248,11 +248,11 @@ Future<bool> refreshAuthToken() async {
       userService.storeToken(responseData);
       return true;
     } else if (response.statusCode == 401) {
-      AppLogger.debug('refreshAuthToken');
+      LoggerForApp.debug('refreshAuthToken');
       return false;
     } else {
       final box = GetStorage();
-      AppLogger.debug('refresh token is wrong');
+      LoggerForApp.debug('refresh token is wrong');
       box.remove(DbTable.REFRESH_TOKEN_TABLE_NAME);
       box.remove(DbTable.TOKEN_TABLE_NAME);
       userService.logout();

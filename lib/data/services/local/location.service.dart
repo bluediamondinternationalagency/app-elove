@@ -109,9 +109,9 @@ class LocationViewModel extends BaseViewModel {
   Future<Position?> getCurrentPosition() async {
 
     final position = await _geolocatorPlatform.getCurrentPosition();
-    AppLogger.debug(position.toString());
-    AppLogger.debug(position.latitude.toString());
-    AppLogger.debug(position.longitude.toString());
+    LoggerForApp.debug(position.toString());
+    LoggerForApp.debug(position.latitude.toString());
+    LoggerForApp.debug(position.longitude.toString());
 
     latitude = position.latitude;
     longitude = position.longitude;

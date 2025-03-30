@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
-class AppLogger {
+class LoggerForApp {
   static final _isRunningTests = Platform.environment.containsKey('FLUTTER_TEST');
 
   String get _logType => const String.fromEnvironment("LOG_TYPE");
@@ -26,11 +26,11 @@ class AppLogger {
     }
   }
 
-  AppLogger.debug(Object message) {
+  LoggerForApp.debug(Object message) {
     _log('DEBUG', message);
   }
 
-  AppLogger.error(dynamic exception, dynamic stackTrace) {
+  LoggerForApp.error(dynamic exception, dynamic stackTrace) {
     if (exception == null) return;
     _log('ERROR', '$exception: $stackTrace');
   }

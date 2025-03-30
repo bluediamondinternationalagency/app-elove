@@ -67,7 +67,7 @@ class LeaderBoardViewModel extends BaseViewModel {
       notifyListeners();
       stopLoader();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       stopLoader();
       notifyListeners();
     }
@@ -83,7 +83,7 @@ class LeaderBoardViewModel extends BaseViewModel {
       stopChallengeLoader();
       notifyListeners();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       stopChallengeLoader();
       notifyListeners();
     }
@@ -97,7 +97,7 @@ class LeaderBoardViewModel extends BaseViewModel {
       }
       notifyListeners();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       notifyListeners();
     }
   }
