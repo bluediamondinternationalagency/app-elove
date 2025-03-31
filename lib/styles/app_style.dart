@@ -69,7 +69,7 @@ class Styles {
         appBarTheme:  AppBarTheme(
           elevation: 0.0,
           scrolledUnderElevation : 0.0,
-          systemOverlayStyle: isDark? SystemUiOverlayStyle.light: SystemUiOverlayStyle.dark,
+          // systemOverlayStyle: isDark == true? SystemUiOverlayStyle.light: SystemUiOverlayStyle.dark,
           color: Colors.transparent,
           foregroundColor: Colors.black,
           iconTheme: IconThemeData(color: textColorLightMode),

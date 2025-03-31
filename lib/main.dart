@@ -48,7 +48,7 @@ Future<void> main () async {
   ));
 
   //setup different deployment environment
-  Config.appFlavor = Flavor.DEVELOPMENT;
+  Config.appFlavor = Flavor.RELEASE;
 
   // Initialize and check login Status
   await locator<UserService>().initializer();

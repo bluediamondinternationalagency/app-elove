@@ -48,7 +48,6 @@ connect({bool? useFormData}) {
       },
       onError: (DioException e, handler) async {
 
-        log(jsonEncode(e.error));
         log(e.message??'');
         log(e.response?.statusMessage??"");
         log(jsonEncode(e.response?.extra));
