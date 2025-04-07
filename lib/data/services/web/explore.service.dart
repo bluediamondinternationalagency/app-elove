@@ -21,10 +21,10 @@ class ExploreService {
       Response response = await connect().get("recommendations?limit=${limit??50}&page=${page??1}");
       return Right(RecommendationResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
-      AppLogger.debug(e.response.toString());
+      LoggerForApp.debug(e.response.toString());
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
-      AppLogger.debug(e.toString());
+      LoggerForApp.debug(e.toString());
       return Left(ResModel(message: e.toString()));
     }
   }
@@ -34,10 +34,10 @@ class ExploreService {
       Response response = await connect().get("users/filter");
       return Right(GetFilterResponse.fromJson(jsonDecode(response.data)));
     } on DioError catch (e) {
-      AppLogger.debug(e.response.toString());
+      LoggerForApp.debug(e.response.toString());
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
-      AppLogger.debug(e.toString());
+      LoggerForApp.debug(e.toString());
       return Left(ResModel(message: e.toString()));
     }
   }

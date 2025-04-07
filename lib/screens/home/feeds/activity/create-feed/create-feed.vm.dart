@@ -49,7 +49,7 @@ class CreateFeedViewModel extends BaseViewModel {
         notifyListeners();
       }
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       stopLoader();
     }
   }

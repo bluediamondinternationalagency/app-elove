@@ -18,7 +18,7 @@ import '../../repository/repository.service.dart';
 
 Future<void> handleBackgroundMessage(RemoteMessage message) async{
 
-  AppLogger.debug("NOTIFICATION RECIEVED");
+  LoggerForApp.debug("NOTIFICATION RECIEVED");
 
   NotificationService.handleMessage(message);
 }
@@ -46,7 +46,7 @@ class NotificationService{
         provisional: false,
         critical: false
     )?? false;
-    AppLogger.debug("Is notification allowed::: $isAllowed");
+    LoggerForApp.debug("Is notification allowed::: $isAllowed");
 
     var androidInitialize = const AndroidInitializationSettings('mipmap/ic_launcher');
     var iOSInitialize = DarwinInitializationSettings(
@@ -75,7 +75,7 @@ class NotificationService{
     );
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
-      AppLogger.debug("Tapped");
+      LoggerForApp.debug("Tapped");
       Not.NotificationResponse response = Not.NotificationResponse.fromJson(jsonDecode(message.data["extraData"]));
 
       NotificationEntity? notificationEntity = notificationEntityFromString(response.type??"");

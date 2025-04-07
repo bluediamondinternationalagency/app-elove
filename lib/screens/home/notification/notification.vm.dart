@@ -19,7 +19,7 @@ class NotificationViewModel extends BaseViewModel {
   }
 
   navigateToSentRequest(User user, int index)async{
-    AppLogger.debug("Here");
+    LoggerForApp.debug("Here");
     navigationService.navigateToWidget(SentProfileView(receivedResponse: user, index: index,));
   }
 

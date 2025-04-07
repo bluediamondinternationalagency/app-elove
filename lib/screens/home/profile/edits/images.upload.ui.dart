@@ -29,18 +29,28 @@ class UploadImagesScreen extends StatelessWidget {
       builder: (_, model, theme, child) => Scaffold(
         appBar: AppBar(
           actions: [
-            (model.userService.user.basicDetails?.uploads?.length ?? 0) > 2
-                ? InkWell(
-                    onTap: model.navigateToProfilePic,
-                    child: Padding(
-                      padding: 16.sp.padH,
-                      child: AppText(
-                        LocaleData.skip.convertString(),
-                        color: primaryColor,
-                      ),
-                    ),
-                  )
-                : 0.0.sbH
+            InkWell(
+              onTap: model.navigateToProfilePic,
+              child: Padding(
+                padding: 16.sp.padH,
+                child: AppText(
+                  LocaleData.skip.convertString(),
+                  color: primaryColor,
+                ),
+              ),
+            )
+            // (model.userService.user.basicDetails?.uploads?.length ?? 0) > 2
+            //     ? InkWell(
+            //         onTap: model.navigateToProfilePic,
+            //         child: Padding(
+            //           padding: 16.sp.padH,
+            //           child: AppText(
+            //             LocaleData.skip.convertString(),
+            //             color: primaryColor,
+            //           ),
+            //         ),
+            //       )
+            //     : 0.0.sbH
           ],
         ),
         body: Padding(

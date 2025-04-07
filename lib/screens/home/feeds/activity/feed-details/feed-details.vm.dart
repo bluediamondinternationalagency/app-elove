@@ -69,7 +69,7 @@ class FeedDetailViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       stopLoader();
     }
   }
@@ -86,7 +86,7 @@ class FeedDetailViewModel extends BaseViewModel {
       stopLoader();
       notifyListeners();
     }catch(err){
-      AppLogger.debug(err.toString());
+      LoggerForApp.debug(err.toString());
       stopLoader();
       notifyListeners();
     }

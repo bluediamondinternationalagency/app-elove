@@ -23,10 +23,10 @@ class FeedServices {
       Response response = await connect().get("challenges/daily");
       return Right(getChallengesListFromJson(jsonEncode(jsonDecode(response.data))));
     } on DioError catch (e) {
-      AppLogger.debug(e.toString());
+      LoggerForApp.debug(e.toString());
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
-      AppLogger.debug(e.toString());
+      LoggerForApp.debug(e.toString());
       return Left(ResModel(message: e.toString()));
     }
   }
@@ -36,10 +36,10 @@ class FeedServices {
       Response response = await connect().get("challenges/leaderboard/active");
       return Right(getGetLeaderBoardListFromJson(jsonEncode(jsonDecode(response.data))));
     } on DioError catch (e) {
-      AppLogger.debug(e.toString());
+      LoggerForApp.debug(e.toString());
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
-      AppLogger.debug(e.toString());
+      LoggerForApp.debug(e.toString());
       return Left(ResModel(message: e.toString()));
     }
   }
@@ -53,10 +53,10 @@ class FeedServices {
       Response response = await connect().get("leaderboard/$id", queryParameters: removeNullValues(query));
       return Right(GetLeaderVoteResponse.fromJson(jsonDecode(response.data)).leaderboard??[]);
     } on DioError catch (e) {
-      AppLogger.debug(e.toString());
+      LoggerForApp.debug(e.toString());
       return Left(resModelFromJson(e.response?.data));
     } catch (e) {
-      AppLogger.debug(e.toString());
+      LoggerForApp.debug(e.toString());
       return Left(ResModel(message: e.toString()));
     }
   }

@@ -29,22 +29,22 @@ class BottomNavigationViewModel extends BaseViewModel {
     try {
       String? token = await messaging.getAPNSToken();
       // Handle the token (e.g., send it to your server)
-      AppLogger.debug('APNS Token: $token');
+      LoggerForApp.debug('APNS Token: $token');
     } catch (e) {
-      AppLogger.debug('Error getting APNS token: $e');
+      LoggerForApp.debug('Error getting APNS token: $e');
     }
   }
 
   sendToken() async {
     try {
       String? fcmToken = await FirebaseMessaging.instance.getToken();
-      AppLogger.debug("FCM $fcmToken");
+      LoggerForApp.debug("FCM $fcmToken");
       if(fcmToken!=null){
         var response = await repository.sendToken(fcmToken: fcmToken);
 
       }
     } catch (e) {
-      AppLogger.debug('$e');
+      LoggerForApp.debug('$e');
     }
   }
 

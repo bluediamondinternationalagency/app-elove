@@ -22,7 +22,7 @@ class LocaleService extends ChangeNotifier {
 
 
   saveLocale(String languages) async {
-    AppLogger.debug(languages);
+    LoggerForApp.debug(languages);
     box.write(DbTable.LANGUAGE_CODE, languages);
     await getLocale();
     notifyListeners();
@@ -36,7 +36,7 @@ class LocaleService extends ChangeNotifier {
 
   getInitLocale()async{
     language = box.read(DbTable.LANGUAGE_CODE)??"en";
-    AppLogger.debug("INIT LOCALE LANGUAGE:::::: $language");
+    LoggerForApp.debug("INIT LOCALE LANGUAGE:::::: $language");
     localization.init(mapLocales: LOCALES, initLanguageCode: language);
     notifyListeners();
 

@@ -7,6 +7,7 @@ import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:video_player/video_player.dart';
 
+import '../utils/app_logger.dart';
 import '../utils/widget_extensions.dart';
 
 class VideoWidget extends StatefulWidget {
@@ -56,7 +57,7 @@ class _VideoWidgetState extends State<VideoWidget> {
       return file;
     } catch (e) {
       // Handle any errors that occur during caching
-      AppLogger.debug('Error caching video: $e');
+      LoggerForApp.debug('Error caching video: $e');
       return null;
     }
   }
@@ -94,7 +95,7 @@ class _VideoWidgetState extends State<VideoWidget> {
       _hasInitialized(_controller?.value.isInitialized ?? true);
       stopLoading();
     } catch (err) {
-      AppLogger.debug("Error loading video: $err");
+      LoggerForApp.debug("Error loading video: $err");
       _hasInitialized(false);
       stopLoading(); // Stop loading even if there's an error
     }

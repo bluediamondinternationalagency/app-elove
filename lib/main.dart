@@ -48,7 +48,7 @@ Future<void> main () async {
   ));
 
   //setup different deployment environment
-  Config.appFlavor = Flavor.DEVELOPMENT;
+  Config.appFlavor = Flavor.RELEASE;
 
   // Initialize and check login Status
   await locator<UserService>().initializer();
@@ -60,8 +60,8 @@ Future<void> main () async {
   runApp(const MyApp());
       (dynamic error, dynamic stack) {
     if (kDebugMode) {
-      AppLogger.debug(error.toString());
-      AppLogger.debug(stack.toString());
+      LoggerForApp.debug(error.toString());
+      LoggerForApp.debug(stack.toString());
     }
   };
 }
