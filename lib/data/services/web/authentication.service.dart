@@ -511,14 +511,6 @@ class AuthenticationService {
       var formData = FormData();
 
       if(isAudio){
-        // Normalize the file path
-
-        // formData = FormData.fromMap({
-        //   "audio": await MultipartFile.fromFile(
-        //     image,
-        //     contentType: MediaType('audio', 'm4a'),
-        //   ),
-        // });
         formData.files.add(MapEntry("audio", await MultipartFile.fromFile(image, contentType: MediaType('audio', 'm4a'))));
 
       }else{

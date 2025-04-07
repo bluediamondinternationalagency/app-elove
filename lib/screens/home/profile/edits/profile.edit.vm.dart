@@ -172,8 +172,22 @@ class ProfileEditViewModel extends BaseViewModel {
     if (filePath.length < 2) {
       uploadSingleImage();
     } else {
-      uploadMultipleImage();
+      multipleUpload();
     }
+  }
+
+  multipleUpload() async {
+    startLoader();
+    var res = await Future.wait<String?>(List.generate(
+      filePath.length,
+      (index)=> justUpload(filePath[index])
+    ));
+    filePath.clear();
+    await updateUserObject(
+        goNext: navigateToProfilePic, uploads: [
+      ...userService.user.basicDetails?.uploads ?? [], ...(res ?? []).whereType<String>(),
+    ]);
+
   }
 
   deleteFromPath(int index) async {
@@ -221,6 +235,24 @@ class ProfileEditViewModel extends BaseViewModel {
       debugPrint(err.toString());
       stopLoader();
       notifyListeners();
+    }
+  }
+
+  Future<String?> justUpload(String image) async {
+    startLoader();
+    try {
+      var res = await repository.uploadImage(image: image);
+      startLoader();
+      notifyListeners();
+      if (res.isRight()) {
+        return res.asRight().publicUrl;
+      }
+      return null;
+    } catch (err) {
+      debugPrint(err.toString());
+      stopLoader();
+      notifyListeners();
+      return null;
     }
   }
 
@@ -385,7 +417,7 @@ class ProfileEditViewModel extends BaseViewModel {
 
     var res = await appBottomSheet(
         contexts: context,
-        ratio: profilePicture == true? 244: 430 / 844,
+        ratio: profilePicture == true? 244/ 844: 430 / 844,
         child: ImagePickerChoiceScreen(height: height, profilePicture: profilePicture,));
     if (res == 0) {
       selectImage(profilePicture: profilePicture, fromEdit: fromEdit);
